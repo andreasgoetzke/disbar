@@ -13,19 +13,23 @@ struct DetectedClient: Identifiable, Hashable {
 
 enum ProtectionOverrideManager {
     #if DISBAR_TEST
-    private static let universalAccessDomain = "org.disbar.fixture.\(getpid())" as CFString
+    private static let universalAccessDomainName = "org.disbar.fixture.\(getpid())"
     #else
-    private static let universalAccessDomain = "com.apple.universalaccess" as CFString
+    private static let universalAccessDomainName = "com.apple.universalaccess"
     #endif
+    private static var universalAccessDomain: CFString { universalAccessDomainName as CFString }
     private static let log = Logger(subsystem: "com.stuible.Disbar", category: "liveActivity")
 
     private typealias GetHiddenFn = @convention(c) (CFString) -> Bool
     private typealias SetHiddenFn = @convention(c) (CFString, Bool) -> Bool
 
-    private static let libAccessibilityHandle: UnsafeMutableRawPointer? = dlopen("/usr/lib/libAccessibility.dylib", RTLD_LAZY)
+    // dlopen is reference-counted and returns the same handle each time, so no shared pointer is stored.
+    private static func libAccessibilityHandle() -> UnsafeMutableRawPointer? {
+        dlopen("/usr/lib/libAccessibility.dylib", RTLD_LAZY)
+    }
 
     private static let getHiddenSymbol: GetHiddenFn? = {
-        guard let handle = libAccessibilityHandle,
+        guard let handle = libAccessibilityHandle(),
               let sym = dlsym(handle, "_AXAPIUsageLiveActivityHiddenForClient") else {
             return nil
         }
@@ -33,7 +37,7 @@ enum ProtectionOverrideManager {
     }()
 
     private static let setHiddenSymbol: SetHiddenFn? = {
-        guard let handle = libAccessibilityHandle,
+        guard let handle = libAccessibilityHandle(),
               let sym = dlsym(handle, "_AXAPIUsageSetLiveActivityHiddenForClient") else {
             return nil
         }
@@ -197,7 +201,7 @@ enum ProtectionOverrideManager {
 
     /// Hides or shows every detected client in the background, then calls `completion` on main with
     /// the refreshed client list.
-    static func setAllDetectedInBackground(_ hidden: Bool, completion: @escaping ([DetectedClient]) -> Void) {
+    static func setAllDetectedInBackground(_ hidden: Bool, completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
         #if !DISBAR_TEST
         // Settings polls Full Disk Access once a second; re-check so a just-revoked grant doesn't
         // flip the setting for a change that can't be saved.
@@ -218,7 +222,7 @@ enum ProtectionOverrideManager {
     }
 
     /// Reads the client list in the background (after any pending writes) and returns it on main.
-    static func loadDetectedClients(completion: @escaping ([DetectedClient]) -> Void) {
+    static func loadDetectedClients(completion: @escaping @MainActor @Sendable ([DetectedClient]) -> Void) {
         queue.async {
             let clients = detectedClients()
             DispatchQueue.main.async { completion(clients) }

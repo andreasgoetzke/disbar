@@ -58,6 +58,7 @@ swiftc \
     -O \
     -target arm64-apple-macosx27.3 \
     -parse-as-library \
+    -swift-version 6 \
     -framework AppKit \
     -framework ApplicationServices \
     -framework CoreGraphics \
@@ -67,12 +68,7 @@ swiftc \
     -F "$SPARKLE_DIR" \
     -framework Sparkle \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
-    "$ROOT_DIR/Sources/ProtectionOverrideManager.swift" \
-    "$ROOT_DIR/Sources/ControlCenterMenuBarHider.swift" \
-    "$ROOT_DIR/Sources/MenuBarPacing.swift" \
-    "$ROOT_DIR/Sources/LiveActivityLogWatcher.swift" \
-    "$ROOT_DIR/Sources/AppSupport.swift" \
-    "$ROOT_DIR/Sources/DisbarApp.swift" \
+    "$ROOT_DIR"/Sources/*.swift \
     -o "$MACOS_DIR/$APP_NAME"
 
 # Prefer Developer ID Application (supports hardened runtime & notarization),

@@ -36,7 +36,7 @@ struct MenuBarPacing {
 /// Observe the command and its target independently. A slow command must not
 /// occupy the serial queue used for preference writes and AX verification.
 enum RestartMonitor {
-    static func observe(command: Process, oldPID: pid_t, replacement: () -> pid_t?,
+    static func observe(command: Process, oldPID: pid_t, replacement: @Sendable () -> pid_t?,
                         timeout: TimeInterval = 90) async -> Bool {
         let start = ProcessInfo.processInfo.systemUptime
         do {

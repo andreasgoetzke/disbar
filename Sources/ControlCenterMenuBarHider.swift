@@ -78,9 +78,9 @@ final class ControlCenterMenuBarHider {
         ensureHidden(forceRestart: forceRestart)
 
         logWatcher = LiveActivityLogWatcher(onConnection: { [weak self] pid in
-            DispatchQueue.main.async { self?.connectedAgent = pid }
+            self?.connectedAgent = pid
         }) { [weak self] in
-            DispatchQueue.main.async { self?.handleLogEvent() }
+            self?.handleLogEvent()
         }
         logWatcher?.start()
 
@@ -352,7 +352,7 @@ final class ControlCenterMenuBarHider {
                     return
                 }
                 if self.uptime >= deadline + 2 { return }
-                try? await Task.sleep(nanoseconds: 100_000_000)
+                try? await Task.sleep(for: .milliseconds(100))
             }
         }
     }
@@ -492,7 +492,8 @@ final class ControlCenterMenuBarHider {
                 // Recheck before escalating instead of waiting for the 15-second timer.
                 if attempted && !removed && !manual && inLaunchWindow && !self.restartPending &&
                     Self.automaticRestartsRemaining > 0 && self.uptime >= self.pacing.restartAfter {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                    Task { @MainActor [weak self] in
+                        try? await Task.sleep(for: .seconds(1))
                         self?.ensureHidden()
                     }
                 }
@@ -603,9 +604,8 @@ final class ControlCenterMenuBarHider {
         workspaceObservers.append(
             nc.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
                 Task { @MainActor [weak self] in
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                        self?.ensureHidden(forceRestart: false)
-                    }
+                    try? await Task.sleep(for: .seconds(1.5))
+                    self?.ensureHidden(forceRestart: false)
                 }
             }
         )
@@ -616,12 +616,11 @@ final class ControlCenterMenuBarHider {
                 let bid = app?.bundleIdentifier ?? ""
                 Task { @MainActor [weak self] in
                     guard let self else { return }
-                    if bid == "com.apple.MenuBarAgent" || bid == self.targetBundleID {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                            self.ensureHidden(forceRestart: false)
-                        }
-                    }
                     ProtectionOverrideManager.hideAllInBackground()
+                    if bid == "com.apple.MenuBarAgent" || bid == self.targetBundleID {
+                        try? await Task.sleep(for: .seconds(1))
+                        self.ensureHidden(forceRestart: false)
+                    }
                 }
             }
         )
