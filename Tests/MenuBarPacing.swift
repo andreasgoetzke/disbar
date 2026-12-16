@@ -45,6 +45,7 @@ extension ControlCenterMenuBarHider {
 @main enum TestRunner {
     @MainActor static func main() async throws {
         ControlCenterMenuBarHider.testPacing()
+        testHiddenClients()
         let old = Process()
         old.executableURL = URL(fileURLWithPath: "/bin/sleep")
         old.arguments = ["0.4"]
@@ -64,4 +65,26 @@ extension ControlCenterMenuBarHider {
         precondition(slow.terminationReason == .uncaughtSignal)
         print("PASS: delayed replacement and timeout using isolated helper processes")
     }
+}
+
+func testHiddenClients() {
+    typealias M = ProtectionOverrideManager
+    let key = "APIUsageLiveActivityHiddenClients"
+    // A failed read, or a value of the wrong type, must never be treated as an empty list.
+    precondition(M.hiddenClients(in: nil) == nil)
+    precondition(M.hiddenClients(in: [key: "oops"]) == nil)
+    precondition(M.hiddenClients(in: [key: [1, 2]]) == nil)
+    precondition(M.hiddenClients(in: ["Other": 1]) == [])
+    precondition(M.hiddenClients(in: [key: ["b", "a"]]) == ["b", "a"])
+    print("PASS: unreadable or malformed hidden list reads as nil, missing key as empty")
+
+    let saved = ["user.set", "com.x", "/bin/tool"]
+    precondition(M.updatedHiddenClients(saved, ids: ["com.new", "com.x"], hidden: true)
+        == ["user.set", "com.x", "/bin/tool", "com.new"])
+    precondition(M.updatedHiddenClients(["a", "a", "b"], ids: ["c", "c"], hidden: true) == ["a", "b", "c"])
+    precondition(M.updatedHiddenClients(saved, ids: ["com.x"], hidden: false) == ["user.set", "/bin/tool"])
+    precondition(M.updatedHiddenClients(["only"], ids: ["only"], hidden: false) == [])
+    precondition(M.updatedHiddenClients(saved, ids: ["user.set"], hidden: true) == saved)
+    precondition(M.updatedHiddenClients(saved, ids: ["missing"], hidden: false) == saved)
+    print("PASS: hidden list updates keep order and unrelated opt-outs, without duplicates")
 }

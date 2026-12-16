@@ -58,12 +58,7 @@ final class MenuBarHidingManager {
     }
 
     private func start(forceRestart: Bool = false) {
-        if ProtectionOverrideManager.isPrivateAPIAvailable {
-            ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(true)
-            if let bid = Bundle.main.bundleIdentifier {
-                ProtectionOverrideManager.setLiveActivityHidden(true, forClient: bid)
-            }
-        }
+        ProtectionOverrideManager.hideAllInBackground()
         ControlCenterMenuBarHider.shared.start(forceRestart: forceRestart)
     }
 }
@@ -680,7 +675,7 @@ struct SettingsView: View {
     }
 
     private func refreshState() {
-        clients = ProtectionOverrideManager.detectedClients()
+        ProtectionOverrideManager.loadDetectedClients { clients = $0 }
         fullDiskAccess = ControlCenterMenuBarHider.shared.hasFullDiskAccess
         controlCenterApplied = ControlCenterMenuBarHider.shared.isApplied
         axTrusted = AXIsProcessTrusted()
@@ -695,8 +690,7 @@ struct SettingsView: View {
     }
 
     private func toggleAllLiveActivities(_ hidden: Bool) {
-        ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(hidden)
-        refreshState()
+        ProtectionOverrideManager.setAllDetectedInBackground(hidden) { clients = $0 }
     }
 
     private func toggleHideIcon(_ enabled: Bool) {

@@ -154,9 +154,7 @@ enum Uninstaller {
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
         ControlCenterMenuBarHider.shared.restoreSynchronously()
-        if ProtectionOverrideManager.isPrivateAPIAvailable {
-            ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(false)
-        }
+        ProtectionOverrideManager.showAllDetectedSynchronously()
         LoginItemManager.setEnabled(false)
         if let bid = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: bid)

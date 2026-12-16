@@ -22,7 +22,7 @@ final class ControlCenterMenuBarHider {
     private var workspaceObservers: [NSObjectProtocol] = []
     private var verifyTimer: Timer?
     private var logWatcher: LiveActivityLogWatcher?
-    private var pendingEventWork: DispatchWorkItem?
+    private var pendingEventWork: [DispatchWorkItem] = []
 
     private(set) var statusError: String?
     private(set) var isApplied: Bool = false
@@ -152,33 +152,23 @@ final class ControlCenterMenuBarHider {
     /// A Live Activity started or the fallback icon was re-shown: hide immediately, then re-check
     /// shortly after (macOS registers the new client in DisplayInUseState a moment later).
     private func handleLogEvent() {
-        pendingEventWork?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            guard let self else { return }
-            self.ensureHidden(forceRestart: false)
-            for delay in [1.0, 2.5] {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
-                    if ProtectionOverrideManager.isPrivateAPIAvailable {
-                        ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(true)
-                    }
-                    if delay == 2.5 { self?.ensureHidden(forceRestart: false) }
-                }
-            }
+        // A new event restarts the schedule, so a burst of events runs it once.
+        pendingEventWork.forEach { $0.cancel() }
+        pendingEventWork = [
+            (0.25, DispatchWorkItem { [weak self] in self?.ensureHidden(forceRestart: false) }),
+            (1.25, DispatchWorkItem { ProtectionOverrideManager.hideAllInBackground() }),
+            (2.75, DispatchWorkItem { [weak self] in self?.ensureHidden(forceRestart: false) }),
+        ].map { delay, work in
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+            return work
         }
-        pendingEventWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)
     }
 
     func ensureHidden(forceRestart: Bool = false) {
         LoginTrace.write("ensure running=\(isRunning) force=\(forceRestart) applying=\(isApplying) FDA=\(hasFullDiskAccess) AX=\(AXIsProcessTrusted())")
         guard isRunning || forceRestart else { return }
 
-        if ProtectionOverrideManager.isPrivateAPIAvailable {
-            ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(true)
-            if let bid = Bundle.main.bundleIdentifier {
-                ProtectionOverrideManager.setLiveActivityHidden(true, forClient: bid)
-            }
-        }
+        ProtectionOverrideManager.hideAllInBackground()
 
         guard hasFullDiskAccess else {
             isApplied = false
@@ -639,9 +629,7 @@ final class ControlCenterMenuBarHider {
                             self.ensureHidden(forceRestart: false)
                         }
                     }
-                    if ProtectionOverrideManager.isPrivateAPIAvailable {
-                        ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(true)
-                    }
+                    ProtectionOverrideManager.hideAllInBackground()
                 }
             }
         )
