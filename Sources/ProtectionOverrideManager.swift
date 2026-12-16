@@ -2,6 +2,7 @@ import AppKit
 import CoreFoundation
 import Darwin
 import Foundation
+import os
 
 struct DetectedClient: Identifiable, Hashable {
     let id: String // Client identifier passed to _AXAPIUsage* (bundle ID or executable path)
@@ -11,6 +12,7 @@ struct DetectedClient: Identifiable, Hashable {
 
 enum ProtectionOverrideManager {
     private static let universalAccessDomain = "com.apple.universalaccess" as CFString
+    private static let log = Logger(subsystem: "com.stuible.Disbar", category: "liveActivity")
 
     private typealias GetHiddenFn = @convention(c) (CFString) -> Bool
     private typealias SetHiddenFn = @convention(c) (CFString, Bool) -> Void
@@ -45,6 +47,35 @@ enum ProtectionOverrideManager {
     static func setLiveActivityHidden(_ hidden: Bool, forClient clientID: String) {
         guard let fn = setHiddenSymbol else { return }
         fn(clientID as CFString, hidden)
+    }
+
+    /// The hidden-clients list as actually saved on disk, read by a separate `defaults` process.
+    ///
+    /// `_AXAPIUsageSetLiveActivityHiddenForClient` writes through CFPreferences, and macOS can refuse
+    /// that write (TCC gates com.apple.universalaccess on the responsible process). The API still
+    /// reports success, and this process's own CFPreferences cache (which the getter reads) shows the
+    /// unsaved value. A fresh process asks cfprefsd, so it sees the truth. Credit: this pitfall was
+    /// documented by NoLive (https://github.com/syscl/NoLive).
+    /// Returns nil if the read itself fails.
+    static func persistedHiddenClients() -> Set<String>? {
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/defaults")
+        proc.arguments = ["export", "com.apple.universalaccess", "-"]
+        let pipe = Pipe()
+        proc.standardOutput = pipe
+        proc.standardError = FileHandle.nullDevice
+        do {
+            try proc.run()
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            proc.waitUntilExit()
+            guard proc.terminationStatus == 0,
+                  let dict = try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
+                return nil
+            }
+            return Set(dict["APIUsageLiveActivityHiddenClients"] as? [String] ?? [])
+        } catch {
+            return nil
+        }
     }
 
     static func hiddenClientsList() -> [String] {
@@ -90,19 +121,42 @@ enum ProtectionOverrideManager {
             clientsByID[hiddenID] = friendlyName(for: hiddenID)
         }
 
+        // Report what's saved on disk, not this process's possibly-unsaved cache.
+        let persisted = persistedHiddenClients()
         return clientsByID.map { id, name in
             DetectedClient(
                 id: id,
                 displayName: name,
-                isLiveActivityHidden: isLiveActivityHidden(forClient: id)
+                isLiveActivityHidden: persisted.map { $0.contains(id) } ?? isLiveActivityHidden(forClient: id)
             )
         }
         .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
     }
 
     static func setLiveActivityHiddenForAllDetected(_ hidden: Bool) {
-        for client in detectedClients() {
+        // Only write clients whose saved state differs, then confirm the write reached disk.
+        let pending = detectedClients().filter { $0.isLiveActivityHidden != hidden }
+        guard !pending.isEmpty else { return }
+        for client in pending {
             setLiveActivityHidden(hidden, forClient: client.id)
+        }
+        verifyPersisted(hidden: hidden, clientIDs: pending.map(\.id))
+    }
+
+    /// Clients whose last write didn't reach disk (macOS refused it); empty when everything saved.
+    private(set) static var unsavedClientIDs: Set<String> = []
+
+    private static func verifyPersisted(hidden: Bool, clientIDs: [String]) {
+        guard let persisted = persistedHiddenClients() else {
+            log.error("Couldn't read back com.apple.universalaccess to verify Live Activity changes")
+            return
+        }
+        let unsaved = clientIDs.filter { persisted.contains($0) != hidden }
+        unsavedClientIDs = Set(unsaved)
+        if unsaved.isEmpty {
+            log.notice("Live Activity \(hidden ? "hidden" : "shown", privacy: .public) for \(clientIDs.count) app(s); saved on disk")
+        } else {
+            log.error("macOS didn't save the Live Activity change for: \(unsaved.joined(separator: ", "), privacy: .public)")
         }
     }
 
