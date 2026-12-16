@@ -47,11 +47,16 @@ final class ControlCenterMenuBarHider {
     private init() {}
 
     /// Checks whether this process has Full Disk Access to read the Control Center group container.
-    var hasFullDiskAccess: Bool {
-        if FileManager.default.isReadableFile(atPath: controlCenterPlistURL.path) {
+    var hasFullDiskAccess: Bool { Self.fullDiskAccessGranted() }
+
+    /// Safe to call from any thread.
+    nonisolated static func fullDiskAccessGranted() -> Bool {
+        let dir = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Group Containers/group.com.apple.controlcenter/Library/Preferences")
+        if FileManager.default.isReadableFile(atPath: dir.appendingPathComponent("group.com.apple.controlcenter.plist").path) {
             return true
         }
-        return (try? FileManager.default.contentsOfDirectory(atPath: controlCenterPrefsDir.path)) != nil
+        return (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) != nil
     }
 
     func start(forceRestart: Bool = false) {

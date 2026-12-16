@@ -520,12 +520,14 @@ struct SettingsView: View {
                         }
                     }
                     .toggleStyle(.switch)
-                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable)
+                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable || !fullDiskAccess)
 
                     if !ProtectionOverrideManager.isPrivateAPIAvailable {
                         Text("Private Accessibility API unavailable on this macOS version.")
                             .font(.caption)
                             .foregroundStyle(.orange)
+                    } else if !fullDiskAccess {
+                        fullDiskAccessNotice("Full Disk Access is required to save Live Activity settings.")
                     } else if clients.isEmpty {
                         Text("No Protection Override apps detected yet.")
                             .font(.caption)
@@ -556,20 +558,10 @@ struct SettingsView: View {
                         }
                     }
                     .toggleStyle(.switch)
+                    .disabled(!fullDiskAccess)
 
                     if !fullDiskAccess {
-                        HStack {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundStyle(.orange)
-                            Text("Full Disk Access is required to edit Control Center's Menu Bar allowlist.")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Button("Setup...") {
-                                onOpenPermissionsGuide()
-                            }
-                            .controlSize(.small)
-                        }
+                        fullDiskAccessNotice("Full Disk Access is required to edit Control Center's Menu Bar allowlist.")
                     } else if hideIconEnabled {
                         HStack {
                             Image(systemName: controlCenterApplied ? "checkmark.circle.fill" : "clock.fill")
@@ -691,6 +683,21 @@ struct SettingsView: View {
         DispatchQueue.global(qos: .utility).async {
             let visible = ControlCenterMenuBarHider.isIconVisibleNow()
             DispatchQueue.main.async { iconVisible = visible }
+        }
+    }
+
+    private func fullDiskAccessNotice(_ message: String) -> some View {
+        HStack {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+            Text(message)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Button("Open Settings") {
+                SystemSettingsLinks.openFullDiskAccess()
+            }
+            .controlSize(.small)
         }
     }
 
