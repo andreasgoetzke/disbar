@@ -41,6 +41,7 @@ elif [[ -f "$ROOT_DIR/Assets/AppIcon.icns" ]]; then
 fi
 
 swiftc \
+    ${DISBAR_TRACE_FLAG:-} \
     -O \
     -target arm64-apple-macosx27.3 \
     -parse-as-library \
@@ -55,6 +56,8 @@ swiftc \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
     "$ROOT_DIR/Sources/ProtectionOverrideManager.swift" \
     "$ROOT_DIR/Sources/ControlCenterMenuBarHider.swift" \
+    "$ROOT_DIR/Sources/LoginTrace.swift" \
+    "$ROOT_DIR/Sources/MenuBarPacing.swift" \
     "$ROOT_DIR/Sources/LiveActivityLogWatcher.swift" \
     "$ROOT_DIR/Sources/AppSupport.swift" \
     "$ROOT_DIR/Sources/DisbarApp.swift" \

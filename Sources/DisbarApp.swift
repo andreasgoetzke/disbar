@@ -94,6 +94,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         if AppMover.moveToApplicationsIfNeeded() { return }
         LoginItemManager.migrateLegacyLaunchAgent()
+        #if LOGIN_TRACE
+        LoginTrace.watch()
+        #endif
         _ = UpdaterManager.shared
 
         MenuBarHidingManager.shared.startIfEnabled(forceReapply: forceReapply)

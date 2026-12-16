@@ -15,9 +15,10 @@ final class ControlCenterMenuBarHider {
 
     private var isRunning = false
     private var isApplying = false
-    private var isDragging = false
-    private var lastMenuBarRestart: Date = .distantPast
-    private var lastDragAttempt: Date = .distantPast
+    private var isFlipping = false
+    private var pacing = MenuBarPacing()
+    private var uptime: TimeInterval { ProcessInfo.processInfo.systemUptime }
+    private var lastFlipAttempt: Date = .distantPast
     private var workspaceObservers: [NSObjectProtocol] = []
     private var verifyTimer: Timer?
     private var logWatcher: LiveActivityLogWatcher?
@@ -57,7 +58,6 @@ final class ControlCenterMenuBarHider {
         if !didStartOnce {
             didStartOnce = true
             launchWindowEnds = Date().addingTimeInterval(Self.launchWindow)
-            restartFirstUntil = launchWindowEnds
         }
         guard !isRunning else {
             if forceRestart { ensureHidden(forceRestart: true) }
@@ -66,10 +66,26 @@ final class ControlCenterMenuBarHider {
         isRunning = true
         statusError = nil
 
+        LoginTrace.write("hider started")
+        #if LOGIN_TRACE
+        let domain = controlCenterDomainPath
+        DispatchQueue(label: "Disbar.trace.sample", qos: .utility).async {
+            let start = ProcessInfo.processInfo.systemUptime
+            while ProcessInfo.processInfo.systemUptime - start < 299 {
+                if AXIsProcessTrusted() {
+                    LoginTrace.preferences(domain, "sample")
+                    _ = Self.findVisibleAXVisualSupportIconFrame(source: "sample")
+                }
+                Thread.sleep(forTimeInterval: ProcessInfo.processInfo.systemUptime - start < 30 ? 0.25 : 1)
+            }
+        }
+        #endif
         installObservers()
         ensureHidden(forceRestart: forceRestart)
 
-        logWatcher = LiveActivityLogWatcher { [weak self] in
+        logWatcher = LiveActivityLogWatcher(onConnection: { [weak self] pid in
+            DispatchQueue.main.async { self?.connectedAgent = pid }
+        }) { [weak self] in
             DispatchQueue.main.async { self?.handleLogEvent() }
         }
         logWatcher?.start()
@@ -88,6 +104,8 @@ final class ControlCenterMenuBarHider {
         isRunning = false
         verifyTimer?.invalidate()
         verifyTimer = nil
+        replacementRetry?.cancel()
+        connectedAgent = nil
         logWatcher?.stop()
         logWatcher = nil
         removeObservers()
@@ -131,7 +149,6 @@ final class ControlCenterMenuBarHider {
         }
     }
 
-    /// Verifies preferences, restarts MenuBarAgent if needed, and auto-removes the icon via Cmd-drag if still visible.
     /// A Live Activity started or the fallback icon was re-shown: hide immediately, then re-check
     /// shortly after (macOS registers the new client in DisplayInUseState a moment later).
     private func handleLogEvent() {
@@ -153,6 +170,7 @@ final class ControlCenterMenuBarHider {
     }
 
     func ensureHidden(forceRestart: Bool = false) {
+        LoginTrace.write("ensure running=\(isRunning) force=\(forceRestart) applying=\(isApplying) FDA=\(hasFullDiskAccess) AX=\(AXIsProcessTrusted())")
         guard isRunning || forceRestart else { return }
 
         if ProtectionOverrideManager.isPrivateAPIAvailable {
@@ -167,19 +185,15 @@ final class ControlCenterMenuBarHider {
             statusError = "Grant Full Disk Access to update macOS's Menu Bar allowlist."
             return
         }
-        guard !isApplying else { return }
+        guard !isApplying, forceRestart || !isFlipping else { return }
         isApplying = true
 
         let domain = controlCenterDomainPath
         let target = targetBundleID
         let key = statusItemKey
-        // Restarting MenuBarAgent redraws the whole menu bar, so automatic restarts are budgeted
-        // (see RestartBudget). Reapply (forceRestart) is always allowed.
-        let canRestart = forceRestart
-            || (Self.automaticRestartsRemaining > 0 && Date().timeIntervalSince(lastMenuBarRestart) > 10.0)
-        let previousMenuBarPID = NSRunningApplication.runningApplications(
-            withBundleIdentifier: "com.apple.MenuBarAgent"
-        ).first?.processIdentifier
+        let canRestart = !restartPending && (forceRestart ||
+            (Self.automaticRestartsRemaining > 0 && uptime >= pacing.restartAfter))
+        let trusted = AXIsProcessTrusted()
 
         // Escalation: the live allowed->disallowed flip can go unnoticed by MenuBarAgent (seen right
         // after login, while other login items are still registering status items). The prefs on disk
@@ -189,11 +203,12 @@ final class ControlCenterMenuBarHider {
         let inLaunchWindow = Date() < launchWindowEnds
         let mayEscalate = !forceRestart
             && Self.automaticRestartsRemaining > 0
-            && consecutiveDragFailures >= Self.flipsBeforeRestart
+            && consecutiveFlipFailures >= Self.flipsBeforeRestart
             && AXIsProcessTrusted()
-            && automaticActionDue
+            && canRestart
         // While the icon is (or was just) showing, look on every check, even during a long wait,
         // so a hide is noticed and the episode closes even if Disbar isn't attempting anything.
+        LoginTrace.write("decision allowRestart=\(canRestart) escalate=\(mayEscalate) remaining=\(Self.automaticRestartsRemaining) restartAfter=\(pacing.restartAfter) flipAfter=\(pacing.flipAfter) failures=\(consecutiveFlipFailures)")
         let watchIcon = !forceRestart && AXIsProcessTrusted() && Self.episodeActive
 
         workQueue.async { [weak self] in
@@ -211,11 +226,9 @@ final class ControlCenterMenuBarHider {
             let result = Self.applyIfNeeded(
                 domainPath: domain,
                 targetBundleID: target,
-                statusItemKey: key,
-                forceRestart: forceRestart || escalate,
-                allowRestart: canRestart || escalate,
-                userRequested: forceRestart
+                statusItemKey: key
             )
+            let requested = forceRestart || escalate
 
             Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -225,22 +238,17 @@ final class ControlCenterMenuBarHider {
                     self.resetEpisodePacing()
                     self.iconCurrentlyVisible = false
                 }
+                LoginTrace.write("apply result=\(result)")
                 switch result {
                 case .alreadyApplied, .applied:
                     self.isApplied = true
                     self.statusError = nil
-                    if case .applied(let restarted) = result, restarted {
-                        self.lastMenuBarRestart = Date()
-                        if escalate {
-                            // Give the live flip fresh attempts against the new MenuBarAgent.
-                            self.consecutiveDragFailures = 0
-                            self.recordAutomaticAction()
-                        }
+                    // With AX access, try a live flip even when the preference needed repair.
+                    if canRestart && (requested || (!trusted && result.changed)) {
+                        self.requestRestart(manual: forceRestart)
+                    } else if !forceRestart {
+                        self.removeIconIfVisible(manual: false)
                     }
-                    self.removeIconIfVisible(
-                        manual: forceRestart,
-                        expectedNewPIDAfter: { if case .applied(true) = result { return previousMenuBarPID } else { return nil } }()
-                    )
                 case .failed(let message):
                     self.isApplied = false
                     self.statusError = message
@@ -251,10 +259,10 @@ final class ControlCenterMenuBarHider {
 
     // MARK: - Automated Cmd-Drag Icon Removal
 
-    private var consecutiveDragFailures = 0
+    private var consecutiveFlipFailures = 0
     /// Automatic MenuBarAgent restarts are budgeted per "episode" (the icon showing until Disbar
     /// sees it hidden again):
-    ///   - Launch: up to 3 restarts (restart, 1 flip, restart, 1 flip, final restart).
+    ///   - Launch: up to 3 restarts, each after a failed live flip when AX is available.
     ///   - Any later episode: 1 restart, then only flips with backoff.
     ///   - The budget re-arms (to 1) only after the icon was visible and then stays hidden for
     ///     `confirmHiddenAfter` (a brief gap while MenuBarAgent restarts doesn't count), so the menu
@@ -328,22 +336,9 @@ final class ControlCenterMenuBarHider {
     private var flipCooldownRounds = 0
     private var flipCooldown: TimeInterval { min(120 * pow(2, Double(flipCooldownRounds)), 30 * 60) }
 
-    /// Pacing within an episode: each automatic step (restart or flip) waits twice as long as the
-    /// previous gap: 10s, 20s, 40s, 80s, 160s, then 5 minutes. Resets once the icon stays hidden.
-    private var episodeActions = 0
-    private var lastAutomaticAction: Date = .distantPast
-    private var automaticActionDue: Bool {
-        guard episodeActions > 0 else { return true }
-        let gap = min(10 * pow(2, Double(episodeActions - 1)), 300)
-        return Date().timeIntervalSince(lastAutomaticAction) >= gap
-    }
-    private func recordAutomaticAction() {
-        episodeActions += 1
-        lastAutomaticAction = Date()
-    }
     private func resetEpisodePacing() {
-        episodeActions = 0
-        consecutiveDragFailures = 0
+        pacing = MenuBarPacing()
+        consecutiveFlipFailures = 0
         flipCooldownRounds = 0
     }
 
@@ -354,64 +349,108 @@ final class ControlCenterMenuBarHider {
     /// MenuBarAgent while it is still registering status items (e.g. right after login).
     private let iconSettleDelay: TimeInterval = 3
 
-    /// Shorter settle for the post-login restart path (a restart isn't sensitive to that race).
     private let loginSettleDelay: TimeInterval = 1.5
+    private var restartPending = false
+    private var connectedAgent: pid_t?
+    private var replacementRetry: Task<Void, Never>?
 
-    /// Until this time (the launch window), the first automatic removal restarts MenuBarAgent
-    /// directly instead of trying the live flip, which has never worked right after login.
-    private var restartFirstUntil: Date?
+    /// The log event can arrive before the process monitor reports the new PID.
+    /// Wait briefly for it, then fall back to the PID if the log is missing.
+    private func retryAfterReplacement(oldPID: pid_t) {
+        replacementRetry?.cancel()
+        replacementRetry = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let deadline = self.uptime + 3
+            while !Task.isCancelled && self.isRunning {
+                let current = NSRunningApplication.runningApplications(
+                    withBundleIdentifier: "com.apple.MenuBarAgent").first?.processIdentifier
+                if let pid = current, pid != oldPID,
+                   self.connectedAgent == pid || self.uptime >= deadline,
+                   !self.isApplying && !self.isFlipping {
+                    guard self.pacing.replacementReady(at: self.uptime) else { return }
+                    LoginTrace.write("replacement retry agent=\(pid) scene=\(self.connectedAgent == pid)")
+                    self.removeIconIfVisible(manual: false)
+                    return
+                }
+                if self.uptime >= deadline + 2 { return }
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
+    }
 
-    /// If AXVisualSupportAgent's icon is genuinely visible, removes it the way macOS expects:
-    /// MenuBarAgent only treats a Cmd-drag-off as a *removal* (and persists isAllowed=false +
-    /// unregisters the scene) when its in-memory state says the app is currently ALLOWED.
-    /// If the plist already says false, the drag snaps back as "reordered". So we:
-    ///   1. flip trackedApplications to isAllowed=true (live, no restart),
-    ///   2. Cmd-drag the icon off once,
-    ///   3. verify MenuBarAgent persisted isAllowed=false itself (else write false ourselves).
-    private func removeIconIfVisible(manual: Bool, expectedNewPIDAfter oldPID: pid_t?) {
+    private func requestRestart(manual: Bool) {
+        guard !restartPending, isRunning || manual,
+              let oldPID = NSRunningApplication.runningApplications(
+                withBundleIdentifier: "com.apple.MenuBarAgent").first?.processIdentifier,
+              manual || Self.takeAutomaticRestart() else { return }
+        replacementRetry?.cancel()
+        connectedAgent = nil
+        restartPending = true
+        consecutiveFlipFailures = 0
+        pacing.restarted(at: uptime)
+        let domain = controlCenterDomainPath
+        LoginTrace.write("restart requested manual=\(manual) old=\(oldPID)")
+        Task { @MainActor [weak self] in
+            LoginTrace.preferences(domain, "before restart")
+            let command = Process()
+            command.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
+            command.arguments = ["MenuBarAgent"]
+            command.standardError = FileHandle.nullDevice
+            let replaced = await RestartMonitor.observe(command: command, oldPID: oldPID) {
+                NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.MenuBarAgent")
+                    .first?.processIdentifier
+            }
+            guard let self else { return }
+            self.restartPending = false
+            LoginTrace.preferences(domain, "after restart")
+            LoginTrace.write("restart finished replaced=\(replaced)")
+            guard self.isRunning || manual else { return }
+            if manual {
+                self.removeIconIfVisible(manual: true)
+            } else if replaced && Date() < self.launchWindowEnds {
+                self.retryAfterReplacement(oldPID: oldPID)
+            } else {
+                self.ensureHidden()
+            }
+        }
+    }
+
+    /// Flip the live allowlist only after repeated AX hits on the target icon.
+    private func removeIconIfVisible(manual: Bool) {
+        LoginTrace.write("remove manual=\(manual) busy=\(isFlipping) flipDue=\(uptime >= pacing.flipAfter) failures=\(consecutiveFlipFailures) limit=\(Self.flipsBeforeRestart) cooldown=\(flipCooldown) sinceAttempt=\(Date().timeIntervalSince(lastFlipAttempt))")
         guard isRunning || manual else { return }
         guard AXIsProcessTrusted() else { return }
-        guard !isDragging else { return }
+        guard !isFlipping else { return }
         if manual {
-            consecutiveDragFailures = 0
-        } else if consecutiveDragFailures >= 2,
+            consecutiveFlipFailures = 0
+        } else if consecutiveFlipFailures >= 2,
                   Self.automaticRestartsRemaining == 0,
-                  Date().timeIntervalSince(lastDragAttempt) > flipCooldown {
+                  Date().timeIntervalSince(lastFlipAttempt) > flipCooldown {
             // Out of restarts: retry the flip on a long backoff (2m, 4m ... 30m).
-            consecutiveDragFailures = 0
+            consecutiveFlipFailures = 0
             flipCooldownRounds += 1
         }
-        // At most 1 (launch) or 2 consecutive failed automatic flips, then a restart if budget allows;
-        // each automatic step paced by the episode backoff.
-        guard manual || (consecutiveDragFailures < Self.flipsBeforeRestart && automaticActionDue) else { return }
+        // While a restart is pending or cooling down, keep trying live writes
+        // on their own schedule. Exhausted budgets retain the long cooldown.
+        guard manual || pacing.canFlip(at: uptime, pending: restartPending,
+            remaining: Self.automaticRestartsRemaining, failures: consecutiveFlipFailures,
+            limit: Self.flipsBeforeRestart) else { return }
 
-        isDragging = true
+        isFlipping = true
         let domain = controlCenterDomainPath
         let target = targetBundleID
-        // Right after login the live flip has never worked (MenuBarAgent ignores the change), but a
-        // MenuBarAgent restart always does: skip straight to it, after a shorter settle.
         let inLaunchWindow = Date() < launchWindowEnds
-        let restartFirst = !manual && (restartFirstUntil.map { Date() < $0 } ?? false)
-        let settle = manual ? 0 : (restartFirst ? loginSettleDelay : iconSettleDelay)
+        let firstLoginFlip = !manual && inLaunchWindow && lastFlipAttempt == .distantPast
+        let settle = manual ? 0 : (inLaunchWindow ? loginSettleDelay : iconSettleDelay)
 
         workQueue.async { [weak self] in
-            // Wait for a restarted MenuBarAgent to come back.
-            if let oldPID {
-                let deadline = Date().addingTimeInterval(5)
-                while Date() < deadline {
-                    if let pid = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.MenuBarAgent").first?.processIdentifier,
-                       pid != oldPID { break }
-                    Thread.sleep(forTimeInterval: 0.08)
-                }
-            }
-
             // Wait for the icon to be visible and settled: same position on 3 consecutive samples,
             // and continuously on screen for `settle` seconds (automatic attempts only).
             var stable: CGRect?
             var prev: CGRect?
             var count = 0
             var firstSeen: Date?
-            let deadline = Date().addingTimeInterval((oldPID != nil ? 6 : 1) + settle)
+            let deadline = Date().addingTimeInterval((manual ? 6 : 1) + settle)
             while Date() < deadline {
                 if let f = Self.findVisibleAXVisualSupportIconFrame() {
                     if firstSeen == nil { firstSeen = Date() }
@@ -434,36 +473,23 @@ final class ControlCenterMenuBarHider {
                 confirmedHidden = Self.noteIconAbsent()
             }
 
+            LoginTrace.write("settled=\(stable != nil)")
             var removed = false
-            var attempted = false
-            var restarted = false
-            if stable != nil, restartFirst, Self.takeAutomaticRestart() {
-                attempted = true
-                restarted = true
-                let before = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.MenuBarAgent").first?.processIdentifier
-                Self.runProcess("/usr/bin/killall", arguments: ["MenuBarAgent"])
-                let pidDeadline = Date().addingTimeInterval(5)
-                while Date() < pidDeadline {
-                    if let pid = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.MenuBarAgent").first?.processIdentifier,
-                       pid != before { break }
-                    Thread.sleep(forTimeInterval: 0.08)
-                }
-                // Let status items re-register, then confirm the icon stayed away.
-                Thread.sleep(forTimeInterval: 2.0)
-                let verifyDeadline = Date().addingTimeInterval(2)
-                while Date() < verifyDeadline {
-                    if Self.findVisibleAXVisualSupportIconFrame() == nil { removed = true; break }
-                    Thread.sleep(forTimeInterval: 0.3)
-                }
-            } else if stable != nil {
-                attempted = true
+            let attempted = stable != nil
+            if attempted {
+                LoginTrace.preferences(domain, "before flip")
+                LoginTrace.write("flip start")
                 // Live allowed -> disallowed transition. MenuBarAgent only unregisters the
                 // icon's scene when it observes this change while running (no restart, no mouse).
-                _ = Self.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: true)
+                let wroteAllowed = Self.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: true)
+                LoginTrace.preferences(domain, "write true ok=\(wroteAllowed)")
                 Thread.sleep(forTimeInterval: 1.5)
-                _ = Self.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: false)
+                let wroteDisallowed = Self.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: false)
+                LoginTrace.preferences(domain, "write false ok=\(wroteDisallowed)")
                 // Verify the icon actually went away.
-                let verifyDeadline = Date().addingTimeInterval(3)
+                let verification: TimeInterval = firstLoginFlip ? 1.2 : 3
+                LoginTrace.write("verify window=\(verification)")
+                let verifyDeadline = Date().addingTimeInterval(verification)
                 while Date() < verifyDeadline {
                     Thread.sleep(forTimeInterval: 0.3)
                     if Self.findVisibleAXVisualSupportIconFrame() == nil { removed = true; break }
@@ -472,37 +498,45 @@ final class ControlCenterMenuBarHider {
 
             // A removal starts the hidden clock; it only counts once the icon stays away.
             if removed { confirmedHidden = Self.noteIconAbsent() }
+            if attempted { LoginTrace.preferences(domain, "after verification") }
+            LoginTrace.write("attempted=\(attempted) removed=\(removed) confirmed=\(confirmedHidden)")
             let sawHidden = confirmedHidden
 
             Task { @MainActor [weak self] in
                 guard let self else { return }
-                self.isDragging = false
-                if restarted {
-                    // One shot: if this didn't work, fall back to the normal flip/escalation path.
-                    self.restartFirstUntil = nil
-                    self.lastMenuBarRestart = Date()
-                }
+                self.isFlipping = false
                 if sawHidden {
                     self.resetEpisodePacing()
                 } else if attempted && !manual {
-                    self.recordAutomaticAction()
+                    self.pacing.flipped(at: self.uptime)
                 }
                 if attempted {
-                    self.lastDragAttempt = Date()
+                    self.lastFlipAttempt = Date()
                     // A restart starts a fresh pair of flips; a success clears everything.
-                    self.consecutiveDragFailures = (removed || restarted) ? 0 : self.consecutiveDragFailures + 1
+                    self.consecutiveFlipFailures = removed ? 0 : self.consecutiveFlipFailures + 1
                     if removed { self.flipCooldownRounds = 0 }
                 }
                 self.iconCurrentlyVisible = attempted && !removed
+                // Recheck before escalating instead of waiting for the 15-second timer.
+                if attempted && !removed && !manual && inLaunchWindow && !self.restartPending &&
+                    Self.automaticRestartsRemaining > 0 && self.uptime >= self.pacing.restartAfter {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                        self?.ensureHidden()
+                    }
+                }
             }
         }
     }
 
     /// Finds AXVisualSupportAgent's menu bar icon and verifies the menu bar is rendered at that coordinate.
-    private nonisolated static func findVisibleAXVisualSupportIconFrame() -> CGRect? {
+    private nonisolated static func findVisibleAXVisualSupportIconFrame(source: String = "hider") -> CGRect? {
+        func trace(_ detail: @autoclosure () -> String) {
+            LoginTrace.write("\(source) \(detail())")
+        }
         guard let app = NSRunningApplication.runningApplications(
             withBundleIdentifier: "com.apple.accessibility.AXVisualSupportAgent"
         ).first else {
+            trace("no AX agent")
             return nil
         }
 
@@ -511,24 +545,30 @@ final class ControlCenterMenuBarHider {
         AXUIElementSetMessagingTimeout(appEl, 0.2)
 
         var extrasRef: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(appEl, "AXExtrasMenuBar" as CFString, &extrasRef) == .success,
+        let extrasStatus = AXUIElementCopyAttributeValue(appEl, "AXExtrasMenuBar" as CFString, &extrasRef)
+        guard extrasStatus == .success,
               let extrasRef,
               CFGetTypeID(extrasRef) == AXUIElementGetTypeID() else {
+            trace("extras unavailable status=\(extrasStatus.rawValue)")
             return nil
         }
         let extrasEl = extrasRef as! AXUIElement
 
         var childrenRef: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(extrasEl, kAXChildrenAttribute as CFString, &childrenRef) == .success,
+        let childrenStatus = AXUIElementCopyAttributeValue(extrasEl, kAXChildrenAttribute as CFString, &childrenRef)
+        guard childrenStatus == .success,
               let children = childrenRef as? [AXUIElement] else {
+            trace("children unavailable status=\(childrenStatus.rawValue)")
             return nil
         }
 
         let systemWide = AXUIElementCreateSystemWide()
         AXUIElementSetMessagingTimeout(systemWide, 0.2)
 
+        if children.isEmpty { trace("empty extras") }
         for child in children {
             guard let rect = axElementFrame(child), rect.width > 4, rect.height > 4 else {
+                trace("invalid frame")
                 continue
             }
 
@@ -544,8 +584,12 @@ final class ControlCenterMenuBarHider {
                 var hitPID: pid_t = 0
                 if AXUIElementGetPid(hitEl, &hitPID) == .success,
                    hitPID == axPID {
+                    trace("visible \(rect)")
                     return rect
                 }
+                trace("hit pid=\(hitPID) frame=\(rect)")
+            } else {
+                trace("hit unavailable status=\(err.rawValue) frame=\(rect)")
             }
         }
         return nil
@@ -615,17 +659,18 @@ final class ControlCenterMenuBarHider {
 
     private enum ApplyResult {
         case alreadyApplied
-        case applied(restarted: Bool)
+        case applied
+        var changed: Bool {
+            if case .applied = self { return true }
+            return false
+        }
         case failed(String)
     }
 
     private nonisolated static func applyIfNeeded(
         domainPath: String,
         targetBundleID: String,
-        statusItemKey: String,
-        forceRestart: Bool,
-        allowRestart: Bool,
-        userRequested: Bool
+        statusItemKey: String
     ) -> ApplyResult {
         var didChange = false
 
@@ -635,6 +680,7 @@ final class ControlCenterMenuBarHider {
             arguments: ["-currentHost", "read", targetBundleID, statusItemKey]
         )?.trimmingCharacters(in: .whitespacesAndNewlines)
 
+        LoginTrace.write("defaults currentHost visible=\(currentVisible ?? "missing")")
         if currentVisible != "0" {
             let status = runProcess(
                 "/usr/bin/defaults",
@@ -684,6 +730,8 @@ final class ControlCenterMenuBarHider {
             i += 2
         }
 
+        LoginTrace.write("defaults hasEntry=\(existingIndex != nil) disallowed=\(alreadyDisallowed)")
+        LoginTrace.preferences(domainPath, "apply")
         if !alreadyDisallowed {
             if let idx = existingIndex {
                 trackedArray.remove(at: idx + 1)
@@ -719,16 +767,7 @@ final class ControlCenterMenuBarHider {
             didChange = true
         }
 
-        if didChange || forceRestart {
-            if allowRestart && (userRequested || takeAutomaticRestart()) {
-                if userRequested { log.notice("User-requested MenuBarAgent restart") }
-                runProcess("/usr/bin/killall", arguments: ["MenuBarAgent"])
-                return .applied(restarted: true)
-            }
-            return .applied(restarted: false)
-        }
-
-        return .alreadyApplied
+        return didChange ? .applied : .alreadyApplied
     }
 
     private nonisolated static func readTrackedArray(domainPath: String) -> [Any]? {

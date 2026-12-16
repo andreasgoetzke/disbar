@@ -7,12 +7,27 @@ import os
 final class LiveActivityLogWatcher {
     private var process: Process?
     private var buffer = Data()
+    private let onConnection: (pid_t) -> Void
     private let onEvent: () -> Void
     private var shouldRun = false
     private var eventTapToken: Int32 = NOTIFY_TOKEN_INVALID
     private static let log = Logger(subsystem: "com.stuible.Disbar", category: "watcher")
 
-    init(onEvent: @escaping () -> Void) { self.onEvent = onEvent }
+    init(onConnection: @escaping (pid_t) -> Void, onEvent: @escaping () -> Void) {
+        self.onConnection = onConnection
+        self.onEvent = onEvent
+    }
+
+    // The PID in the message belongs to the client. Use the emitting process
+    // from the compact log prefix to match the replacement MenuBarAgent.
+    static func connectedAgent(in line: String) -> pid_t? {
+        guard line.contains("SceneWorkspace clientDidConnectWith:"),
+              line.contains(#""com.apple.accessibility.AXVisualSupportAgent""#),
+              let prefix = line.range(of: " MenuBarAgent["),
+              let end = line[prefix.upperBound...].firstIndex(of: ":"),
+              let pid = pid_t(line[prefix.upperBound..<end]), pid > 0 else { return nil }
+        return pid
+    }
 
     func start() {
         shouldRun = true
@@ -22,7 +37,7 @@ final class LiveActivityLogWatcher {
         p.executableURL = URL(fileURLWithPath: "/usr/bin/log")
         p.arguments = [
             "stream", "--style", "compact", "--level", "default", "--predicate",
-            #"(process == "MenuBarAgent" AND category == "liveActivities" AND eventMessage CONTAINS "active") OR (process == "AXVisualSupportAgent" AND eventMessage CONTAINS "Showing the menu extra")"#
+            #"(process == "MenuBarAgent" AND category == "liveActivities" AND eventMessage CONTAINS "active") OR (process == "MenuBarAgent" AND category == "scenes" AND eventMessage CONTAINS "clientDidConnectWith" AND eventMessage CONTAINS "AXVisualSupportAgent") OR (process == "AXVisualSupportAgent" AND eventMessage CONTAINS "Showing the menu extra")"#
         ]
         let pipe = Pipe()
         p.standardOutput = pipe
@@ -37,8 +52,12 @@ final class LiveActivityLogWatcher {
                 // Ignore the stream header (it echoes the predicate, including "Showing the menu
                 // extra") and "dismissed" states.
                 if line.hasPrefix("Filtering the log data") { continue }
-                if line.contains(": active") || line.contains("Showing the menu extra") {
+                if let pid = Self.connectedAgent(in: line) {
+                    LoginTrace.write("scene connected agent=\(pid)")
+                    self.onConnection(pid)
+                } else if line.contains(": active") || line.contains("Showing the menu extra") {
                     Self.log.notice("log stream event: \(line.contains(": active") ? "live activity active" : "menu extra shown", privacy: .public)")
+                    LoginTrace.write(line.contains(": active") ? "live activity active" : "menu extra shown")
                     self.onEvent()
                 }
             }
@@ -63,6 +82,7 @@ final class LiveActivityLogWatcher {
         guard eventTapToken == NOTIFY_TOKEN_INVALID else { return }
         let status = notify_register_dispatch("com.apple.coregraphics.eventTapAdded", &eventTapToken, .main) { [weak self] _ in
             Self.log.notice("eventTapAdded notification received")
+            LoginTrace.write("eventTapAdded")
             self?.onEvent()
         }
         if status != NOTIFY_STATUS_OK {
