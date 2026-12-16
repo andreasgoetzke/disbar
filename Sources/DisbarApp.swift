@@ -261,6 +261,11 @@ struct RootView: View {
     }
 }
 
+/// Shared size for the app icon in the window headers, so every screen matches.
+enum AppIconHeader {
+    static let size: CGFloat = 48
+}
+
 struct OnboardingView: View {
     let onComplete: (_ enableNow: Bool) -> Void
 
@@ -275,7 +280,7 @@ struct OnboardingView: View {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: 48, height: 48)
+                    .frame(width: AppIconHeader.size, height: AppIconHeader.size)
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Welcome to Disbar")
@@ -476,7 +481,7 @@ struct SettingsView: View {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: 44, height: 44)
+                    .frame(width: AppIconHeader.size, height: AppIconHeader.size)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Disbar")
