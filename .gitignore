@@ -3,3 +3,7 @@ build/
 *.swp
 Vendor/
 dist/
+
+# Agent skills
+.claude/skills/
+skills-lock.json
