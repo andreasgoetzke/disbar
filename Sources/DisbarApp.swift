@@ -521,6 +521,7 @@ struct SettingsView: View {
                     }
                     .toggleStyle(.switch)
                     .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable || !fullDiskAccess)
+                    .opacity(ProtectionOverrideManager.isPrivateAPIAvailable && fullDiskAccess ? 1 : 0.4)
 
                     if !ProtectionOverrideManager.isPrivateAPIAvailable {
                         Text("Private Accessibility API unavailable on this macOS version.")
@@ -559,6 +560,7 @@ struct SettingsView: View {
                     }
                     .toggleStyle(.switch)
                     .disabled(!fullDiskAccess)
+                    .opacity(fullDiskAccess ? 1 : 0.4)
 
                     if !fullDiskAccess {
                         fullDiskAccessNotice("Full Disk Access is required to edit Control Center's Menu Bar allowlist.")
@@ -595,7 +597,8 @@ struct SettingsView: View {
                         }
                     }
 
-                    if let hiderError {
+                    // The Full Disk Access notice above already covers that case.
+                    if fullDiskAccess, let hiderError {
                         Text(hiderError)
                             .font(.caption)
                             .foregroundStyle(.orange)
