@@ -20,9 +20,13 @@ cask "disbar" do
   else
     uninstall quit:   "com.stuible.Disbar",
               script: {
-                executable: "#{appdir}/Disbar.app/Contents/MacOS/Disbar",
-                args:       ["--restore"],
-                sudo:       false,
+                # Launch through LaunchServices so macOS checks Disbar's own Full Disk Access, not
+                # the terminal's. If the restore still fails, uninstall anyway; the saved originals
+                # are kept for a reinstall's in-app Uninstall.
+                executable:   "/usr/bin/open",
+                args:         ["-W", "-n", "-a", "#{appdir}/Disbar.app", "--args", "--restore"],
+                sudo:         false,
+                must_succeed: false,
               }
   end
 

@@ -14,6 +14,9 @@ final class ControlCenterMenuBarHider {
     private let workQueue = DispatchQueue(label: "com.stuible.Disbar.ControlCenterHider", qos: .utility)
 
     private var isRunning = false
+    /// Bumped whenever watchers stop, so work started earlier (e.g. a manual Reapply) can't re-hide the
+    /// icon after the preference was restored.
+    private var session = 0
     private var isApplying = false
     private var isFlipping = false
     private var pacing = MenuBarPacing()
@@ -91,6 +94,7 @@ final class ControlCenterMenuBarHider {
 
     /// Stops background watchers without reverting the Control Center preference (used on app termination).
     func stopWatchers() {
+        session += 1
         guard isRunning else { return }
         isRunning = false
         pendingEventWork.forEach { $0.cancel() }
@@ -182,6 +186,7 @@ final class ControlCenterMenuBarHider {
         // While the icon is (or was just) showing, look on every check, even during a long wait,
         // so a hide is noticed and the episode closes even if Disbar isn't attempting anything.
         let watchIcon = !forceRestart && AXIsProcessTrusted() && Self.episodeActive
+        let startedSession = session
 
         workQueue.async { [weak self] in
             // Re-check on screen right before escalating so a stale flag never triggers a restart.
@@ -208,6 +213,7 @@ final class ControlCenterMenuBarHider {
             Task { @MainActor [weak self] in
                 guard let self else { return }
                 self.isApplying = false
+                guard self.session == startedSession else { return }
                 if confirmedHidden {
                     // Icon has stayed gone: the episode is over, start fresh next time.
                     self.resetEpisodePacing()
@@ -361,6 +367,7 @@ final class ControlCenterMenuBarHider {
         restartPending = true
         consecutiveFlipFailures = 0
         pacing.restarted(at: uptime)
+        let startedSession = session
         Task { @MainActor [weak self] in
             let command = Process()
             command.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
@@ -372,7 +379,7 @@ final class ControlCenterMenuBarHider {
             }
             guard let self else { return }
             self.restartPending = false
-            guard self.isRunning || manual else { return }
+            guard self.session == startedSession, self.isRunning || manual else { return }
             if manual {
                 self.removeIconIfVisible(manual: true)
             } else if replaced && Date() < self.launchWindowEnds {

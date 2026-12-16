@@ -198,10 +198,20 @@ enum ProtectionOverrideManager {
     /// Hides or shows every detected client in the background, then calls `completion` on main with
     /// the refreshed client list.
     static func setAllDetectedInBackground(_ hidden: Bool, completion: @escaping ([DetectedClient]) -> Void) {
+        #if !DISBAR_TEST
+        // Settings polls Full Disk Access once a second; re-check so a just-revoked grant doesn't
+        // flip the setting for a change that can't be saved.
+        guard ControlCenterMenuBarHider.fullDiskAccessGranted() else {
+            loadDetectedClients(completion: completion)
+            return
+        }
+        #endif
         UserDefaults.standard.set(hidden, forKey: automaticKey)
         queue.async {
-            guard !restoring.withLock({ $0 }) else { return }
-            if isPrivateAPIAvailable { setAllDetected(hidden, includingSelf: false) }
+            // During uninstall restore, skip the change but still report back so callers never hang.
+            if !restoring.withLock({ $0 }) && isPrivateAPIAvailable {
+                setAllDetected(hidden, includingSelf: false)
+            }
             let clients = detectedClients()
             DispatchQueue.main.async { completion(clients) }
         }
@@ -218,7 +228,12 @@ enum ProtectionOverrideManager {
     static func restore() async -> Bool {
         restoring.withLock { $0 = true }
         return await withCheckedContinuation { continuation in
-            queue.async { continuation.resume(returning: restoreOriginals()) }
+            queue.async {
+                let ok = restoreOriginals()
+                // Restore runs right before quitting; on failure let the app keep working.
+                if !ok { restoring.withLock { $0 = false } }
+                continuation.resume(returning: ok)
+            }
         }
     }
 
@@ -256,12 +271,15 @@ enum ProtectionOverrideManager {
                 ids.append(id)
             }
         }
-        let count = originals.count
-        for id in ids where originals[id] == nil && before.contains(id) != hidden {
-            originals[id] = !hidden
-        }
-        if originals.count != count { defaults.set(originals, forKey: originalsKey) }
+        let candidates = ids.filter { originals[$0] == nil && before.contains($0) != hidden }
         setHidden(hidden, forClients: ids, savedBefore: before)
+        // Record originals only for changes that actually reached disk, so a failed write never
+        // makes uninstall "restore" apps Disbar didn't change.
+        guard !candidates.isEmpty, let after = persistedHiddenClients() else { return }
+        let changed = candidates.filter { after.contains($0) == hidden }
+        guard !changed.isEmpty else { return }
+        for id in changed { originals[id] = !hidden }
+        defaults.set(originals, forKey: originalsKey)
     }
 
     /// The private setter first. If macOS didn't save that (seen on 27.3: cfprefsd rejects the
@@ -269,14 +287,13 @@ enum ProtectionOverrideManager {
     /// Disbar's Full Disk Access, then post the same notification the setter would have. Writes only
     /// from a list just read back from disk, never from a failed read. Credit: Firas Aleem (#9).
     private static func setHidden(_ hidden: Bool, forClients ids: [String], savedBefore: [String]) {
-        #if !DISBAR_TEST
-        guard let setter = setHiddenSymbol else { return }
-        #endif
-
         let pending = ids.filter { savedBefore.contains($0) != hidden }
         guard !pending.isEmpty else { return }
         #if !DISBAR_TEST
-        for id in pending { _ = setter(id as CFString, hidden) }
+        // Without the private setter, the defaults fallback below still saves the change.
+        if let setter = setHiddenSymbol {
+            for id in pending { _ = setter(id as CFString, hidden) }
+        }
         #endif
 
         let verb = hidden ? "hidden" : "shown"

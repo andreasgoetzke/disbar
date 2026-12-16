@@ -4,7 +4,6 @@ import Foundation
 /// Live Activity or re-shows its fallback menu bar icon, instead of waiting for a timer.
 final class LiveActivityLogWatcher {
     private var process: Process?
-    private var buffer = Data()
     private let onConnection: (pid_t) -> Void
     private let onEvent: () -> Void
     private var shouldRun = false
@@ -37,29 +36,40 @@ final class LiveActivityLogWatcher {
         let pipe = Pipe()
         p.standardOutput = pipe
         p.standardError = FileHandle.nullDevice
-        pipe.fileHandleForReading.readabilityHandler = { [weak self] h in
+        let onConnection = onConnection
+        let onEvent = onEvent
+        // One buffer per process, touched only by its serial readability handler.
+        var buffer = Data()
+        pipe.fileHandleForReading.readabilityHandler = { h in
             let data = h.availableData
-            guard let self, !data.isEmpty else { return }
-            self.buffer.append(data)
-            while let nl = self.buffer.firstIndex(of: 0x0A) {
-                let line = String(decoding: self.buffer[..<nl], as: UTF8.self)
-                self.buffer.removeSubrange(...nl)
+            guard !data.isEmpty else {
+                h.readabilityHandler = nil
+                return
+            }
+            buffer.append(data)
+            while let nl = buffer.firstIndex(of: 0x0A) {
+                let line = String(decoding: buffer[..<nl], as: UTF8.self)
+                buffer.removeSubrange(...nl)
                 // Ignore the stream header (it echoes the predicate, including "Showing the menu
                 // extra") and "dismissed" states.
                 if line.hasPrefix("Filtering the log data") { continue }
                 if let pid = Self.connectedAgent(in: line) {
-                    self.onConnection(pid)
+                    onConnection(pid)
                 } else if line.contains(": active") || line.contains("Showing the menu extra") {
-                    self.onEvent()
+                    onEvent()
                 }
             }
         }
-        p.terminationHandler = { [weak self] _ in
+        p.terminationHandler = { [weak self] ended in
             DispatchQueue.main.async {
-                guard let self else { return }
+                pipe.fileHandleForReading.readabilityHandler = nil
+                // A stop()/start() may already have replaced this process; leave the new one alone.
+                guard let self, self.process === ended else { return }
                 self.process = nil
                 if self.shouldRun {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if self.shouldRun { self.start() } }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+                        if let self, self.shouldRun { self.start() }
+                    }
                 }
             }
         }
@@ -68,7 +78,10 @@ final class LiveActivityLogWatcher {
 
     func stop() {
         shouldRun = false
-        process?.terminate()
+        if let process, process.isRunning { process.terminate() }
+        (process?.standardOutput as? Pipe)?.fileHandleForReading.readabilityHandler = nil
         process = nil
     }
+
+    deinit { stop() }
 }

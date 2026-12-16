@@ -88,6 +88,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let forceReapply = CommandLine.arguments.contains("--reapply")
 
         if AppMover.moveToApplicationsIfNeeded() { return }
+        installTerminationSignalHandler()
         LoginItemManager.migrateLegacyLaunchAgent()
         _ = UpdaterManager.shared
 
@@ -96,6 +97,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if !isBackgroundLaunch {
             showSettingsWindow()
         }
+    }
+
+    private var terminationSource: DispatchSourceSignal?
+
+    /// `kill`/launchd send SIGTERM, which skips applicationWillTerminate and would orphan the
+    /// `log stream` child. Stop watchers first, then exit.
+    private func installTerminationSignalHandler() {
+        signal(SIGTERM, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        source.setEventHandler {
+            MenuBarHidingManager.shared.handleApplicationWillTerminate()
+            exit(0)
+        }
+        source.resume()
+        terminationSource = source
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -216,6 +232,8 @@ struct DisbarMain {
         if CommandLine.arguments.dropFirst().first == "--restore" {
             Task { @MainActor in
                 let ok = await Uninstaller.restore()
+                // The app is being removed either way; don't leave a Login Item pointing at it.
+                LoginItemManager.setEnabled(false)
                 exit(ok ? 0 : 1)
             }
             dispatchMain()
