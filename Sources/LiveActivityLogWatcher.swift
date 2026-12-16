@@ -72,11 +72,15 @@ final class LiveActivityLogWatcher {
             Task { @MainActor [weak self] in
                 pipe.fileHandleForReading.readabilityHandler = nil
                 // A stop()/start() may already have replaced this process; leave the new one alone.
-                guard let self, self.process === ended else { return }
-                self.process = nil
-                guard self.shouldRun else { return }
+                // The strong reference is scoped to this closure so the backoff doesn't keep the watcher alive.
+                let restart: Bool = {
+                    guard let self, self.process === ended else { return false }
+                    self.process = nil
+                    return self.shouldRun
+                }()
+                guard restart else { return }
                 try? await Task.sleep(for: .seconds(2))
-                if self.shouldRun { self.start() }
+                if let self, self.shouldRun { self.start() }
             }
         }
         do { try p.run(); process = p } catch { process = nil }

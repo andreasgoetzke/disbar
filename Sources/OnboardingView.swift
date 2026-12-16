@@ -87,8 +87,8 @@ struct OnboardingView: View {
             }
         }
         .task {
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1))
+            // Stop as soon as the sleep is cancelled, so a closing view never polls once more.
+            while (try? await Task.sleep(for: .seconds(1))) != nil {
                 pollPermissions()
             }
         }
