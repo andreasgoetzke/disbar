@@ -12,7 +12,11 @@ struct DetectedClient: Identifiable, Hashable {
 }
 
 enum ProtectionOverrideManager {
+    #if DISBAR_TEST
+    private static let universalAccessDomain = "org.disbar.fixture.\(getpid())" as CFString
+    #else
     private static let universalAccessDomain = "com.apple.universalaccess" as CFString
+    #endif
     private static let log = Logger(subsystem: "com.stuible.Disbar", category: "liveActivity")
 
     private typealias GetHiddenFn = @convention(c) (CFString) -> Bool
@@ -166,6 +170,10 @@ enum ProtectionOverrideManager {
     private static let queue = DispatchQueue(label: "com.stuible.Disbar.liveActivity", qos: .utility)
     private static let hideAllQueued = OSAllocatedUnfairLock(initialState: false)
 
+    static let automaticKey = "hideLiveActivitiesAutomatically"
+    private static let originalsKey = "originalLiveActivityStates"
+    private static let restoring = OSAllocatedUnfairLock(initialState: false)
+
     /// Hides every detected client and Disbar itself, in the background. Calls that arrive while one
     /// is already waiting to run are folded into it, so bursts of events cost one pass.
     static func hideAllInBackground() {
@@ -177,6 +185,8 @@ enum ProtectionOverrideManager {
         guard !alreadyQueued else { return }
         queue.async {
             hideAllQueued.withLock { $0 = false }
+            guard !restoring.withLock({ $0 }),
+                  UserDefaults.standard.object(forKey: automaticKey) as? Bool ?? true else { return }
             setAllDetected(true, includingSelf: true)
         }
     }
@@ -184,7 +194,9 @@ enum ProtectionOverrideManager {
     /// Hides or shows every detected client in the background, then calls `completion` on main with
     /// the refreshed client list.
     static func setAllDetectedInBackground(_ hidden: Bool, completion: @escaping ([DetectedClient]) -> Void) {
+        UserDefaults.standard.set(hidden, forKey: automaticKey)
         queue.async {
+            guard !restoring.withLock({ $0 }) else { return }
             if isPrivateAPIAvailable { setAllDetected(hidden, includingSelf: false) }
             let clients = detectedClients()
             DispatchQueue.main.async { completion(clients) }
@@ -199,10 +211,26 @@ enum ProtectionOverrideManager {
         }
     }
 
-    /// Blocks until done. Only for Uninstall, which quits right after.
-    static func showAllDetectedSynchronously() {
-        guard isPrivateAPIAvailable else { return }
-        queue.sync { setAllDetected(false, includingSelf: false) }
+    static func restore() async -> Bool {
+        restoring.withLock { $0 = true }
+        return await withCheckedContinuation { continuation in
+            queue.async { continuation.resume(returning: restoreOriginals()) }
+        }
+    }
+
+    private static func restoreOriginals() -> Bool {
+        let defaults = UserDefaults.standard
+        guard let originals = defaults.dictionary(forKey: originalsKey) as? [String: Bool] else { return true }
+        for hidden in [true, false] {
+            let ids = originals.filter { $0.value == hidden }.map(\.key)
+            guard !ids.isEmpty else { continue }
+            guard let saved = persistedHiddenClients() else { return false }
+            setHidden(hidden, forClients: ids, savedBefore: saved)
+        }
+        guard let saved = persistedHiddenClients(),
+              originals.allSatisfy({ saved.contains($0.key) == $0.value }) else { return false }
+        defaults.removeObject(forKey: originalsKey)
+        return true
     }
 
     private static func setAllDetected(_ hidden: Bool, includingSelf: Bool) {
@@ -211,20 +239,34 @@ enum ProtectionOverrideManager {
         if includingSelf, let bid = Bundle.main.bundleIdentifier, !ids.contains(bid) {
             ids.append(bid)
         }
-        setHidden(hidden, forClients: ids, savedBefore: hiddenClients(in: saved))
+        guard let before = hiddenClients(in: saved) else {
+            log.error("Cannot save original Live Activity settings. Skipping change.")
+            return
+        }
+        let defaults = UserDefaults.standard
+        var originals = defaults.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
+        let count = originals.count
+        for id in ids where originals[id] == nil && before.contains(id) != hidden {
+            originals[id] = !hidden
+        }
+        if originals.count != count { defaults.set(originals, forKey: originalsKey) }
+        setHidden(hidden, forClients: ids, savedBefore: before)
     }
 
     /// The private setter first. If macOS didn't save that (seen on 27.3: cfprefsd rejects the
     /// in-process write), fall back to `/usr/bin/defaults`, which runs as a separate process with
     /// Disbar's Full Disk Access, then post the same notification the setter would have. Writes only
     /// from a list just read back from disk, never from a failed read. Credit: Firas Aleem (#9).
-    private static func setHidden(_ hidden: Bool, forClients ids: [String], savedBefore: [String]?) {
+    private static func setHidden(_ hidden: Bool, forClients ids: [String], savedBefore: [String]) {
+        #if !DISBAR_TEST
         guard let setter = setHiddenSymbol else { return }
+        #endif
 
-        // Skip clients already saved in the wanted state. If the read failed, try them all.
-        let pending = savedBefore.map { saved in ids.filter { saved.contains($0) != hidden } } ?? ids
+        let pending = ids.filter { savedBefore.contains($0) != hidden }
         guard !pending.isEmpty else { return }
+        #if !DISBAR_TEST
         for id in pending { _ = setter(id as CFString, hidden) }
+        #endif
 
         let verb = hidden ? "hidden" : "shown"
         guard let afterSetter = persistedHiddenClients() else {
@@ -240,7 +282,9 @@ enum ProtectionOverrideManager {
         log.notice("macOS didn't save the Live Activity change for \(unsaved.joined(separator: ", "), privacy: .public); writing with defaults")
         let updated = updatedHiddenClients(afterSetter, ids: unsaved, hidden: hidden)
         if runDefaults(["write", universalAccessDomain as String, hiddenClientsKey, "-array"] + updated) != nil {
+            #if !DISBAR_TEST
             notify_post(hiddenClientsChanged)
+            #endif
         }
 
         let stillUnsaved = persistedHiddenClients().map { saved in unsaved.filter { saved.contains($0) != hidden } } ?? unsaved

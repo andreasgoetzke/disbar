@@ -215,7 +215,14 @@ extension Notification.Name {
 
 @main
 struct DisbarMain {
-    static func main() {
+    @MainActor static func main() {
+        if CommandLine.arguments.dropFirst().first == "--restore" {
+            Task { @MainActor in
+                let ok = await Uninstaller.restore()
+                exit(ok ? 0 : 1)
+            }
+            dispatchMain()
+        }
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
@@ -430,6 +437,7 @@ struct PermissionStepCard: View {
 struct SettingsView: View {
     let onOpenPermissionsGuide: () -> Void
 
+    @AppStorage(ProtectionOverrideManager.automaticKey) private var hideActivities = true
     @State private var clients: [DetectedClient] = []
     @State private var hideIconEnabled = MenuBarHidingManager.shared.isEnabled
     @State private var startAtLogin = LoginItemManager.isEnabled
@@ -503,19 +511,19 @@ struct SettingsView: View {
             GroupBox {
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: Binding(
-                        get: { allLiveActivitiesHidden },
+                        get: { hideActivities },
                         set: { toggleAllLiveActivities($0) }
                     )) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Hide Live Activity (All Detected Apps)")
                                 .font(.body.weight(.medium))
-                            Text("Immediately hides the Dynamic Island / Live Activity pill without admin prompts.")
+                            Text("Hide detected Live Activities and keep hiding new ones while menu bar hiding is on.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
                     .toggleStyle(.switch)
-                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable || clients.isEmpty)
+                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable)
 
                     if !ProtectionOverrideManager.isPrivateAPIAvailable {
                         Text("Private Accessibility API unavailable on this macOS version.")

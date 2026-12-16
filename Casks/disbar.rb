@@ -14,7 +14,17 @@ cask "disbar" do
 
   app "Disbar.app"
 
-  uninstall quit: "com.stuible.Disbar"
+  # Older binaries would launch the GUI and wait forever on --restore.
+  if version.to_s == "1.3.3"
+    uninstall quit: "com.stuible.Disbar"
+  else
+    uninstall quit:   "com.stuible.Disbar",
+              script: {
+                executable: "#{appdir}/Disbar.app/Contents/MacOS/Disbar",
+                args:       ["--restore"],
+                sudo:       false,
+              }
+  end
 
   zap trash: [
     "~/Library/Preferences/com.stuible.Disbar.plist",

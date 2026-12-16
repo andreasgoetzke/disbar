@@ -46,6 +46,9 @@ extension ControlCenterMenuBarHider {
     @MainActor static func main() async throws {
         ControlCenterMenuBarHider.testPacing()
         testHiddenClients()
+        #if DISBAR_TEST
+        await ControlCenterMenuBarHider.testRestore()
+        #endif
         let old = Process()
         old.executableURL = URL(fileURLWithPath: "/bin/sleep")
         old.arguments = ["0.4"]
@@ -88,3 +91,53 @@ func testHiddenClients() {
     precondition(M.updatedHiddenClients(saved, ids: ["missing"], hidden: false) == saved)
     print("PASS: hidden list updates keep order and unrelated opt-outs, without duplicates")
 }
+
+#if DISBAR_TEST
+extension ControlCenterMenuBarHider {
+    static func testRestore() async {
+        let target = "org.disbar.fixture.\(getpid())"
+        let domain = target + ".group"
+        let key = "example"
+        let defaults = UserDefaults.standard
+        defer {
+            runProcess("/usr/bin/defaults", arguments: ["-currentHost", "delete", target])
+            for name in [domain, target, ProcessInfo.processInfo.processName] {
+                defaults.removePersistentDomain(forName: name)
+            }
+        }
+
+        let pair: [Any] = [["bundle": ["_0": target]], ["isAllowed": true, "extra": "keep"] as [String: Any]]
+        let data = try! PropertyListSerialization.data(fromPropertyList: pair, format: .binary, options: 0)
+        let hex = data.map { String(format: "%02x", $0) }.joined()
+        precondition(runProcess("/usr/bin/defaults", arguments: ["write", domain, "trackedApplications", "-data", hex]) == 0)
+        precondition(runProcess("/usr/bin/defaults", arguments: ["-currentHost", "write", target, key, "-bool", "true"]) == 0)
+        precondition(applyIfNeeded(domainPath: domain, targetBundleID: target, statusItemKey: key).changed)
+        for allowed in [true, false] {
+            precondition(writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: allowed))
+        }
+        precondition(restoreMenu(domain: domain, target: target, key: key))
+        precondition(NSArray(array: readTrackedArray(domainPath: domain)!).isEqual(to: pair))
+        precondition(runProcessOutput("/usr/bin/defaults", arguments: ["-currentHost", "read", target, key]) == "1\n")
+        print("PASS: restore original menu visibility and complete tracked entry after repeated writes")
+
+        typealias M = ProtectionOverrideManager
+        let suite = UserDefaults(suiteName: target)!
+        let state = ["clients": [["client": ["identityKey": "bundle:active"]]]]
+        suite.set(try! PropertyListSerialization.data(fromPropertyList: state, format: .binary, options: 0),
+                  forKey: "DisplayInUseState")
+        suite.set(["original"], forKey: "APIUsageLiveActivityHiddenClients")
+        suite.synchronize()
+        precondition(M.persistedHiddenClients() == ["original"])
+        M.hideAllInBackground()
+        _ = await withCheckedContinuation { c in M.loadDetectedClients { c.resume(returning: $0) } }
+        precondition(M.persistedHiddenClients() == ["original", "active"])
+        await withCheckedContinuation { c in M.setAllDetectedInBackground(false) { _ in c.resume() } }
+        M.hideAllInBackground()
+        await withCheckedContinuation { c in M.loadDetectedClients { _ in c.resume() } }
+        precondition(M.persistedHiddenClients() == [])
+        let ok = await M.restore()
+        precondition(ok && M.persistedHiddenClients() == ["original"])
+        print("PASS: automatic checks respect Show and uninstall restores original opt-outs")
+    }
+}
+#endif
