@@ -71,7 +71,7 @@ extension ControlCenterMenuBarHider {
         let timedOut = await RestartMonitor.observe(command: slow, oldPID: getpid(),
             replacement: { getpid() }, timeout: 0.3)
         precondition(!timedOut)
-        slow.waitUntilExit()
+        while slow.isRunning { try await Task.sleep(nanoseconds: 20_000_000) }
         precondition(slow.terminationReason == .uncaughtSignal)
         print("PASS: delayed replacement and timeout using isolated helper processes")
     }
@@ -142,6 +142,9 @@ extension ControlCenterMenuBarHider {
         M.hideAllInBackground()
         await withCheckedContinuation { c in M.loadDetectedClients { _ in c.resume() } }
         precondition(M.persistedHiddenClients() == [])
+        // Hide again: clients hidden before Show was turned on come back, not just active ones.
+        await withCheckedContinuation { c in M.setAllDetectedInBackground(true) { _ in c.resume() } }
+        precondition(Set(M.persistedHiddenClients() ?? []) == ["original", "active"])
         let ok = await M.restore()
         precondition(ok && M.persistedHiddenClients() == ["original"])
         print("PASS: automatic checks respect Show and uninstall restores original opt-outs")

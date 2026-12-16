@@ -187,6 +187,10 @@ enum ProtectionOverrideManager {
             hideAllQueued.withLock { $0 = false }
             guard !restoring.withLock({ $0 }),
                   UserDefaults.standard.object(forKey: automaticKey) as? Bool ?? true else { return }
+            #if !DISBAR_TEST
+            // Without Full Disk Access macOS rejects the write and the fallback can't run either.
+            guard ControlCenterMenuBarHider.fullDiskAccessGranted() else { return }
+            #endif
             setAllDetected(true, includingSelf: true)
         }
     }
@@ -245,6 +249,13 @@ enum ProtectionOverrideManager {
         }
         let defaults = UserDefaults.standard
         var originals = defaults.dictionary(forKey: originalsKey) as? [String: Bool] ?? [:]
+        // Showing covers every client in the hidden list, but only active clients count as detected
+        // once shown. Re-hide the ones that were hidden before Disbar showed them, or they're lost.
+        if hidden {
+            for (id, wasHidden) in originals.sorted(by: { $0.key < $1.key }) where wasHidden && !ids.contains(id) {
+                ids.append(id)
+            }
+        }
         let count = originals.count
         for id in ids where originals[id] == nil && before.contains(id) != hidden {
             originals[id] = !hidden
