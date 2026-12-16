@@ -58,7 +58,12 @@ final class MenuBarHidingManager {
     }
 
     private func start(forceRestart: Bool = false) {
-        ProtectionOverrideManager.hideAllInBackground()
+        if ProtectionOverrideManager.isPrivateAPIAvailable {
+            ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(true)
+            if let bid = Bundle.main.bundleIdentifier {
+                ProtectionOverrideManager.setLiveActivityHidden(true, forClient: bid)
+            }
+        }
         ControlCenterMenuBarHider.shared.start(forceRestart: forceRestart)
     }
 }
@@ -89,9 +94,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         if AppMover.moveToApplicationsIfNeeded() { return }
         LoginItemManager.migrateLegacyLaunchAgent()
-        #if LOGIN_TRACE
-        LoginTrace.watch()
-        #endif
         _ = UpdaterManager.shared
 
         MenuBarHidingManager.shared.startIfEnabled(forceReapply: forceReapply)
@@ -215,14 +217,7 @@ extension Notification.Name {
 
 @main
 struct DisbarMain {
-    @MainActor static func main() {
-        if CommandLine.arguments.dropFirst().first == "--restore" {
-            Task { @MainActor in
-                let ok = await Uninstaller.restore()
-                exit(ok ? 0 : 1)
-            }
-            dispatchMain()
-        }
+    static func main() {
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
@@ -266,11 +261,6 @@ struct RootView: View {
     }
 }
 
-/// Shared size for the app icon in the window headers, so every screen matches.
-enum AppIconHeader {
-    static let size: CGFloat = 48
-}
-
 struct OnboardingView: View {
     let onComplete: (_ enableNow: Bool) -> Void
 
@@ -285,7 +275,7 @@ struct OnboardingView: View {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: AppIconHeader.size, height: AppIconHeader.size)
+                    .frame(width: 48, height: 48)
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Welcome to Disbar")
@@ -437,7 +427,6 @@ struct PermissionStepCard: View {
 struct SettingsView: View {
     let onOpenPermissionsGuide: () -> Void
 
-    @AppStorage(ProtectionOverrideManager.automaticKey) private var hideActivities = true
     @State private var clients: [DetectedClient] = []
     @State private var hideIconEnabled = MenuBarHidingManager.shared.isEnabled
     @State private var startAtLogin = LoginItemManager.isEnabled
@@ -487,7 +476,7 @@ struct SettingsView: View {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable()
                     .interpolation(.high)
-                    .frame(width: AppIconHeader.size, height: AppIconHeader.size)
+                    .frame(width: 44, height: 44)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Disbar")
@@ -511,19 +500,19 @@ struct SettingsView: View {
             GroupBox {
                 VStack(alignment: .leading, spacing: 8) {
                     Toggle(isOn: Binding(
-                        get: { hideActivities },
+                        get: { allLiveActivitiesHidden },
                         set: { toggleAllLiveActivities($0) }
                     )) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Hide Live Activity (All Detected Apps)")
                                 .font(.body.weight(.medium))
-                            Text("Hide detected Live Activities and keep hiding new ones while menu bar hiding is on.")
+                            Text("Immediately hides the Dynamic Island / Live Activity pill without admin prompts.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
                     .toggleStyle(.switch)
-                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable)
+                    .disabled(!ProtectionOverrideManager.isPrivateAPIAvailable || clients.isEmpty)
 
                     if !ProtectionOverrideManager.isPrivateAPIAvailable {
                         Text("Private Accessibility API unavailable on this macOS version.")
@@ -683,7 +672,7 @@ struct SettingsView: View {
     }
 
     private func refreshState() {
-        ProtectionOverrideManager.loadDetectedClients { clients = $0 }
+        clients = ProtectionOverrideManager.detectedClients()
         fullDiskAccess = ControlCenterMenuBarHider.shared.hasFullDiskAccess
         controlCenterApplied = ControlCenterMenuBarHider.shared.isApplied
         axTrusted = AXIsProcessTrusted()
@@ -698,7 +687,8 @@ struct SettingsView: View {
     }
 
     private func toggleAllLiveActivities(_ hidden: Bool) {
-        ProtectionOverrideManager.setAllDetectedInBackground(hidden) { clients = $0 }
+        ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(hidden)
+        refreshState()
     }
 
     private func toggleHideIcon(_ enabled: Bool) {

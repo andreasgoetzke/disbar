@@ -22,7 +22,7 @@ Prefer Homebrew? See [Install with Homebrew](#install-with-homebrew).
 5. **Close the window:** Disbar keeps running invisibly, with no Dock or menu bar icon. Reopen it from Applications anytime to change settings.
 
 ### Uninstalling
-Open Disbar and click **Uninstall…**. Disbar restores the menu bar and Live Activity settings it saved before changing them, removes itself from Login Items, and moves itself to the Trash.
+Open Disbar and click **Uninstall…**. Disbar puts the menu bar icon and Live Activities back the way macOS had them, removes itself from Login Items, and moves itself to the Trash.
 
 ---
 
@@ -30,10 +30,8 @@ Open Disbar and click **Uninstall…**. Disbar restores the menu bar and Live Ac
 
 In macOS 27.3, apps granted **System & App Protection Override** (formerly *Accessibility* in earlier macOS versions) trigger a persistent Live Activity (and Dynamic Island pill on supported MacBook Pros). Even after turning off the per-app Live Activity switch in System Settings, macOS replaces it with a permanent fallback menu bar icon owned by `AXVisualSupportAgent` that cannot be hidden through normal macOS settings.
 
-Older versions did not save original settings. Disbar leaves settings without a saved original alone.
-
 ### How Disbar Works
-- **Hide Live Activity:** calls `_AXAPIUsageSetLiveActivityHiddenForClient` in `/usr/lib/libAccessibility.dylib` for every app macOS lists as a Protection Override client. Turning this option off keeps Live Activities visible across checks and launches. When enabled with menu bar hiding, Disbar follows the public unified log (`MenuBarAgent` Live Activity events) to catch new apps within a second or two, with a 15-second check as a backup.
+- **Hide Live Activity:** calls `_AXAPIUsageSetLiveActivityHiddenForClient` in `/usr/lib/libAccessibility.dylib` for every app macOS lists as a Protection Override client. Disbar follows the public unified log (`MenuBarAgent` Live Activity events) to catch new apps within a second or two, with a 15-second check as a backup.
 - **Hide Fallback Menu Bar Icon:** sets `NSStatusItem VisibleCC Item-0 = false` for `AXVisualSupportAgent` and adds it to Control Center's `trackedApplications` list (System Settings → Menu Bar → Allow in the Menu Bar) as not allowed. If the icon still shows, Disbar briefly marks it as allowed and then not allowed again while `MenuBarAgent` is running. `MenuBarAgent` treats that change as the user removing the icon, so no ⌘-drag is needed.
 - **Everything else keeps working:** Focus, Live Activities from other apps, and Clock → Notification Center all work normally.
 - **SIP stays enabled:** Disbar never modifies system files or requires disabling System Integrity Protection.
@@ -47,7 +45,7 @@ brew trust stuible/tap   # newer Homebrew asks you to trust third-party taps onc
 brew install --cask stuible/tap/disbar
 ```
 
-Then open Disbar from Applications and follow the setup above. Disbar updates itself, so `brew upgrade` isn't needed. Use `brew uninstall --cask disbar` to remove it. Casks newer than 1.3.3 run Disbar’s restore command before removal. For older casks, use **Uninstall…** in Disbar first.
+Then open Disbar from Applications and follow the setup above. Disbar updates itself, so `brew upgrade` isn't needed. To remove it, click **Uninstall…** in Disbar first (this restores macOS's defaults), or run `brew uninstall --cask disbar`.
 
 ---
 

@@ -144,14 +144,6 @@ final class UpdaterManager: ObservableObject {
 
 @MainActor
 enum Uninstaller {
-    static func restore() async -> Bool {
-        let menuOK = await withCheckedContinuation { continuation in
-            ControlCenterMenuBarHider.shared.restorePreferences { continuation.resume(returning: $0) }
-        }
-        let activitiesOK = await ProtectionOverrideManager.restore()
-        return menuOK && activitiesOK
-    }
-
     static func confirmAndUninstall() {
         let alert = NSAlert()
         alert.messageText = "Uninstall Disbar?"
@@ -161,22 +153,15 @@ enum Uninstaller {
         alert.buttons.first?.hasDestructiveAction = true
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
-        Task {
-            NSApp.windows.forEach { $0.orderOut(nil) }
-            guard await restore() else {
-                let error = NSAlert()
-                error.messageText = "Could not restore all settings"
-                error.informativeText = "Check Full Disk Access, then reopen Disbar and try uninstalling again. Your saved settings have been kept."
-                error.runModal()
-                NSApp.terminate(nil)
-                return
-            }
-            LoginItemManager.setEnabled(false)
-            if let bid = Bundle.main.bundleIdentifier {
-                UserDefaults.standard.removePersistentDomain(forName: bid)
-            }
-            try? FileManager.default.trashItem(at: Bundle.main.bundleURL, resultingItemURL: nil)
-            NSApp.terminate(nil)
+        ControlCenterMenuBarHider.shared.restoreSynchronously()
+        if ProtectionOverrideManager.isPrivateAPIAvailable {
+            ProtectionOverrideManager.setLiveActivityHiddenForAllDetected(false)
         }
+        LoginItemManager.setEnabled(false)
+        if let bid = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: bid)
+        }
+        try? FileManager.default.trashItem(at: Bundle.main.bundleURL, resultingItemURL: nil)
+        NSApp.terminate(nil)
     }
 }

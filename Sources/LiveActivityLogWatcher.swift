@@ -1,6 +1,4 @@
 import Foundation
-import notify
-import os
 
 /// Streams the public unified log so Disbar reacts the moment macOS starts a Protection Override
 /// Live Activity or re-shows its fallback menu bar icon, instead of waiting for a timer.
@@ -10,8 +8,6 @@ final class LiveActivityLogWatcher {
     private let onConnection: (pid_t) -> Void
     private let onEvent: () -> Void
     private var shouldRun = false
-    private var eventTapToken: Int32 = NOTIFY_TOKEN_INVALID
-    private static let log = Logger(subsystem: "com.stuible.Disbar", category: "watcher")
 
     init(onConnection: @escaping (pid_t) -> Void, onEvent: @escaping () -> Void) {
         self.onConnection = onConnection
@@ -31,7 +27,6 @@ final class LiveActivityLogWatcher {
 
     func start() {
         shouldRun = true
-        startEventTapNotification()
         guard process == nil else { return }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/log")
@@ -53,11 +48,8 @@ final class LiveActivityLogWatcher {
                 // extra") and "dismissed" states.
                 if line.hasPrefix("Filtering the log data") { continue }
                 if let pid = Self.connectedAgent(in: line) {
-                    LoginTrace.write("scene connected agent=\(pid)")
                     self.onConnection(pid)
                 } else if line.contains(": active") || line.contains("Showing the menu extra") {
-                    Self.log.notice("log stream event: \(line.contains(": active") ? "live activity active" : "menu extra shown", privacy: .public)")
-                    LoginTrace.write(line.contains(": active") ? "live activity active" : "menu extra shown")
                     self.onEvent()
                 }
             }
@@ -74,28 +66,7 @@ final class LiveActivityLogWatcher {
         do { try p.run(); process = p } catch { process = nil }
     }
 
-    /// Experimental second trigger: macOS posts this Darwin notification whenever an app installs a
-    /// CGEvent tap, which is what starts a Protection Override Live Activity. Cheaper than the log
-    /// stream; kept alongside it while we confirm it fires for every app. Credit: NoLive
-    /// (https://github.com/syscl/NoLive).
-    private func startEventTapNotification() {
-        guard eventTapToken == NOTIFY_TOKEN_INVALID else { return }
-        let status = notify_register_dispatch("com.apple.coregraphics.eventTapAdded", &eventTapToken, .main) { [weak self] _ in
-            Self.log.notice("eventTapAdded notification received")
-            LoginTrace.write("eventTapAdded")
-            self?.onEvent()
-        }
-        if status != NOTIFY_STATUS_OK {
-            eventTapToken = NOTIFY_TOKEN_INVALID
-            Self.log.error("Couldn't register for eventTapAdded (status \(status))")
-        }
-    }
-
     func stop() {
-        if eventTapToken != NOTIFY_TOKEN_INVALID {
-            notify_cancel(eventTapToken)
-            eventTapToken = NOTIFY_TOKEN_INVALID
-        }
         shouldRun = false
         process?.terminate()
         process = nil

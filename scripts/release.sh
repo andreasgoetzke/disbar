@@ -14,7 +14,7 @@ BUILD="$(plutil -extract CFBundleVersion raw Info.plist)"
 TAG="v$VERSION"
 PROFILE="${NOTARY_PROFILE:-disbar-notary}"
 DIST="$ROOT_DIR/dist"
-SPARKLE_BIN="$ROOT_DIR/Vendor/VerifiedSparkle/bin"
+SPARKLE_BIN="$ROOT_DIR/Vendor/Sparkle/bin"
 REPO="stuible/disbar"
 
 echo "==> Building Disbar $VERSION ($BUILD)"

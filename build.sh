@@ -9,29 +9,15 @@ MACOS_DIR="$CONTENTS/MacOS"
 RESOURCES_DIR="$CONTENTS/Resources"
 
 SPARKLE_VERSION="2.11.0"
-SPARKLE_DIR="$ROOT_DIR/Vendor/VerifiedSparkle"
+SPARKLE_DIR="$ROOT_DIR/Vendor/Sparkle"
 FRAMEWORKS_DIR="$CONTENTS/Frameworks"
 
-SPARKLE_SHA256="34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e"
-# Verify the cached archive too, then extract into a clean directory.
-mkdir -p "$ROOT_DIR/Vendor"
-archive="$ROOT_DIR/Vendor/Sparkle-$SPARKLE_VERSION.tar.xz"
-(
-    cd "$ROOT_DIR/Vendor"
-    tmp=$(mktemp -d ./sparkle.XXXXXX)
-    trap 'rm -rf "$tmp"' EXIT
-    if [[ ! -f "$archive" ]]; then
-        curl -fsSL "https://github.com/sparkle-project/Sparkle/releases/download/$SPARKLE_VERSION/Sparkle-$SPARKLE_VERSION.tar.xz" > "$tmp/download"
-        echo "$SPARKLE_SHA256  $tmp/download" | shasum -a 256 -c -
-        mv "$tmp/download" "$archive"
-    else
-        echo "$SPARKLE_SHA256  ${archive##*/}" | shasum -a 256 -c -
-    fi
-    mkdir "$tmp/extracted"
-    tar -xJf "$archive" -C "$tmp/extracted"
-    rm -rf "$SPARKLE_DIR"
-    mv "$tmp/extracted" "$SPARKLE_DIR"
-)
+# Fetch Sparkle (auto-updates) if it isn't vendored yet.
+if [[ ! -d "$SPARKLE_DIR/Sparkle.framework" ]]; then
+    mkdir -p "$SPARKLE_DIR"
+    curl -fsSL "https://github.com/sparkle-project/Sparkle/releases/download/$SPARKLE_VERSION/Sparkle-$SPARKLE_VERSION.tar.xz" \
+        | tar -xJ -C "$SPARKLE_DIR"
+fi
 
 rm -rf "$APP_BUNDLE"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$FRAMEWORKS_DIR"
@@ -55,7 +41,6 @@ elif [[ -f "$ROOT_DIR/Assets/AppIcon.icns" ]]; then
 fi
 
 swiftc \
-    ${DISBAR_TRACE_FLAG:-} \
     -O \
     -target arm64-apple-macosx27.3 \
     -parse-as-library \
@@ -70,7 +55,6 @@ swiftc \
     -Xlinker -rpath -Xlinker @executable_path/../Frameworks \
     "$ROOT_DIR/Sources/ProtectionOverrideManager.swift" \
     "$ROOT_DIR/Sources/ControlCenterMenuBarHider.swift" \
-    "$ROOT_DIR/Sources/LoginTrace.swift" \
     "$ROOT_DIR/Sources/MenuBarPacing.swift" \
     "$ROOT_DIR/Sources/LiveActivityLogWatcher.swift" \
     "$ROOT_DIR/Sources/AppSupport.swift" \
