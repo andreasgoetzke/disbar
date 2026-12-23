@@ -1,5 +1,5 @@
 #!/bin/bash
-# Keeps Localizable.xcstrings in step with the text in Sources/, then reports on each language.
+# Keeps Localization/Localizable.xcstrings in step with the text in Sources/, then reports on each language.
 #   ./scripts/sync-strings.sh          # updates the catalog
 #   ./scripts/sync-strings.sh --check  # changes nothing; fails if the catalog is out of date
 # Needs full Xcode, and Sparkle in Vendor/ (./build.sh fetches it).
@@ -11,7 +11,7 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--check" ) ]]; then
     exit 1
 fi
 
-CATALOG="Localizable.xcstrings"
+CATALOG="Localization/Localizable.xcstrings"
 SPARKLE_DIR="$PWD/Vendor/VerifiedSparkle"
 
 if ! xcrun --find xcstringstool >/dev/null 2>&1; then
@@ -33,15 +33,16 @@ swiftc -Onone -target arm64-apple-macosx27.3 -parse-as-library -swift-version 6 
     -emit-localized-strings -emit-localized-strings-path "$tmp/strings" \
     Sources/*/*.swift -o "$tmp/Disbar"
 
-cp "$CATALOG" "$tmp/$CATALOG"
-xcrun xcstringstool sync "$tmp/$CATALOG" --stringsdata "$tmp"/strings/*.stringsdata
+synced="$tmp/Localizable.xcstrings"
+cp "$CATALOG" "$synced"
+xcrun xcstringstool sync "$synced" --stringsdata "$tmp"/strings/*.stringsdata
 
 if [[ "${1:-}" == "--check" ]]; then
-    if ! python3 scripts/strings_report.py --same "$CATALOG" "$tmp/$CATALOG"; then
+    if ! python3 scripts/strings_report.py --same "$CATALOG" "$synced"; then
         echo "error: $CATALOG is out of date. Run ./scripts/sync-strings.sh and review the changes." >&2
         exit 1
     fi
 else
-    cp "$tmp/$CATALOG" "$CATALOG"
+    cp "$synced" "$CATALOG"
 fi
 python3 scripts/strings_report.py "$CATALOG"

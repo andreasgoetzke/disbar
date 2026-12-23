@@ -1,4 +1,4 @@
-<p align="right"><a href="README.zh-TW.md">繁體中文</a></p>
+<p align="right"><a href="docs/README.zh-Hant.md">繁體中文</a></p>
 
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
@@ -116,7 +116,7 @@ Use `--background` only when Disbar isn't already running. If it is, this comman
 
 ## Help Translate Disbar
 
-Add your language, or improve one Disbar already has, with a pull request. All the text is in one file, and you don't need Xcode. **[How to translate Disbar](docs/translating.md)**
+Add your language, or improve one Disbar already has, with a pull request. All the text is in one file, and you don't need Xcode. **[How to translate Disbar](Localization/README.md)**
 
 ## Building from Source (Developers)
 
@@ -125,7 +125,7 @@ Add your language, or improve one Disbar already has, with a pull request. All t
 - **macOS 27.3+** (Apple Silicon)
 - **Xcode 27.3+**, selected with `xcode-select`. The Command Line Tools alone can't compile Disbar's SwiftUI code or its translations.
   - `build.sh` downloads [Sparkle](https://sparkle-project.org) (used for auto-updates) into `Vendor/` the first time it runs.
-  - `build.sh` compiles the macOS 27 Icon Composer bundle (`Assets/AppIcon.icon`) and the translations (`Localizable.xcstrings`) into the app.
+  - `build.sh` compiles the macOS 27 Icon Composer bundle (`Assets/AppIcon.icon`) and the translations (`Localization/Localizable.xcstrings`) into the app.
 
 ### Build & Run Locally
 

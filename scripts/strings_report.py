@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Reports how far each language in a String Catalog is, and finds broken translations.
 
-    strings_report.py Localizable.xcstrings     # exits 1 if a translation is broken
-    strings_report.py --same old new            # exits 1 if the two catalogs differ
+    strings_report.py Localization/Localizable.xcstrings  # exits 1 if a translation is broken
+    strings_report.py --same old new                       # exits 1 if the two catalogs differ
 
 Tests: python3 Tests/strings_report_test.py
 """

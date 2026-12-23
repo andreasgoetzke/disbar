@@ -16,8 +16,9 @@ This file and `CLAUDE.md` (a symlink to it) are tracked. If `AGENTS.local.md` ex
 | `Sources/LiveActivity/` | Hiding Live Activities through the private `libAccessibility` API (`ProtectionOverrideManager`, `DetectedClient`; needs access to `com.apple.universalaccess`), the unified log (`LiveActivityLogWatcher`, `LogEvent`, `WakeSignals`), clients in use (`LiveActivityClientWatcher`, `DisplayInUseStateObserver`), `LiveActivityMode`. |
 | `Tests/MenuBarPacing.swift` | Tests, run with `scripts/test-pacing.sh`. |
 | `build.sh` | `swiftc` build (no Xcode project) of `Sources/*/*.swift` into `build/Disbar.app`. A new source folder must sit directly under `Sources/`. Fetches Sparkle into `Vendor/`. Signs with Developer ID, then Apple Development, then ad hoc. |
-| `Localizable.xcstrings`, `scripts/sync-strings.sh` | All user-facing text and its translations (a String Catalog), and the script that syncs it with the code and reports on each language (`strings_report.py`, tested by `Tests/strings_report_test.py`). Read `docs/localization.md` before adding or changing text. |
-| `docs/translating.md` | The guide for people adding or fixing a translation. Follow it when you're asked to translate Disbar. |
+| `Localization/Localizable.xcstrings`, `scripts/sync-strings.sh` | All user-facing text and its translations (a String Catalog), and the script that syncs it with the code and reports on each language (`strings_report.py`, tested by `Tests/strings_report_test.py`). Read `docs/localization.md` before adding or changing text. |
+| `Localization/README.md` | The guide for people adding or fixing a translation. Follow it when you're asked to translate Disbar. |
+| `docs/README.<language>.md` | The README in other languages, named with the catalog's language codes and linked from the top of `README.md`. |
 | `scripts/release.sh` | Notarize, DMG and zip, GitHub release, `appcast.xml`, Homebrew cask. Notes go in `scripts/notes/<version>.md`. |
 | `scripts/install-test-build.sh`, `coauthor.sh`, `check-notes.sh` | Hand a build over for testing; print a contributor's `Co-authored-by` trailer; check release notes (and a PR body, with `--pr`) before publishing. |
 

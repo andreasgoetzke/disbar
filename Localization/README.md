@@ -1,6 +1,6 @@
 # Translating Disbar
 
-Thanks for helping! You can add a new language, finish one, or fix a sentence that reads badly. All of Disbar's text is in one file, `Localizable.xcstrings`, and translations come in as pull requests. You don't need Xcode.
+Thanks for helping! You can add a new language, finish one, or fix a sentence that reads badly. All of Disbar's text is in one file in this folder, [`Localizable.xcstrings`](Localizable.xcstrings), and translations come in as pull requests. You don't need Xcode.
 
 Using an LLM or a coding agent is fine: point it at this page. **You still need to speak the language and read every sentence yourself** before you say it's ready.
 
@@ -14,7 +14,7 @@ Only want to fix a sentence or two? [Open an issue](https://github.com/stuible/d
 4. **Check it.** This needs Python 3, and lists anything missing or broken:
 
    ```bash
-   python3 scripts/strings_report.py Localizable.xcstrings
+   python3 scripts/strings_report.py Localization/Localizable.xcstrings
    ```
 5. **Read every sentence.** Fix what sounds unnatural, then change the ones you've read to `translated`.
 6. **Open a pull request** that changes only `Localizable.xcstrings`. Say whether you've read every translation and each one is correct and reads naturally. Partly finished translations are welcome: anything missing shows in English.

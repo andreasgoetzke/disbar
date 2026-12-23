@@ -43,7 +43,7 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$FRAMEWORKS_DIR"
 ditto "$SPARKLE_DIR/Sparkle.framework" "$FRAMEWORKS_DIR/Sparkle.framework"
 
 cp "$ROOT_DIR/Info.plist" "$CONTENTS/Info.plist"
-xcrun xcstringstool compile "$ROOT_DIR/Localizable.xcstrings" --output-directory "$RESOURCES_DIR"
+xcrun xcstringstool compile "$ROOT_DIR/Localization/Localizable.xcstrings" --output-directory "$RESOURCES_DIR"
 if [[ -d "$ROOT_DIR/Assets/AppIcon.icon" ]] && xcrun --find actool >/dev/null 2>&1; then
     xcrun actool "$ROOT_DIR/Assets/AppIcon.icon" \
         --compile "$RESOURCES_DIR" \

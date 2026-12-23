@@ -1,6 +1,6 @@
 # Disbar（繁體中文）
 
-[English](README.md) · **繁體中文**
+[English](../README.md) · **繁體中文**
 
 Disbar 可控制 macOS 27.3 以上版本中，App 使用「覆蓋系統與 App 防護」（System & App Protection Override）時顯示的即時動態及替代選單列圖示。
 
@@ -112,7 +112,7 @@ open -a Disbar --args --background
 
 ## 協助翻譯 Disbar
 
-歡迎透過 Pull Request 新增語言，或改進 Disbar 現有的翻譯。所有文字都在同一個檔案中，不需要 Xcode。**[如何翻譯 Disbar（英文）](docs/translating.md)**
+歡迎透過 Pull Request 新增語言，或改進 Disbar 現有的翻譯。所有文字都在同一個檔案中，不需要 Xcode。**[如何翻譯 Disbar（英文）](../Localization/README.md)**
 
 ## 從原始碼建置
 
@@ -150,4 +150,4 @@ SIGN_IDENTITY="Your Cert" ./build.sh
 
 ## 授權
 
-本專案採用 MIT License，詳見 [README](README.md#license)。
+本專案採用 MIT License，詳見 [README](../README.md#license)。
