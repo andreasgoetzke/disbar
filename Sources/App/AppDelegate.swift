@@ -14,7 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let forceReapply = CommandLine.arguments.contains("--reapply")
 
         if AppMover.moveToApplicationsIfNeeded() { return }
-        if !claimInstance() && background { exit(0) }
+        if background && !claimBackgroundInstance() { exit(0) }
         installTerminationSignalHandler()
         LoginItemManager.migrateLegacyLaunchAgent()
         _ = UpdaterManager.shared
@@ -32,19 +32,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !background { window.open() }
     }
 
-    // All launches take the same per-user lock so simultaneous background starts
-    // cannot both begin work. Leave foreground opens to AppKit and AppMover.
-    private func claimInstance() -> Bool {
+    // Serialize background starts. The running-app list alone can miss a
+    // simultaneous launch that hasn't finished registering with macOS yet.
+    private func claimBackgroundInstance() -> Bool {
         guard let id = Bundle.main.bundleIdentifier else { return true }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(id).lock")
+        let url = URL.applicationSupportDirectory.appendingPathComponent("\(id).lock")
         let flags = O_CREAT | O_RDWR | O_EXLOCK | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW
         let descriptor = open(url.path, flags, S_IRUSR | S_IWUSR)
         // Keep the descriptor open until process exit. Child processes must not inherit it.
-        if descriptor >= 0 { return true }
-        let error = errno
-        if error == EWOULDBLOCK { return false }
-        log.error("Could not lock the app instance (errno \(error))")
-        return true
+        if descriptor < 0 {
+            let error = errno
+            if error == EWOULDBLOCK { return false }
+            log.error("Could not lock the app instance (errno \(error))")
+        }
+
+        // An ordinary foreground launch, including AppMover's replacement,
+        // doesn't own the background lock. Leave its window and workers alone.
+        return !NSRunningApplication.runningApplications(withBundleIdentifier: id).contains {
+            $0 != .current && $0.isFinishedLaunching && !$0.isTerminated
+        }
     }
 
     private var terminationSource: DispatchSourceSignal?
