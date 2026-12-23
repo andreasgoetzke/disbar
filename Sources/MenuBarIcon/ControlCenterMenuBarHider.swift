@@ -95,7 +95,7 @@ final class ControlCenterMenuBarHider {
     private var lastPrefApply: Date = .distantPast
     private var lastConnectedAgent: pid_t?
 
-    private(set) var statusError: String?
+    private(set) var statusError: LocalizedStringResource?
     /// macOS stores the menu bar list in a format Disbar doesn't understand (a newer macOS, #12).
     private(set) var isUnsupported = false
     /// False while the menu bar icon is shown: the watchers then only keep Live Activities hidden.

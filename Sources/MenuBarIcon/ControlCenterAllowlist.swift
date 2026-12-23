@@ -15,9 +15,9 @@ nonisolated enum ControlCenterAllowlist {
             if case .applied = self { return true }
             return false
         }
-        case failed(String)
+        case failed(LocalizedStringResource)
         /// The list is in a format Disbar doesn't recognise, as after a macOS update.
-        case unsupported(String)
+        case unsupported(LocalizedStringResource)
     }
 
     /// `leavesAllowed`: Disbar allowed the icon on purpose (see `IconInterceptor`), so only the rest is

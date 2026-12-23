@@ -1,0 +1,3372 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ and %lld more aren't trusted, so the Live Activity is showing." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$lld more aren't trusted, so the Live Activity is showing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» и ещё %#@more@ не входят в число доверенных, поэтому виден Эфир активности."
+          },
+          "substitutions" : {
+            "more" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложение"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложения"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложений"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложения"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”及其他 %lld 个应用未受信任，当前正在显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 與另外 %lld 個 App 尚未受信任，因此目前顯示即時動態。"
+          }
+        }
+      },
+      "comment" : "%1$@ is an app's name. %2$lld is how many other untrusted apps are using Protection Override: 1 or more. Add plural forms if the language needs them."
+    },
+    "%@ and %lld more aren't trusted, so the menu bar icon is showing." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$lld more aren't trusted, so the menu bar icon is showing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» и ещё %#@more@ не входят в число доверенных, поэтому в строке меню виден значок."
+          },
+          "substitutions" : {
+            "more" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложение"
+                    }
+                  },
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложения"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложений"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg приложения"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”及其他 %lld 个应用未受信任，当前正在显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 與另外 %lld 個 App 尚未受信任，因此目前顯示選單列圖示。"
+          }
+        }
+      },
+      "comment" : "%1$@ is an app's name. %2$lld is how many other untrusted apps are using Protection Override: 1 or more. Add plural forms if the language needs them."
+    },
+    "%@ isn't trusted, so the Live Activity is showing." : {
+      "comment" : "%@ is an app's name.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» не входит в число доверенных приложений, поэтому виден Эфир активности."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”未受信任，当前正在显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 尚未受信任，因此目前顯示即時動態。"
+          }
+        }
+      }
+    },
+    "%@ isn't trusted, so the menu bar icon is showing." : {
+      "comment" : "%@ is an app's name.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» не входит в число доверенных приложений, поэтому в строке меню виден значок."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”未受信任，当前正在显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 尚未受信任，因此目前顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "comment" : "Button in the file dialog for choosing an app to trust.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入"
+          }
+        }
+      }
+    },
+    "Add App" : {
+      "comment" : "Read by VoiceOver for the + button below Trusted Apps.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить приложение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入 App"
+          }
+        }
+      }
+    },
+    "All Apps" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все приложения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有 App"
+          }
+        }
+      }
+    },
+    "Allow" : {
+      "comment" : "Button in the file dialog that gives Disbar access to a settings file.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許"
+          }
+        }
+      }
+    },
+    "Allow Access" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите доступ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许访问"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取"
+          }
+        }
+      }
+    },
+    "Allow access to both settings files to change what you see." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы выбрать индикатор, разрешите доступ к обоим файлам настроек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请允许访问这两个设置文件以更改显示方式。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取兩個設定檔案，才能變更顯示方式。"
+          }
+        }
+      }
+    },
+    "Allow access to Disbar's settings files to change this." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы изменить этот параметр, разрешите Disbar доступ к файлам настроек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请允许访问 Disbar 所需的设置文件以更改此选项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許 Disbar 存取設定檔案，才能變更此設定。"
+          }
+        }
+      }
+    },
+    "Allow Access to Live Activity Settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к настройкам Эфира активности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许访问实时活动设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取即時動態設定"
+          }
+        }
+      }
+    },
+    "Allow Access to Menu Bar Settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к настройкам строки меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许访问菜单栏设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取選單列設定"
+          }
+        }
+      }
+    },
+    "Allow access to the Live Activity settings so Disbar can save this." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы Disbar мог сохранить изменения, разрешите доступ к настройкам Эфира активности."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请允许访问实时活动设置文件，以便 Disbar 保存此更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取即時動態設定，Disbar 才能儲存此變更。"
+          }
+        }
+      }
+    },
+    "Allow access to the menu bar settings so Disbar can change it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы скрыть значок, предоставьте Disbar доступ к настройкам строки меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请允许访问菜单栏设置文件夹，以便 Disbar 修改图标状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取選單列設定，Disbar 才能變更此項目。"
+          }
+        }
+      }
+    },
+    "Allow access to the menu bar settings so Disbar can update them." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите Disbar доступ к настройкам строки меню, чтобы он мог их обновить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请允许访问菜单栏设置，以便 Disbar 更新图标状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取選單列設定，讓 Disbar 更新設定。"
+          }
+        }
+      }
+    },
+    "Allow Access…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить доступ…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许访问…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取⋯"
+          }
+        }
+      }
+    },
+    "Allow Disbar in Login Items so it keeps working after a restart." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы Disbar работал после перезагрузки, включите его в разделе «Объекты входа»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“登录项”中允许 Disbar，以便在重启后继续生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「登入項目」中允許 Disbar，讓它在重新啟動後繼續運作。"
+          }
+        }
+      }
+    },
+    "Allow Disbar in Login Items." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите Disbar в разделе «Объекты входа»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“登录项”中允许 Disbar。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「登入項目」中允許 Disbar。"
+          }
+        }
+      }
+    },
+    "Allow Protection Override…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить обход защиты…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许系统与App保护覆盖…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許覆蓋系統與 App 防護⋯"
+          }
+        }
+      }
+    },
+    "Allow…" : {
+      "comment" : "Button that opens the file dialog for one settings file.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許⋯"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "comment" : "Status: Disbar has this permission.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允许"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允許"
+          }
+        }
+      }
+    },
+    "Applying your change…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применение изменений…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在应用更改…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在套用變更⋯"
+          }
+        }
+      }
+    },
+    "Apps show up in the Disbar window once they use Protection Override. Turn them on there to trust them." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда приложение впервые воспользуется обходом защиты, оно появится в окне Disbar. Включите переключатель рядом с ним, чтобы добавить его в доверенные."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用使用保护覆盖后会出现在 Disbar 窗口中，你可以在那里开启开关以信任它们。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 使用「覆蓋系統與 App 防護」後，會出現在 Disbar 視窗中。開啟開關即可將該 App 設為受信任。"
+          }
+        }
+      }
+    },
+    "Apps you trust stay quiet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для доверенных приложений индикатор скрыт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你信任的应用将保持静默。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器。"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        }
+      }
+    },
+    "Can’t select a file? Use Full Disk Access instead" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся выбрать файл? Используйте полный доступ к диску"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法选择文件？改用“完全磁盘访问权限”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法選取檔案？改用「完全取用磁碟」"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "Check Disbar’s access to its settings files, then reopen Disbar and try uninstalling again. Your saved settings have been kept." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте доступ Disbar к файлам настроек, откройте Disbar заново и повторите удаление. Копия исходных настроек сохранена."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查 Disbar 对设置文件的访问权限，然后重新打开 Disbar 再试一次。你之前保存的设置仍已保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請檢查 Disbar 是否能存取設定檔案，重新開啟 Disbar 後再嘗試解除安裝。已保留原有設定。"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить наличие обновлений…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查更新…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查更新⋯"
+          }
+        }
+      }
+    },
+    "Choose an app to trust. Trusted apps never show an indicator." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите приложение, которому доверяете. Для доверенных приложений индикатор скрыт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择要信任的应用。受信任的应用永远不会显示指示器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇要信任的 App。受信任的 App 不會顯示指示器。"
+          }
+        }
+      }
+    },
+    "Choose what you see" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, что показывать"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由选择显示方式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇顯示方式"
+          }
+        }
+      }
+    },
+    "Choose What You See" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите, что показывать"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择显示方式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇顯示方式"
+          }
+        }
+      }
+    },
+    "Click **+** below the list, choose **Disbar**, then click **Add**." : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите **+** под списком, выберите **Disbar** и нажмите «**Добавить**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击列表下方的 **+**，选择 **Disbar**，然后点击**添加**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選清單下方的 **＋**，選擇 **Disbar**，再點選 **加入**。"
+          }
+        }
+      }
+    },
+    "Click **+**, choose **Disbar**, then click **Add**." : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите **+**, выберите **Disbar** и нажмите «**Добавить**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击 **+**，选择 **Disbar**，然后点击**添加**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **＋**，選擇 **Disbar**，再點選 **加入**。"
+          }
+        }
+      }
+    },
+    "Click **Bypass System Protections**, then **OK** next to each item and **Turn On Full Disk Access**." : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «**Обойти системные механизмы защиты**», затем **OK** рядом с каждым пунктом и «**Включить полный доступ к диску**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击**绕过系统保护**，依次点击每项旁边的**好**，再点击**打开完全磁盘访问**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **繞過系統防護**，逐一點選各項目旁的 **好**，再開啟 **「完全取用磁碟」**。"
+          }
+        }
+      }
+    },
+    "Click **OK** next to each item, then **Allow System & App Protection Override**." : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите **OK** рядом с каждым пунктом, затем «**Разрешить обход защиты системы и приложений**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "依次点击每项旁边的**好**，然后点击**允许系统与App保护覆盖**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逐一點選各項目旁的 **好**，再點選 **允許覆蓋系統與 App 防護**。"
+          }
+        }
+      }
+    },
+    "Click **Open Full Disk Access Settings…** below, then **Full Disk Access**." : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите ниже «**Открыть настройки полного доступа к диску…**», затем «**Полный доступ к диску**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击下方的**打开完全磁盘访问权限设置…**，然后点击**完全磁盘访问权限**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選下方的 **開啟「完全取用磁碟」設定⋯**，再選擇 **「完全取用磁碟」**。"
+          }
+        }
+      }
+    },
+    "Click **Open Settings…**" : {
+      "comment" : "The names in bold are buttons. For the ones in System Settings, use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «**Открыть настройки…**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击**打开设置…**"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **開啟系統設定⋯**"
+          }
+        }
+      }
+    },
+    "Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «Разрешить», чтобы выбрать папку «Preferences». Disbar изменит только список значков строки меню в Пункте управления."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点击“允许”以选择此“Preferences”文件夹。Disbar 仅修改控制中心的菜单栏图标列表。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選「允許」以選取此「Preferences」資料夾。Disbar 只會變更控制中心的選單列清單。"
+          }
+        }
+      }
+    },
+    "Closing this window keeps Disbar running in the background." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После закрытия окна Disbar продолжит работать в фоновом режиме."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭此窗口后，Disbar 将继续在后台运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉此視窗後，Disbar 會繼續在背景執行。"
+          }
+        }
+      }
+    },
+    "Closing this window quits Disbar." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При закрытии окна Disbar завершит работу."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭此窗口将退出 Disbar。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉此視窗會結束 Disbar。"
+          }
+        }
+      }
+    },
+    "com.apple.universalaccess.plist, macOS’s list of apps with a hidden Live Activity. Disbar adds apps to it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В файле com.apple.universalaccess.plist Disbar указывает, для каких приложений нужно скрыть Эфир активности."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com.apple.universalaccess.plist，保存着已隐藏实时活动的应用列表。Disbar 会将应用添加到其中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com.apple.universalaccess.plist，macOS 用來記錄已隱藏即時動態的 App 清單。Disbar 會將 App 加入其中。"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
+        }
+      }
+    },
+    "Control Center’s “Preferences” folder, which lists the menu bar icons. Disbar marks the icon as hidden there." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пункт управления хранит список значков строки меню в папке «Preferences». Disbar отмечает в этом списке, какой значок скрыть."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制中心的“Preferences”文件夹，用于管理菜单栏图标列表。Disbar 会在此将图标标记为隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制中心的「Preferences」資料夾，裡面記錄了選單列圖示清單。Disbar 會在該處將圖示標記為隱藏。"
+          }
+        }
+      }
+    },
+    "Could not parse trackedApplications." : {
+      "comment" : "“trackedApplications” is a macOS name. Don't translate it.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать список приложений (trackedApplications)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法解析 trackedApplications。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法解析 trackedApplications。"
+          }
+        }
+      }
+    },
+    "Could not read AXVisualSupportAgent preferences." : {
+      "comment" : "“AXVisualSupportAgent” is a macOS name. Don't translate it.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать настройки AXVisualSupportAgent."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 AXVisualSupportAgent 偏好设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取 AXVisualSupportAgent 偏好設定。"
+          }
+        }
+      }
+    },
+    "Could not read Control Center preferences. Check Disbar’s access to its settings files." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать настройки Пункта управления. Проверьте доступ Disbar к файлам настроек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取控制中心偏好设置，请检查 Disbar 的设置文件访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取控制中心偏好設定。請檢查 Disbar 的設定檔案存取權限。"
+          }
+        }
+      }
+    },
+    "Could not restore all settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить все настройки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法还原所有设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法還原所有設定"
+          }
+        }
+      }
+    },
+    "Could not restore menu bar settings. Check Disbar’s access to its settings files." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить настройки строки меню. Проверьте доступ Disbar к файлам настроек."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法还原菜单栏设置，请检查 Disbar 的设置文件访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法還原選單列設定。請檢查 Disbar 的設定檔案存取權限。"
+          }
+        }
+      }
+    },
+    "Could not update trackedApplications." : {
+      "comment" : "“trackedApplications” is a macOS name. Don't translate it.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить список приложений (trackedApplications)."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法更新 trackedApplications。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新 trackedApplications。"
+          }
+        }
+      }
+    },
+    "Could not write AXVisualSupportAgent preferences." : {
+      "comment" : "“AXVisualSupportAgent” is a macOS name. Don't translate it.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить настройки AXVisualSupportAgent."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法写入 AXVisualSupportAgent 偏好设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法寫入 AXVisualSupportAgent 偏好設定。"
+          }
+        }
+      }
+    },
+    "Couldn't move Disbar" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось переместить Disbar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法移动 Disbar"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法移動 Disbar"
+          }
+        }
+      }
+    },
+    "Disbar" : {
+      "shouldTranslate" : false,
+      "comment" : "The app's name."
+    },
+    "Disbar can't hide the menu bar icon here. An update is on the way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой версии macOS Disbar пока не может скрыть значок в строке меню. Готовится обновление."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 暂时无法在此版本隐藏菜单栏图标，后续更新将提供支持。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 暫時無法在此版本隱藏選單列圖示。更新即將推出。"
+          }
+        }
+      }
+    },
+    "Disbar can't hide the menu bar icon on macOS %lld.%lld yet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Disbar can't hide the menu bar icon on macOS %1$lld.%2$lld yet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В macOS %lld.%lld Disbar пока не может скрыть значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 暂不支持在 macOS %lld.%lld 上隐藏菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 尚無法在 macOS %lld.%lld 隱藏選單列圖示。"
+          }
+        }
+      },
+      "comment" : "The two numbers are a macOS version, such as 27.3."
+    },
+    "Disbar changes nothing else in these files or anywhere else, and nothing leaves your Mac. You can remove access in System Settings › Privacy & Security." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие настройки не изменятся. Данные не покидают Mac. Отозвать доступ можно в разделе «Системные настройки» › «Конфиденциальность и безопасность»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar 不会修改这些文件中的其他任何内容，也不会上传任何数据。你随时可以在“系统设置 › 隐私与安全”中撤销访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 不會變更這些檔案中的其他內容，也不會變更其他系統設定；資料不會離開 Mac。可在「系統設定 › 隱私權與安全性」撤銷存取權限。"
+          }
+        }
+      }
+    },
+    "Disbar disabled" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar выключен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已停用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已停用"
+          }
+        }
+      }
+    },
+    "Disbar doesn't support this version of macOS. Updating macOS or Disbar may fix this." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar не поддерживает эту версию macOS. Попробуйте обновить macOS или Disbar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar 不支持此版本的 macOS。更新 macOS 或 Disbar 或许可以解决此问题。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 macOS 版本不受 Disbar 支援。更新 macOS 或 Disbar 可能解決此問題。"
+          }
+        }
+      }
+    },
+    "Disbar enabled" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar включён"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已启用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已啟用"
+          }
+        }
+      }
+    },
+    "Disbar Help" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Справка Disbar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 帮助"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 說明"
+          }
+        }
+      }
+    },
+    "Disbar hides the Live Activity and menu bar icon by changing two macOS settings files. Click Allow… next to each, then click Allow in the window that opens. Disbar picks the right file for you." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы скрыть оба индикатора, Disbar меняет два файла настроек macOS. Нажмите «Разрешить…» рядом с каждым, затем «Разрешить» в новом окне. Disbar сам выберет файл."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 通过修改两个 macOS 设置文件来隐藏实时活动和菜单栏图标。请依次点击右侧的“允许…”，然后在弹出的窗口中点击“允许”，Disbar 会自动为你定位到正确的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 會透過修改 macOS 的兩個設定檔案，隱藏即時動態與選單列圖示。請點選各項旁邊的「允許⋯」，再於開啟的視窗中點選「允許」。Disbar 會自動選取正確的檔案。"
+          }
+        }
+      }
+    },
+    "Disbar hides the menu bar icon automatically, but can't confirm it's gone without Protection Override." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar автоматически скрывает значок в строке меню. Чтобы проверить, исчез ли он, нужно разрешение на обход защиты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 会自动隐藏菜单栏图标，但未授予“系统与App保护覆盖”权限时无法直接确认图标是否已消失。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 會自動隱藏選單列圖示，但未啟用「覆蓋系統與 App 防護」時，無法確認圖示是否已消失。"
+          }
+        }
+      }
+    },
+    "Disbar leaves the Live Activity as macOS shows it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS показывает Эфир активности как обычно."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 将保留 macOS 默认的实时活动显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 保留 macOS 預設的即時動態顯示方式。"
+          }
+        }
+      }
+    },
+    "Disbar lost access to its settings files, so the icon may come back." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar потерял доступ к файлам настроек. Значок может появиться снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已失去对设置文件的访问权限，菜单栏图标可能会重新出现。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已失去設定檔案的存取權限，因此圖示可能再次出現。"
+          }
+        }
+      }
+    },
+    "Disbar needs access" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложению Disbar нужен доступ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要访问权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要存取權限"
+          }
+        }
+      }
+    },
+    "Disbar needs attention" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется внимание"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要处理"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要處理"
+          }
+        }
+      }
+    },
+    "Disbar tried removing the menu bar icon, but macOS never reported it gone. Allow Protection Override so Disbar can check the menu bar directly." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar попытался скрыть значок, но macOS не подтвердила, что он исчез. Разрешите обход защиты, чтобы Disbar мог проверить строку меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已尝试移除菜单栏图标，但未能确认是否消失。请允许“系统与App保护覆盖”权限，以便 Disbar 直接检查菜单栏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已嘗試移除選單列圖示，但 macOS 始終未回報圖示已消失。請允許「覆蓋系統與 App 防護」，讓 Disbar 能直接檢查選單列。"
+          }
+        }
+      }
+    },
+    "Disbar will put the Protection Override menu bar icon and Live Activities back the way macOS had them, remove itself from Login Items, and move itself to the Trash.\n\nYou can also remove Disbar’s file access and System & App Protection Override in System Settings › Privacy & Security afterwards." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При удалении Disbar восстановит настройки значка обхода защиты в строке меню и Эфира активности, удалит себя из объектов входа и переместится в Корзину.\n\nЗатем в разделе «Системные настройки» › «Конфиденциальность и безопасность» можно отозвать у Disbar доступ к файлам и разрешение «Обход защиты системы и приложений»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar 将把保护覆盖的菜单栏图标和实时活动恢复为 macOS 默认状态，从登录项中移除自身，并将应用移至废纸篓。\n\n卸载后，你也可以前往“系统设置 › 隐私与安全”移除 Disbar 的文件访问权限以及“系统与App保护覆盖”权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 將還原 macOS 原本的「覆蓋系統與 App 防護」選單列圖示與即時動態，從「登入項目」移除，並將 App 移至垃圾桶。\n\n之後也可在「系統設定 › 隱私權與安全性」撤銷 Disbar 的檔案存取權限及「覆蓋系統與 App 防護」權限。"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Drag Disbar to the Trash in Finder to finish uninstalling.\n\n%@" : {
+      "comment" : "%@ is an error message from macOS.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы завершить удаление, перетяните Disbar в Корзину в Finder.\n\n%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“访达”中将 Disbar 拖入废纸篓以完成卸载。\n\n%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 Finder 中將 Disbar 拖移至垃圾桶，以完成解除安裝。\n\n%@"
+          }
+        }
+      }
+    },
+    "Enter your password and click **Modify Settings**." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите пароль и нажмите «**Изменить настройки**»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入密码并点击**修改设置**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入密碼，再點選 **修改設定**。"
+          }
+        }
+      }
+    },
+    "Enter your password if asked." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При необходимости введите пароль."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如有提示，请输入密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如系統要求，請輸入密碼。"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основные"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
+        }
+      }
+    },
+    "Hiding the menu bar icon in the background…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar скрывает значок в строке меню в фоновом режиме…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在后台隐藏菜单栏图标…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在背景隱藏選單列圖示⋯"
+          }
+        }
+      }
+    },
+    "Hiding the menu bar icon… macOS is showing it right now." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar скрывает значок в строке меню… Пока он ещё виден."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在隐藏菜单栏图标… macOS 当前正在显示该图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在隱藏選單列圖示⋯ macOS 目前仍顯示該圖示。"
+          }
+        }
+      }
+    },
+    "Incomplete" : {
+      "comment" : "Status: Disbar has access to only one of its two settings files.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частичный"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不完整"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完成"
+          }
+        }
+      }
+    },
+    "Keep your Mac protected" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Защита Mac остаётся включённой"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统保护不受影响"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維持 Mac 的安全防護"
+          }
+        }
+      }
+    },
+    "Keeps your choice in place after you restart." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбранные настройки будут действовать и после перезагрузки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确保重启后继续保持你的设置生效。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動 Mac 後仍會保留此設定。"
+          }
+        }
+      }
+    },
+    "Last used %@" : {
+      "comment" : "%@ is a relative time that macOS has already translated, such as “2 hours ago”.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последний раз — %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次使用：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次使用：%@"
+          }
+        }
+      }
+    },
+    "Live Activities and the menu bar icon are hidden." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эфир активности и значок в строке меню скрыты."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时活动和菜单栏图标均已隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態與選單列圖示皆已隱藏。"
+          }
+        }
+      }
+    },
+    "Live Activities are hidden. Apps show the menu bar icon instead." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эфир активности скрыт. Вместо него в строке меню виден значок."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时活动已隐藏，应用将改用菜单栏图标提示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態已隱藏，改為顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Live Activities stay hidden, and the menu bar icon appears for every app." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эфир активности скрыт. Для всех приложений виден значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时活动保持隐藏，所有应用统一显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態維持隱藏，並為所有 App 顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Live Activity" : {
+      "comment" : "Choice in the indicator picker. Use Apple's name for Live Activities in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эфир активности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时活动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態"
+          }
+        }
+      }
+    },
+    "Live Activity settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки Эфира активности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时活动设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態設定"
+          }
+        }
+      }
+    },
+    "macOS %lld.%lld isn't supported yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "macOS %1$lld.%2$lld isn't supported yet"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS %lld.%lld пока не поддерживается"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂不支持 macOS %lld.%lld"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前尚未支援 macOS %lld.%lld"
+          }
+        }
+      },
+      "comment" : "The two numbers are a macOS version, such as 27.3."
+    },
+    "macOS only lets Disbar keep its permissions and start at login when it runs from Applications. Disbar will move itself and reopen." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы сохранить разрешения и запускаться при входе, Disbar должен находиться в папке «Программы». Disbar переместится туда и откроется снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在“应用程序”文件夹中运行时，macOS 才允许 Disbar 保留权限并开机自启。Disbar 将自动移动并重新打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有從「應用程式」資料夾執行 Disbar，macOS 才能保留其權限及「登入時開啟」設定。Disbar 將自行移動並重新開啟。"
+          }
+        }
+      }
+    },
+    "macOS shows a Live Activity and a menu bar icon whenever an app uses System & App Protection Override. Disbar keeps them out of your way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда приложение использует разрешение «Обход защиты системы и приложений», macOS показывает Эфир активности и значок в строке меню. Disbar позволяет скрыть их."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每当有应用使用“系统与App保护覆盖”权限时，macOS 都会显示实时活动和菜单栏图标。Disbar 可以帮你把它们藏起来。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當 App 使用「覆蓋系統與 App 防護」時，macOS 會顯示即時動態和選單列圖示。Disbar 會將它們隱藏，避免干擾。"
+          }
+        }
+      }
+    },
+    "macOS shows the Live Activity for every app." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS показывает Эфир активности для всех приложений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 将为所有应用显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 會為每個 App 顯示即時動態。"
+          }
+        }
+      }
+    },
+    "Menu Bar Icon" : {
+      "comment" : "Choice in the indicator picker.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок в строке меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列圖示"
+          }
+        }
+      }
+    },
+    "Menu bar settings" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки строки меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列設定"
+          }
+        }
+      }
+    },
+    "Move Disbar to your Applications folder?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить Disbar в папку «Программы»?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Disbar 移至“应用程序”文件夹？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要將 Disbar 移至「應用程式」資料夾嗎？"
+          }
+        }
+      }
+    },
+    "Move to Applications" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить в «Программы»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移至应用程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移至「應用程式」"
+          }
+        }
+      }
+    },
+    "None" : {
+      "comment" : "Choice in the indicator picker: show nothing.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不显示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無"
+          }
+        }
+      }
+    },
+    "Not supported on this version of macOS." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой версии macOS функция недоступна."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前 macOS 版本不支持此功能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 macOS 版本不支援。"
+          }
+        }
+      }
+    },
+    "Nothing appears when an app uses Protection Override. Recommended." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При обходе защиты оба индикатора скрыты. Это рекомендуемый вариант."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用使用保护覆盖时不显示任何提示。推荐选项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 使用「覆蓋系統與 App 防護」時，不會顯示任何項目。建議選擇此設定。"
+          }
+        }
+      }
+    },
+    "Nothing is disabled. Turn Disbar off and everything comes back." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar скрывает только индикаторы. Если выключить Disbar, они появятся снова."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不会关闭任何系统安全机制；关闭 Disbar 后一切恢复原状。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不會停用任何系統防護。關閉 Disbar 後，所有項目都會恢復原狀。"
+          }
+        }
+      }
+    },
+    "Nothing, the menu bar icon, or the Live Activity when an app takes control." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда приложение управляет Mac, можно скрыть оба индикатора или оставить один — значок в строке меню или Эфир активности."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当应用接管控制时，可选择完全不显示、仅显示菜单栏图标，或保留实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 取得控制權時，可選擇不顯示任何項目、顯示選單列圖示，或顯示即時動態。"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "comment" : "Status: Disbar doesn't have this permission.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выкл."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未开启"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
+        }
+      }
+    },
+    "Off: apps Disbar hasn't seen yet show the Live Activity." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если этот параметр выключен, для новых приложений появляется Эфир активности."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭时，Disbar 尚未记录的新应用将显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉：Disbar 尚未偵測過的 App 會顯示即時動態。"
+          }
+        }
+      }
+    },
+    "Off: apps Disbar hasn't seen yet show the menu bar icon." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если этот параметр выключен, для новых приложений в строке меню появляется значок."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭时，Disbar 尚未记录的新应用将显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉：Disbar 尚未偵測過的 App 會顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Only apps you haven't trusted show an indicator. Your choice stays after restarts." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Индикатор появится только для остальных приложений. Ваш выбор сохранится после перезагрузки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅对未受信任的应用显示提示，且重启后依然保持你的设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有未受信任的 App 會顯示指示器。重新啟動後仍會保留設定。"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывать при входе"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录时打开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入時開啟"
+          }
+        }
+      }
+    },
+    "Open at login needs approval" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите запуск при входе"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“登录时打开”需要批准"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「登入時開啟」需要核准"
+          }
+        }
+      }
+    },
+    "Open Full Disk Access Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки полного доступа к диску…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开完全磁盘访问权限设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「完全取用磁碟」設定⋯"
+          }
+        }
+      }
+    },
+    "Open Login Items…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть «Объекты входа»…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开登录项…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「登入項目」⋯"
+          }
+        }
+      }
+    },
+    "Open Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟系統設定⋯"
+          }
+        }
+      }
+    },
+    "Permissions…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешения…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "权限设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "權限⋯"
+          }
+        }
+      }
+    },
+    "Please drag Disbar into your Applications folder in Finder, then open it from there.\n\n%@" : {
+      "comment" : "%@ is an error message from macOS.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Finder перетяните Disbar в папку «Программы» и откройте его оттуда.\n\n%@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在“访达”中将 Disbar 拖入“应用程序”文件夹，然后从那里打开。\n\n%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 Finder 中將 Disbar 拖入「應用程式」資料夾，再從該處開啟。\n\n%@"
+          }
+        }
+      }
+    },
+    "Protection Override" : {
+      "comment" : "Short for System & App Protection Override.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обход защиты системы и приложений"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统与App保护覆盖"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆蓋系統與 App 防護"
+          }
+        }
+      }
+    },
+    "Protection Override Indicator" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Индикатор обхода защиты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保护覆盖指示器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「覆蓋系統與 App 防護」指示器"
+          }
+        }
+      }
+    },
+    "Protection Override menu bar icon" : {
+      "comment" : "Read by VoiceOver for a picture of the icon.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок обхода защиты в строке меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保护覆盖菜单栏图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「覆蓋系統與 App 防護」選單列圖示"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退出"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束"
+          }
+        }
+      }
+    },
+    "Recommended. Lets Disbar confirm the menu bar icon is gone." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рекомендуется. Disbar сможет проверить, скрыт ли значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "推荐开启。让 Disbar 能够确认菜单栏图标已彻底消失。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議啟用。讓 Disbar 確認選單列圖示已隱藏。"
+          }
+        }
+      }
+    },
+    "Release Notes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что нового"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发行说明"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本資訊"
+          }
+        }
+      }
+    },
+    "Remove App" : {
+      "comment" : "Read by VoiceOver for the − button below Trusted Apps. It takes an app off the list and doesn't uninstall it.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить приложение из списка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 App"
+          }
+        }
+      }
+    },
+    "Remove from List" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить из списка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从列表中移除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從清單移除"
+          }
+        }
+      }
+    },
+    "Report an Issue…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщить о проблеме…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "反馈问题…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回報問題⋯"
+          }
+        }
+      }
+    },
+    "Select “com.apple.universalaccess.plist”, then click Allow." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите файл «com.apple.universalaccess.plist» и нажмите «Разрешить»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选中“com.apple.universalaccess.plist”，然后点击“允许”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取「com.apple.universalaccess.plist」，再點選「允許」。"
+          }
+        }
+      }
+    },
+    "Settings file access" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ к файлам настроек"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置文件访问权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定檔案存取權限"
+          }
+        }
+      }
+    },
+    "Settings were restored, but Disbar couldn’t be moved to the Trash" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки восстановлены, но переместить Disbar в Корзину не удалось"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置已还原，但无法将 Disbar 移至废纸篓"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定已還原，但無法將 Disbar 移至垃圾桶"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定⋯"
+          }
+        }
+      }
+    },
+    "Show it for" : {
+      "comment" : "Label of a menu with the choices “All Apps” and “Untrusted Apps”. “It” is the Protection Override indicator.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для каких приложений"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示对象"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示對象"
+          }
+        }
+      }
+    },
+    "Step %lld of 3" : {
+      "comment" : "%lld is the number of the current setup step.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаг %lld из 3"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 步，共 3 步"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 步，共 3 步"
+          }
+        }
+      }
+    },
+    "System & App Protection Override" : {
+      "comment" : "A permission in System Settings › Privacy & Security. Use the exact wording macOS uses in this language.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обход защиты системы и приложений"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统与App保护覆盖"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆蓋系統與 App 防護"
+          }
+        }
+      }
+    },
+    "The Live Activity can't be hidden" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся скрыть Эфир активности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法隐藏实时活动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法隱藏即時動態"
+          }
+        }
+      }
+    },
+    "The menu bar icon can't be hidden" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся скрыть значок в строке меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法隐藏菜单栏图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法隱藏選單列圖示"
+          }
+        }
+      }
+    },
+    "The menu bar icon is still showing. Disbar couldn't remove it and will keep trying every few minutes." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок по-прежнему виден в строке меню. Disbar будет повторять попытки скрыть его каждые несколько минут."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "菜单栏图标仍在显示。Disbar 暂时未能移除它，将每隔几分钟自动重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列圖示仍然顯示。Disbar 暫時無法移除圖示，會每隔幾分鐘重試。"
+          }
+        }
+      }
+    },
+    "The menu bar icon is what macOS shows when a Live Activity is hidden." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда Эфир активности скрыт, macOS показывает значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏实时活动后，macOS 会在菜单栏中显示该图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏即時動態後，macOS 會改為顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Trust new apps automatically" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автоматически доверять новым приложениям"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动信任新应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動信任新 App"
+          }
+        }
+      }
+    },
+    "Trust the apps you use" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите доверенные приложения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信任常用应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信任常用的 App"
+          }
+        }
+      }
+    },
+    "Trusted Apps" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доверенные приложения"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App"
+          }
+        }
+      }
+    },
+    "Trusted apps stay quiet. Other apps show the Live Activity." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эфир активности виден только для недоверенных приложений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的应用保持静默，其他应用显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器；其他 App 會顯示即時動態。"
+          }
+        }
+      }
+    },
+    "Trusted apps stay quiet. Other apps show the menu bar icon." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок в строке меню виден только для недоверенных приложений."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的应用保持静默，其他应用显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器；其他 App 會顯示選單列圖示。"
+          }
+        }
+      }
+    },
+    "Trusted apps, listed below, never show it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для доверенных приложений из списка ниже индикатор скрыт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下方列出的受信任应用不会显示该指示器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下方列出的受信任 App 不會顯示指示器。"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試"
+          }
+        }
+      }
+    },
+    "Turn an app on to trust it. Trusted apps never show an indicator." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите переключатель рядом с приложением, которому доверяете. Для него индикатор будет скрыт."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启开关即表示信任该应用。受信任的应用永远不会显示指示器。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟開關即可將該 App 設為受信任。受信任的 App 不會顯示指示器。"
+          }
+        }
+      }
+    },
+    "Uninstall" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸载"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解除安裝"
+          }
+        }
+      }
+    },
+    "Uninstall Disbar?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить Disbar?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸载 Disbar？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要解除安裝 Disbar 嗎？"
+          }
+        }
+      }
+    },
+    "Uninstall Disbar…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить Disbar…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸载 Disbar…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解除安裝 Disbar⋯"
+          }
+        }
+      }
+    },
+    "Unknown menu visibility value." : {
+      "comment" : "Error when a macOS setting has a value Disbar doesn't recognize.",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неизвестное значение параметра видимости значка в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的菜单可见性配置值。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的選單列顯示狀態值。"
+          }
+        }
+      }
+    },
+    "Untrusted Apps" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только недоверенные"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未受信任的应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未受信任的 App"
+          }
+        }
+      }
+    },
+    "Using Protection Override now" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас использует обход защиты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保护覆盖生效中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」"
+          }
+        }
+      }
+    },
+    "Using Protection Override now · Live Activity showing" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас использует обход защиты · Виден Эфир активности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保护覆盖生效中 · 实时活动显示中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」· 顯示即時動態"
+          }
+        }
+      }
+    },
+    "Using Protection Override now · menu bar icon showing" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас использует обход защиты · Виден значок в строке меню"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保护覆盖生效中 · 菜单栏图标显示中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」· 顯示選單列圖示"
+          }
+        }
+      }
+    },
+    "Waiting for access…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание доступа…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待授权…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待存取權限⋯"
+          }
+        }
+      }
+    },
+    "Welcome to Disbar" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добро пожаловать в Disbar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎使用 Disbar"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎使用 Disbar"
+          }
+        }
+      }
+    },
+    "You can change this any time from the Disbar window." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки можно в любой момент изменить в окне Disbar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你可以随时在 Disbar 窗口中更改此设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "之後可隨時在 Disbar 視窗中變更。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

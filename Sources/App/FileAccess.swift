@@ -105,18 +105,18 @@ enum FileAccess {
         panel.allowsMultipleSelection = false
         panel.canCreateDirectories = false
         panel.showsHiddenFiles = true
-        panel.prompt = "Allow"
+        panel.prompt = String(localized: "Allow")
         switch location {
         case .controlCenter:
             // Opening inside the folder means Allow chooses it, with nothing to select.
             panel.directoryURL = target
-            panel.title = "Allow Access to Menu Bar Settings"
-            panel.message = "Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list."
+            panel.title = String(localized: "Allow Access to Menu Bar Settings")
+            panel.message = String(localized: "Click Allow to choose this “Preferences” folder. Disbar changes only Control Center’s menu bar list.")
         case .universalAccess:
             // A file URL opens its folder with the file already selected; the delegate disables the rest.
             panel.directoryURL = target
-            panel.title = "Allow Access to Live Activity Settings"
-            panel.message = "Select “com.apple.universalaccess.plist”, then click Allow."
+            panel.title = String(localized: "Allow Access to Live Activity Settings")
+            panel.message = String(localized: "Select “com.apple.universalaccess.plist”, then click Allow.")
         }
         guard panel.runModal() == .OK, let picked = panel.url?.standardizedFileURL,
               picked.path == target.path else { return false }

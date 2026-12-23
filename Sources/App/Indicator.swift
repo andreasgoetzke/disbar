@@ -12,20 +12,11 @@ enum Indicator: String, CaseIterable, Identifiable, Sendable {
 
     var id: Self { self }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .none: "None"
         case .menuBarIcon: "Menu Bar Icon"
         case .liveActivity: "Live Activity"
-        }
-    }
-
-    /// Lowercase, for sentences.
-    var noun: String {
-        switch self {
-        case .none: "nothing"
-        case .menuBarIcon: "the menu bar icon"
-        case .liveActivity: "the Live Activity"
         }
     }
 }

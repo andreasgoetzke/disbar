@@ -2,11 +2,11 @@ import SwiftUI
 
 /// A status value shown on the trailing side of a row, like "✓ Allowed".
 struct StatusDetail: View {
-    let text: String
+    let text: LocalizedStringResource
     let symbol: String
     let color: Color
 
-    static func allowed(_ allowed: Bool, otherwise: String = "Off") -> StatusDetail {
+    static func allowed(_ allowed: Bool, otherwise: LocalizedStringResource = "Off") -> StatusDetail {
         allowed
             ? StatusDetail(text: "Allowed", symbol: "checkmark.circle.fill", color: .green)
             : StatusDetail(text: otherwise, symbol: "exclamationmark.triangle.fill", color: .orange)

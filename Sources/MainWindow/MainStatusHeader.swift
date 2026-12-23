@@ -102,15 +102,24 @@ struct MainStatusHeader: View {
                                 symbol: "questionmark.circle.fill", color: .secondary, action: allow)
         }
         if let app = model.untrustedInControl.first {
-            let others = model.untrustedInControl.count - 1
-            let who = others == 0 ? "\(app.displayName) isn't" : "\(app.displayName) and \(others) more aren't"
-            return StatusHeader(title: "Disbar enabled", message: "\(who) trusted, so \(model.indicator.noun) is showing.",
+            return StatusHeader(title: "Disbar enabled",
+                                message: untrustedMessage(app.displayName, others: model.untrustedInControl.count - 1),
                                 symbol: "info.circle.fill", color: .blue)
         }
         return StatusHeader(title: "Disbar enabled", message: onMessage, symbol: "checkmark.circle.fill", color: .green)
     }
 
-    private var onMessage: String {
+    /// Whole sentences, so each language can order the words and form plurals its own way.
+    private func untrustedMessage(_ name: String, others: Int) -> LocalizedStringResource {
+        switch (model.indicator == .liveActivity, others) {
+        case (true, 0): "\(name) isn't trusted, so the Live Activity is showing."
+        case (true, _): "\(name) and \(others) more aren't trusted, so the Live Activity is showing."
+        case (false, 0): "\(name) isn't trusted, so the menu bar icon is showing."
+        case (false, _): "\(name) and \(others) more aren't trusted, so the menu bar icon is showing."
+        }
+    }
+
+    private var onMessage: LocalizedStringResource {
         switch (model.indicator, model.audience) {
         case (.none, _): "Live Activities and the menu bar icon are hidden."
         case (.menuBarIcon, .allApps): "Live Activities are hidden. Apps show the menu bar icon instead."

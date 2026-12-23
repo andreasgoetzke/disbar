@@ -197,7 +197,7 @@ final class MenuBarHidingManager {
         }
     }
 
-    var statusError: String? {
+    var statusError: LocalizedStringResource? {
         ControlCenterMenuBarHider.shared.statusError
     }
 
