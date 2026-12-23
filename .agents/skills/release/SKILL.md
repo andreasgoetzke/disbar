@@ -16,6 +16,7 @@ The skill runs in three phases and **stops after phase 1**. The user tests the b
    - Map each change to the issue or PR it addresses.
    - List every open issue and PR, including PRs labelled `adopted` and adopt branches already merged. Respect the user's comments on them, such as "close when this ships".
    - Report what this release addresses, what it partly addresses, and what it doesn't. Ask which of the missing ones belong in it.
+   - For each language in the release, say whether its translation is verified and which strings are missing (see **Translations** in `AGENTS.md`).
 2. **Version.** Update `CFBundleShortVersionString` in `Info.plist` and increment `CFBundleVersion`. If the release has grown beyond its name, say so and rename the `release/<version>` branch to match.
 3. **Final review.** Run the `review-pr` skill on the branch: one reviewer, checked findings, fixes, then a re-review by a different reviewer.
 4. **Notes.** Write `scripts/notes/<version>.md` following `docs/releasing.md`:

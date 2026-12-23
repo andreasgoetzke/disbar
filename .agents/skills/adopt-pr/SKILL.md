@@ -29,7 +29,7 @@ Credit matters a great deal here: the user once rewrote history after a release 
 
 ## 3. Write it from scratch
 
-- **Write our own code.** Use the PR to understand the problem, the approach and the cases it handles. Don't cherry-pick, merge or apply their commits and rework them, and don't copy their code or comments. If something should be used as is, such as a translation or an image, ask the user first.
+- **Write our own code.** Use the PR to understand the problem, the approach and the cases it handles. Don't cherry-pick, merge or apply their commits and rework them, and don't copy their code or comments. If something should be used as is, such as a translation or an image, ask the user first. For a translation, also follow **Translations** in `AGENTS.md`.
 - Keep the ideas the review found good. Solve what it found wrong. Leave out what isn't worth having.
 - If another agent implements it, give it a written plan with the problem, the approach, the review's findings and these rules, and have it start from a branch without their commits.
 - Follow `AGENTS.md` conventions and the `swiftui-pro` and `swift-concurrency` skills. Add tests where the change touches logic that is already tested.

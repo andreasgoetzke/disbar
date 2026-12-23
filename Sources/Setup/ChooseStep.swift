@@ -57,11 +57,11 @@ struct ChooseStep: View {
         .padding(.bottom, 20)
     }
 
-    private var audienceSubtitle: String? {
+    private var audienceSubtitle: LocalizedStringResource? {
         audience == .untrustedApps ? "Apps you trust stay quiet." : nil
     }
 
-    private var footer: String {
+    private var footer: LocalizedStringResource {
         switch (indicator, audience) {
         case (.none, _):
             "Nothing appears when an app uses Protection Override. Recommended."

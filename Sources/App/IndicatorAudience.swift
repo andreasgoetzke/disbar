@@ -7,7 +7,7 @@ enum IndicatorAudience: String, CaseIterable, Identifiable, Sendable {
 
     var id: Self { self }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .allApps: "All Apps"
         case .untrustedApps: "Untrusted Apps"

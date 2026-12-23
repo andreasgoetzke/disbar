@@ -5,13 +5,13 @@ import SwiftUI
 /// placed under the text.
 struct StatusHeader: View {
     struct Action {
-        let title: String
+        let title: LocalizedStringResource
         var prominent = false
         let perform: () -> Void
     }
 
-    let title: String
-    let message: String
+    let title: LocalizedStringResource
+    let message: LocalizedStringResource
     /// Nil when everything is as it should be, so the message stands alone.
     let symbol: String?
     let color: Color
