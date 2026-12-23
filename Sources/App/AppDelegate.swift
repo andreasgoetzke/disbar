@@ -14,7 +14,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let forceReapply = CommandLine.arguments.contains("--reapply")
 
         if AppMover.moveToApplicationsIfNeeded() { return }
-        if background && !claimBackgroundInstance() { exit(0) }
+        if !claimInstance() {
+            if background { exit(0) }
+            // AppMover can open its replacement before the previous copy exits.
+            // Keep the window responsive while waiting for the lock to transfer.
+            Task {
+                while !claimInstance() {
+                    try await Task.sleep(for: .seconds(1))
+                }
+            }
+        }
         installTerminationSignalHandler()
         LoginItemManager.migrateLegacyLaunchAgent()
         _ = UpdaterManager.shared
@@ -34,23 +43,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // Serialize background starts. The running-app list alone can miss a
     // simultaneous launch that hasn't finished registering with macOS yet.
-    private func claimBackgroundInstance() -> Bool {
+    private func claimInstance() -> Bool {
         guard let id = Bundle.main.bundleIdentifier else { return true }
         let url = URL.applicationSupportDirectory.appendingPathComponent("\(id).lock")
         let flags = O_CREAT | O_RDWR | O_EXLOCK | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW
         let descriptor = open(url.path, flags, S_IRUSR | S_IWUSR)
         // Keep the descriptor open until process exit. Child processes must not inherit it.
-        if descriptor < 0 {
-            let error = errno
-            if error == EWOULDBLOCK { return false }
-            log.error("Could not lock the app instance (errno \(error))")
-        }
-
-        // An ordinary foreground launch, including AppMover's replacement,
-        // doesn't own the background lock. Leave its window and workers alone.
-        return !NSRunningApplication.runningApplications(withBundleIdentifier: id).contains {
-            $0 != .current && $0.isFinishedLaunching && !$0.isTerminated
-        }
+        if descriptor >= 0 { return true }
+        let error = errno
+        if error == EWOULDBLOCK { return false }
+        log.error("Could not lock the app instance (errno \(error))")
+        return true
     }
 
     private var terminationSource: DispatchSourceSignal?
