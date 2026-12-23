@@ -111,14 +111,23 @@ enum ProtectionOverrideManager {
         detectedClients(saved: persistedDomain())
     }
 
-    /// For callers off `queue` (restoring the menu bar icon): true if a hidden client used
+    /// Seconds since the Mac started up. Unlike `systemUptime`, this includes time asleep.
+    private static var timeSinceStartup: TimeInterval {
+        TimeInterval(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000
+    }
+
+    /// For callers off `queue` (hiding or restoring the menu bar icon): true if a hidden client used
     /// Protection Override in the last 90 seconds. Runs on `queue` because reading clients
     /// also updates the saved last-use dates.
     static func hasRecentlyUsedHiddenClient() -> Bool {
-        queue.sync {
-            detectedClients().contains { client in
-                client.isLiveActivityHidden && client.lastUsed.map { Date().timeIntervalSince($0) < 90 } == true
-            }
+        queue.sync { hasRecentlyUsedHiddenClient(in: detectedClients()) }
+    }
+
+    /// Saved last-use dates outlive a restart, but an app that used it before then isn't using it now.
+    static func hasRecentlyUsedHiddenClient(in clients: [DetectedClient], now: Date = Date(),
+                                            uptime: TimeInterval = timeSinceStartup) -> Bool {
+        clients.contains { client in
+            client.isLiveActivityHidden && client.lastUsed.map { now.timeIntervalSince($0) < min(90, uptime) } == true
         }
     }
 
