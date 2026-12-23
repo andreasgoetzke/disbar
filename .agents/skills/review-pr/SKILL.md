@@ -67,7 +67,7 @@ Also check the reviewer's own claims. If it says the tests passed, see its outpu
 
 **A contributor's PR:** give a verdict.
 - **Adopt** (use the `adopt-pr` skill): the idea is right, but it needs work you'd rather do yourself, or it overlaps work in progress.
-- **Ask for changes:** self-contained work the contributor can reasonably finish, such as a localization or a docs PR. Draft a review comment in the voice from **GitHub replies**: open with what's good, using the Strengths, then list each requested change and why. Show it to the user before posting.
+- **Ask for changes:** self-contained work the contributor can reasonably finish, such as a localization or a docs PR. Draft a review comment in the voice from **GitHub replies**: open with what's good, using the Strengths, then list each requested change and why. Show it to the user before posting. For a translation, also follow **Translations** in `AGENTS.md`.
 - **Merge as is:** rare. It still needs a test build on this Mac.
 - **Decline:** draft a kind explanation.
 

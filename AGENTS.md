@@ -16,12 +16,16 @@ This file and `CLAUDE.md` (a symlink to it) are tracked. If `AGENTS.local.md` ex
 | `Sources/LiveActivity/` | Hiding Live Activities through the private `libAccessibility` API (`ProtectionOverrideManager`, `DetectedClient`; needs access to `com.apple.universalaccess`), the unified log (`LiveActivityLogWatcher`, `LogEvent`, `WakeSignals`), clients in use (`LiveActivityClientWatcher`, `DisplayInUseStateObserver`), `LiveActivityMode`. |
 | `Tests/MenuBarPacing.swift` | Tests, run with `scripts/test-pacing.sh`. |
 | `build.sh` | `swiftc` build (no Xcode project) of `Sources/*/*.swift` into `build/Disbar.app`. A new source folder must sit directly under `Sources/`. Fetches Sparkle into `Vendor/`. Signs with Developer ID, then Apple Development, then ad hoc. |
+| `Localization/Localizable.xcstrings`, `scripts/sync-strings.sh` | All user-facing text and its translations (a String Catalog), and the script that syncs it with the code and reports on each language (`strings_report.py`, tested by `Tests/strings_report_test.py`). Read `docs/localization.md` before adding or changing text. |
+| `Localization/README.md` | The guide for people adding or fixing a translation. Follow it when you're asked to translate Disbar. |
+| `docs/README.<language>.md` | The README in other languages, named with the catalog's language codes and linked from the top of `README.md`. |
 | `scripts/release.sh` | Notarize, DMG and zip, GitHub release, `appcast.xml`, Homebrew cask. Notes go in `scripts/notes/<version>.md`. |
 | `scripts/install-test-build.sh`, `coauthor.sh`, `check-notes.sh` | Hand a build over for testing; print a contributor's `Co-authored-by` trailer; check release notes (and a PR body, with `--pr`) before publishing. |
 
 - Swift 6 language mode, SwiftUI with AppKit, target `arm64-apple-macosx27.3`.
 - Build: `./build.sh`. Run: `ditto build/Disbar.app /Applications/Disbar.app && open /Applications/Disbar.app`.
 - Tests: `scripts/test-pacing.sh`.
+- After changing any user-facing text: `scripts/sync-strings.sh`, and commit the catalog with the change.
 - Testing setup without touching the installed app's permissions: copy the build to a path that contains `/build/` (AppMover skips only those; anything else moves itself into /Applications and trashes the real app), set a new `CFBundleIdentifier`, and re-sign ad hoc. macOS keeps a granted identity's file access even across re-signs, so each clean run needs a new bundle ID. Copies like this toggle the menu bar icon much more slowly than the Developer ID build in /Applications, so judge speed only with that build.
 - The installed skills `swiftui-pro` and `swift-concurrency` (in `.agents/skills/`, from twostraws/SwiftUI-Agent-Skill and AvdLee/Swift-Concurrency-Agent-Skill, MIT, pinned in `skills-lock.json`) apply to Swift work.
 - Structure: folders by feature directly under `Sources/`; one type per file, named after the type (extensions as `Type+Purpose.swift`); view pieces are their own `View` structs, not computed `some View` properties. `scripts/test-pacing.sh` lists the files it compiles, so add any new type those files use there too.
@@ -71,6 +75,19 @@ Replies on issues and PRs go out under the maintainer's account, so write them i
 - End by inviting a follow-up ("If it happens again, please share your macOS build and Disbar version here").
 - Don't promise dates. Never say an update "arrives automatically".
 
+
+## Translations
+
+A translation is verified when its contributor says, in the issue or PR, that they have read every translated string and each one is correct and reads naturally. Having written it, screenshots, passing tests or an agent's review don't count.
+
+1. **Find what's missing.** Compare the translation with the strings in the current `main`, not with the version it was written for.
+2. **Ask every translation contributor** for whichever of these they haven't already given:
+   - confirmation that they have checked every string;
+   - the missing translations. List the exact English strings and explain placeholders such as `%@` and `%lld`.
+3. **Label it.** Add `translation verified` to the issue or PR once they confirm. It covers the strings there at that point.
+4. **Keep it true.** If a string there is added or changed later, by anyone, remove the label until the contributor confirms the new wording.
+
+The same applies to translated docs, such as a README.
 
 ## Releases
 

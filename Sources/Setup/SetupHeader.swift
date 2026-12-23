@@ -2,8 +2,8 @@ import SwiftUI
 
 /// The centered title and subtitle at the top of each setup step.
 struct SetupHeader: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
     var iconSize: CGFloat?
 
     var body: some View {

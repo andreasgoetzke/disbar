@@ -4,8 +4,8 @@ import SwiftUI
 struct SetupFooter: View {
     /// nil hides "Step N of 3", as when the Permissions… menu item shows one step on its own.
     let step: SetupView.Step?
-    var waiting: String?
-    var primary = "Continue"
+    var waiting: LocalizedStringResource?
+    var primary: LocalizedStringResource = "Continue"
     var primaryEnabled = true
     var onBack: (() -> Void)?
     let onPrimary: () -> Void

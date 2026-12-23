@@ -33,12 +33,12 @@ struct IndicatorSection: View {
                   || !ProtectionOverrideManager.isPrivateAPIAvailable)
     }
 
-    private var audienceSubtitle: String? {
+    private var audienceSubtitle: LocalizedStringResource? {
         guard model.audience == .untrustedApps else { return nil }
         return "Trusted apps, listed below, never show it."
     }
 
-    private var indicatorFooter: String {
+    private var indicatorFooter: LocalizedStringResource {
         if !ProtectionOverrideManager.isPrivateAPIAvailable { return "Not supported on this version of macOS." }
         if model.isUnsupported {
             let version = ProcessInfo.processInfo.operatingSystemVersion

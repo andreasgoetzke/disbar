@@ -2,8 +2,8 @@ import SwiftUI
 
 /// One line of the welcome step: an icon, a title, and a sentence.
 struct WelcomeFeature<Icon: View>: View {
-    let title: String
-    let subtitle: String
+    let title: LocalizedStringResource
+    let subtitle: LocalizedStringResource
     @ViewBuilder let icon: Icon
 
     var body: some View {

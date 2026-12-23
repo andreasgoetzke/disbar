@@ -49,7 +49,7 @@ final class AppModel {
     /// Starts as a guess (one grant usually comes with the other), replaced by the real check in refresh().
     private(set) var preferencesAccess = FileAccess.controlCenterReadable()
     private(set) var protectionOverrideAllowed = AXIsProcessTrusted()
-    private(set) var menuBarError: String?
+    private(set) var menuBarError: LocalizedStringResource?
     private(set) var isUnsupported = false
     private(set) var removedClients = ProtectionOverrideManager.removedClients
 
@@ -349,8 +349,8 @@ final class AppModel {
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = false
-        panel.prompt = "Add"
-        panel.message = "Choose an app to trust. Trusted apps never show an indicator."
+        panel.prompt = String(localized: "Add")
+        panel.message = String(localized: "Choose an app to trust. Trusted apps never show an indicator.")
         guard panel.runModal() == .OK, let url = panel.url,
               let bundleID = Bundle(url: url)?.bundleIdentifier else { return }
         TrustStore.setTrusted(true, bundleID)

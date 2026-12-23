@@ -70,6 +70,7 @@ Every triaged issue has exactly **one type** and **one status** label, plus any 
 | Area | `menu bar icon`, `live activity`, `setup & permissions`, `install & updates` |
 | Status | `needs info`, `confirmed`, `fixed in branch`, `awaiting confirmation` (fix shipped, reporter still needs to confirm), `duplicate`, `out of scope` |
 | macOS | `macos-27.4` and similar, only for issues specific to one version |
+| Translations | `translation verified`, only once the contributor has confirmed every string (see **Translations** in `AGENTS.md`) |
 
 When the reporter answers a `needs info` question, set the status that fits the issue now. GitHub's default labels that aren't in this scheme (`good first issue`, `help wanted`, `invalid`, `wontfix`, `accessibility`) can be deleted once no issue uses them. Ask before deleting a label that's still in use. If the scheme stops fitting the project, propose a change rather than adding one-off labels.
 

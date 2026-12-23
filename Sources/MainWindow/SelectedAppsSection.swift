@@ -16,14 +16,14 @@ struct SelectedAppsSection: View {
         Section {
             Toggle(isOn: $model.hideNewApps) {
                 FormRowLabel(title: "Trust new apps automatically",
-                             subtitle: "Off: apps Disbar hasn't seen yet show \(model.indicator.noun).")
+                             subtitle: newAppsSubtitle)
             }
             .withAddRemoveBar(clients.isEmpty ? addRemoveBar : nil)
 
             ForEach(clients) { client in
                 Toggle(isOn: Binding(get: { model.isTrusted(client) },
                                      set: { model.setTrusted($0, for: client) })) {
-                    FormRowLabel(title: client.displayName, subtitle: subtitle(for: client)) {
+                    FormRowLabel(verbatim: client.displayName, subtitle: subtitle(for: client)) {
                         Image(nsImage: model.icon(for: client))
                             .resizable()
                             .frame(width: 20, height: 20)
@@ -64,6 +64,12 @@ struct SelectedAppsSection: View {
         .disabled(!model.preferencesAccess || (model.indicator == .menuBarIcon && !model.controlCenterAccess))
     }
 
+    private var newAppsSubtitle: LocalizedStringResource {
+        model.indicator == .liveActivity
+            ? "Off: apps Disbar hasn't seen yet show the Live Activity."
+            : "Off: apps Disbar hasn't seen yet show the menu bar icon."
+    }
+
     private var addRemoveBar: AddRemoveBar {
         AddRemoveBar(onAdd: model.addApp, onRemove: removeSelected,
                      canRemove: canRemove && model.listedClients.contains { $0.id == selection })
@@ -83,10 +89,11 @@ struct SelectedAppsSection: View {
         if selection == client.id { selection = nil }
     }
 
-    private func subtitle(for client: DetectedClient) -> String? {
+    private func subtitle(for client: DetectedClient) -> LocalizedStringResource? {
         if model.untrustedInControl.contains(where: { $0.id == client.id }) {
-            let shown = model.indicator == .liveActivity ? "Live Activity" : "menu bar icon"
-            return "Using Protection Override now · \(shown) showing"
+            return model.indicator == .liveActivity
+                ? "Using Protection Override now · Live Activity showing"
+                : "Using Protection Override now · menu bar icon showing"
         }
         return Self.lastUsedText(client.lastUsed)
     }
@@ -97,7 +104,7 @@ struct SelectedAppsSection: View {
         return formatter
     }()
 
-    private static func lastUsedText(_ date: Date?) -> String? {
+    private static func lastUsedText(_ date: Date?) -> LocalizedStringResource? {
         guard let date else { return nil }
         if Date().timeIntervalSince(date) < 90 { return "Using Protection Override now" }
         return "Last used \(lastUsedFormatter.localizedString(for: date, relativeTo: Date()))"

@@ -30,6 +30,8 @@ REPO="stuible/disbar"
 
 echo "==> Building Disbar $VERSION ($BUILD)"
 ./build.sh
+echo "==> Checking translations"
+./scripts/sync-strings.sh --check
 APP="$ROOT_DIR/build/Disbar.app"
 
 rm -rf "$DIST"; mkdir -p "$DIST"

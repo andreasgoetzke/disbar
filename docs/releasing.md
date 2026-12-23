@@ -5,7 +5,7 @@
 1. Review the changes since the last published tag. Read the relevant GitHub issues, including comments, and merged PRs. Record which changes address each issue, what was tested, and who helped.
 2. Update `CFBundleShortVersionString` in `Info.plist` and increment `CFBundleVersion` for Sparkle. Update the README if compatibility, setup, or behavior changed.
 3. Write `scripts/notes/<version>.md` before merging. The release script uses this Markdown for GitHub and converts it to HTML for Sparkle. Check it with `scripts/check-notes.sh <version>` (links, handles, the Thank you section, no "arrives automatically") and preview it with `python3 scripts/notes_to_html.py scripts/notes/<version>.md`. Editing GitHub afterward does not update Sparkle.
-4. Run `scripts/test-pacing.sh` and `./build.sh`. Check the affected behavior on the macOS versions available. Commit the release changes before publishing and include the issue links and test results in the PR.
+4. Run `scripts/test-pacing.sh`, `python3 Tests/strings_report_test.py`, `./build.sh` and `./scripts/sync-strings.sh --check` (see [`localization.md`](localization.md)). Check the affected behavior on the macOS versions available. Commit the release changes before publishing and include the issue links and test results in the PR.
 
 ## Release notes and credits
 

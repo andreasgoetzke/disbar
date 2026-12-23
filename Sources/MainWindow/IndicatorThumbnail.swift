@@ -17,7 +17,7 @@ struct IndicatorThumbnail: View {
                     HStack(alignment: .center, spacing: 3) {
                         MenuBarGlyph()
                             .frame(height: 11)
-                        Text("1")
+                        Text(verbatim: "1")
                             .font(.system(size: 11, weight: .semibold))
                             .monospacedDigit()
                     }
