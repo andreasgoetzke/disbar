@@ -54,6 +54,12 @@
             "state" : "translated",
             "value" : "“%@”及其他 %lld 个应用未受信任，当前正在显示实时活动。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 與另外 %lld 個 App 尚未受信任，因此目前顯示即時動態。"
+          }
         }
       },
       "comment" : "%1$@ is an app's name. %2$lld is how many other untrusted apps are using Protection Override: 1 or more. Add plural forms if the language needs them."
@@ -111,6 +117,12 @@
             "state" : "translated",
             "value" : "“%@”及其他 %lld 个应用未受信任，当前正在显示菜单栏图标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 與另外 %lld 個 App 尚未受信任，因此目前顯示選單列圖示。"
+          }
         }
       },
       "comment" : "%1$@ is an app's name. %2$lld is how many other untrusted apps are using Protection Override: 1 or more. Add plural forms if the language needs them."
@@ -129,6 +141,12 @@
             "state" : "translated",
             "value" : "“%@”未受信任，当前正在显示实时活动。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 尚未受信任，因此目前顯示即時動態。"
+          }
         }
       }
     },
@@ -145,6 +163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”未受信任，当前正在显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 尚未受信任，因此目前顯示選單列圖示。"
           }
         }
       }
@@ -163,6 +187,12 @@
             "state" : "translated",
             "value" : "添加"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入"
+          }
         }
       }
     },
@@ -180,6 +210,12 @@
             "state" : "translated",
             "value" : "添加应用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入 App"
+          }
         }
       }
     },
@@ -195,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "所有应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有 App"
           }
         }
       }
@@ -213,6 +255,12 @@
             "state" : "translated",
             "value" : "允许"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許"
+          }
         }
       }
     },
@@ -228,6 +276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许访问"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取"
           }
         }
       }
@@ -245,6 +299,12 @@
             "state" : "translated",
             "value" : "请允许访问这两个设置文件以更改显示方式。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取兩個設定檔案，才能變更顯示方式。"
+          }
         }
       }
     },
@@ -260,6 +320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请允许访问 Disbar 所需的设置文件以更改此选项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許 Disbar 存取設定檔案，才能變更此設定。"
           }
         }
       }
@@ -277,6 +343,12 @@
             "state" : "translated",
             "value" : "允许访问实时活动设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取即時動態設定"
+          }
         }
       }
     },
@@ -292,6 +364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许访问菜单栏设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取選單列設定"
           }
         }
       }
@@ -309,6 +387,12 @@
             "state" : "translated",
             "value" : "请允许访问实时活动设置文件，以便 Disbar 保存此更改。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取即時動態設定，Disbar 才能儲存此變更。"
+          }
         }
       }
     },
@@ -324,6 +408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请允许访问菜单栏设置文件夹，以便 Disbar 修改图标状态。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取選單列設定，Disbar 才能變更此項目。"
           }
         }
       }
@@ -341,6 +431,12 @@
             "state" : "translated",
             "value" : "请允许访问菜单栏设置，以便 Disbar 更新图标状态。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請允許存取選單列設定，讓 Disbar 更新設定。"
+          }
         }
       }
     },
@@ -356,6 +452,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许访问…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許存取⋯"
           }
         }
       }
@@ -373,6 +475,12 @@
             "state" : "translated",
             "value" : "请在“登录项”中允许 Disbar，以便在重启后继续生效。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「登入項目」中允許 Disbar，讓它在重新啟動後繼續運作。"
+          }
         }
       }
     },
@@ -389,6 +497,12 @@
             "state" : "translated",
             "value" : "请在“登录项”中允许 Disbar。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「登入項目」中允許 Disbar。"
+          }
         }
       }
     },
@@ -404,6 +518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "允许系统与App保护覆盖…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許覆蓋系統與 App 防護⋯"
           }
         }
       }
@@ -422,6 +542,12 @@
             "state" : "translated",
             "value" : "允许…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允許⋯"
+          }
         }
       }
     },
@@ -439,6 +565,12 @@
             "state" : "translated",
             "value" : "已允许"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已允許"
+          }
         }
       }
     },
@@ -454,6 +586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在应用更改…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在套用變更⋯"
           }
         }
       }
@@ -471,6 +609,12 @@
             "state" : "translated",
             "value" : "应用使用保护覆盖后会出现在 Disbar 窗口中，你可以在那里开启开关以信任它们。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 使用「覆蓋系統與 App 防護」後，會出現在 Disbar 視窗中。開啟開關即可將該 App 設為受信任。"
+          }
         }
       }
     },
@@ -487,6 +631,12 @@
             "state" : "translated",
             "value" : "你信任的应用将保持静默。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器。"
+          }
         }
       }
     },
@@ -499,6 +649,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "返回"
@@ -519,6 +675,12 @@
             "state" : "translated",
             "value" : "无法选择文件？改用“完全磁盘访问权限”"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法選取檔案？改用「完全取用磁碟」"
+          }
         }
       }
     },
@@ -531,6 +693,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
@@ -551,6 +719,12 @@
             "state" : "translated",
             "value" : "请检查 Disbar 对设置文件的访问权限，然后重新打开 Disbar 再试一次。你之前保存的设置仍已保留。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請檢查 Disbar 是否能存取設定檔案，重新開啟 Disbar 後再嘗試解除安裝。已保留原有設定。"
+          }
         }
       }
     },
@@ -566,6 +740,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "检查更新…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查更新⋯"
           }
         }
       }
@@ -583,6 +763,12 @@
             "state" : "translated",
             "value" : "选择要信任的应用。受信任的应用永远不会显示指示器。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇要信任的 App。受信任的 App 不會顯示指示器。"
+          }
         }
       }
     },
@@ -599,6 +785,12 @@
             "state" : "translated",
             "value" : "自由选择显示方式"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇顯示方式"
+          }
         }
       }
     },
@@ -614,6 +806,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择显示方式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇顯示方式"
           }
         }
       }
@@ -632,6 +830,12 @@
             "state" : "translated",
             "value" : "点击列表下方的 **+**，选择 **Disbar**，然后点击**添加**。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選清單下方的 **＋**，選擇 **Disbar**，再點選 **加入**。"
+          }
         }
       }
     },
@@ -648,6 +852,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点击 **+**，选择 **Disbar**，然后点击**添加**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **＋**，選擇 **Disbar**，再點選 **加入**。"
           }
         }
       }
@@ -666,6 +876,12 @@
             "state" : "translated",
             "value" : "点击**绕过系统保护**，依次点击每项旁边的**好**，再点击**打开完全磁盘访问**。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **繞過系統防護**，逐一點選各項目旁的 **好**，再開啟 **「完全取用磁碟」**。"
+          }
         }
       }
     },
@@ -682,6 +898,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "依次点击每项旁边的**好**，然后点击**允许系统与App保护覆盖**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "逐一點選各項目旁的 **好**，再點選 **允許覆蓋系統與 App 防護**。"
           }
         }
       }
@@ -700,6 +922,12 @@
             "state" : "translated",
             "value" : "点击下方的**打开完全磁盘访问权限设置…**，然后点击**完全磁盘访问权限**。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選下方的 **開啟「完全取用磁碟」設定⋯**，再選擇 **「完全取用磁碟」**。"
+          }
         }
       }
     },
@@ -717,6 +945,12 @@
             "state" : "translated",
             "value" : "点击**打开设置…**"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選 **開啟系統設定⋯**"
+          }
         }
       }
     },
@@ -732,6 +966,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点击“允许”以选择此“Preferences”文件夹。Disbar 仅修改控制中心的菜单栏图标列表。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點選「允許」以選取此「Preferences」資料夾。Disbar 只會變更控制中心的選單列清單。"
           }
         }
       }
@@ -749,6 +989,12 @@
             "state" : "translated",
             "value" : "关闭此窗口后，Disbar 将继续在后台运行。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉此視窗後，Disbar 會繼續在背景執行。"
+          }
         }
       }
     },
@@ -764,6 +1010,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭此窗口将退出 Disbar。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉此視窗會結束 Disbar。"
           }
         }
       }
@@ -781,6 +1033,12 @@
             "state" : "translated",
             "value" : "com.apple.universalaccess.plist，保存着已隐藏实时活动的应用列表。Disbar 会将应用添加到其中。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "com.apple.universalaccess.plist，macOS 用來記錄已隱藏即時動態的 App 清單。Disbar 會將 App 加入其中。"
+          }
         }
       }
     },
@@ -797,6 +1055,12 @@
             "state" : "translated",
             "value" : "继续"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
         }
       }
     },
@@ -812,6 +1076,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "控制中心的“Preferences”文件夹，用于管理菜单栏图标列表。Disbar 会在此将图标标记为隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制中心的「Preferences」資料夾，裡面記錄了選單列圖示清單。Disbar 會在該處將圖示標記為隱藏。"
           }
         }
       }
@@ -830,6 +1100,12 @@
             "state" : "translated",
             "value" : "无法解析 trackedApplications。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法解析 trackedApplications。"
+          }
         }
       }
     },
@@ -847,6 +1123,12 @@
             "state" : "translated",
             "value" : "无法读取 AXVisualSupportAgent 偏好设置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取 AXVisualSupportAgent 偏好設定。"
+          }
         }
       }
     },
@@ -862,6 +1144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法读取控制中心偏好设置，请检查 Disbar 的设置文件访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取控制中心偏好設定。請檢查 Disbar 的設定檔案存取權限。"
           }
         }
       }
@@ -879,6 +1167,12 @@
             "state" : "translated",
             "value" : "无法还原所有设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法還原所有設定"
+          }
         }
       }
     },
@@ -894,6 +1188,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法还原菜单栏设置，请检查 Disbar 的设置文件访问权限。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法還原選單列設定。請檢查 Disbar 的設定檔案存取權限。"
           }
         }
       }
@@ -912,6 +1212,12 @@
             "state" : "translated",
             "value" : "无法更新 trackedApplications。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法更新 trackedApplications。"
+          }
         }
       }
     },
@@ -929,6 +1235,12 @@
             "state" : "translated",
             "value" : "无法写入 AXVisualSupportAgent 偏好设置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法寫入 AXVisualSupportAgent 偏好設定。"
+          }
         }
       }
     },
@@ -944,6 +1256,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法移动 Disbar"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法移動 Disbar"
           }
         }
       }
@@ -964,6 +1282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 暂时无法在此版本隐藏菜单栏图标，后续更新将提供支持。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 暫時無法在此版本隱藏選單列圖示。更新即將推出。"
           }
         }
       }
@@ -987,6 +1311,12 @@
             "state" : "translated",
             "value" : "Disbar 暂不支持在 macOS %lld.%lld 上隐藏菜单栏图标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 尚無法在 macOS %lld.%lld 隱藏選單列圖示。"
+          }
         }
       },
       "comment" : "The two numbers are a macOS version, such as 27.3."
@@ -1004,6 +1334,12 @@
             "state" : "needs_review",
             "value" : "Disbar 不会修改这些文件中的其他任何内容，也不会上传任何数据。你随时可以在“系统设置 › 隐私与安全”中撤销访问权限。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 不會變更這些檔案中的其他內容，也不會變更其他系統設定；資料不會離開 Mac。可在「系統設定 › 隱私權與安全性」撤銷存取權限。"
+          }
         }
       }
     },
@@ -1016,6 +1352,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已停用"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 已停用"
@@ -1036,6 +1378,12 @@
             "state" : "needs_review",
             "value" : "Disbar 不支持此版本的 macOS。更新 macOS 或 Disbar 或许可以解决此问题。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 macOS 版本不受 Disbar 支援。更新 macOS 或 Disbar 可能解決此問題。"
+          }
         }
       }
     },
@@ -1051,6 +1399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 已启用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已啟用"
           }
         }
       }
@@ -1068,6 +1422,12 @@
             "state" : "translated",
             "value" : "Disbar 帮助"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 說明"
+          }
         }
       }
     },
@@ -1083,6 +1443,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 通过修改两个 macOS 设置文件来隐藏实时活动和菜单栏图标。请依次点击右侧的“允许…”，然后在弹出的窗口中点击“允许”，Disbar 会自动为你定位到正确的文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 會透過修改 macOS 的兩個設定檔案，隱藏即時動態與選單列圖示。請點選各項旁邊的「允許⋯」，再於開啟的視窗中點選「允許」。Disbar 會自動選取正確的檔案。"
           }
         }
       }
@@ -1100,6 +1466,12 @@
             "state" : "translated",
             "value" : "Disbar 会自动隐藏菜单栏图标，但未授予“系统与App保护覆盖”权限时无法直接确认图标是否已消失。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 會自動隱藏選單列圖示，但未啟用「覆蓋系統與 App 防護」時，無法確認圖示是否已消失。"
+          }
         }
       }
     },
@@ -1115,6 +1487,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 将保留 macOS 默认的实时活动显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 保留 macOS 預設的即時動態顯示方式。"
           }
         }
       }
@@ -1132,6 +1510,12 @@
             "state" : "translated",
             "value" : "Disbar 已失去对设置文件的访问权限，菜单栏图标可能会重新出现。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已失去設定檔案的存取權限，因此圖示可能再次出現。"
+          }
         }
       }
     },
@@ -1147,6 +1531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 需要访问权限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要存取權限"
           }
         }
       }
@@ -1164,6 +1554,12 @@
             "state" : "translated",
             "value" : "Disbar 需要处理"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 需要處理"
+          }
         }
       }
     },
@@ -1179,6 +1575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disbar 已尝试移除菜单栏图标，但未能确认是否消失。请允许“系统与App保护覆盖”权限，以便 Disbar 直接检查菜单栏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 已嘗試移除選單列圖示，但 macOS 始終未回報圖示已消失。請允許「覆蓋系統與 App 防護」，讓 Disbar 能直接檢查選單列。"
           }
         }
       }
@@ -1196,6 +1598,12 @@
             "state" : "needs_review",
             "value" : "Disbar 将把保护覆盖的菜单栏图标和实时活动恢复为 macOS 默认状态，从登录项中移除自身，并将应用移至废纸篓。\n\n卸载后，你也可以前往“系统设置 › 隐私与安全”移除 Disbar 的文件访问权限以及“系统与App保护覆盖”权限。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disbar 將還原 macOS 原本的「覆蓋系統與 App 防護」選單列圖示與即時動態，從「登入項目」移除，並將 App 移至垃圾桶。\n\n之後也可在「系統設定 › 隱私權與安全性」撤銷 Disbar 的檔案存取權限及「覆蓋系統與 App 防護」權限。"
+          }
         }
       }
     },
@@ -1208,6 +1616,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
@@ -1229,6 +1643,12 @@
             "state" : "translated",
             "value" : "请在“访达”中将 Disbar 拖入废纸篓以完成卸载。\n\n%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 Finder 中將 Disbar 拖移至垃圾桶，以完成解除安裝。\n\n%@"
+          }
         }
       }
     },
@@ -1244,6 +1664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "输入密码并点击**修改设置**。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入密碼，再點選 **修改設定**。"
           }
         }
       }
@@ -1261,6 +1687,12 @@
             "state" : "translated",
             "value" : "如有提示，请输入密码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如系統要求，請輸入密碼。"
+          }
         }
       }
     },
@@ -1276,6 +1708,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
           }
         }
       }
@@ -1293,6 +1731,12 @@
             "state" : "translated",
             "value" : "正在后台隐藏菜单栏图标…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在背景隱藏選單列圖示⋯"
+          }
         }
       }
     },
@@ -1308,6 +1752,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在隐藏菜单栏图标… macOS 当前正在显示该图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在隱藏選單列圖示⋯ macOS 目前仍顯示該圖示。"
           }
         }
       }
@@ -1326,6 +1776,12 @@
             "state" : "translated",
             "value" : "不完整"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未完成"
+          }
         }
       }
     },
@@ -1341,6 +1797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "系统保护不受影响"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維持 Mac 的安全防護"
           }
         }
       }
@@ -1358,6 +1820,12 @@
             "state" : "translated",
             "value" : "确保重启后继续保持你的设置生效。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動 Mac 後仍會保留此設定。"
+          }
         }
       }
     },
@@ -1371,6 +1839,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上次使用：%@"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "上次使用：%@"
@@ -1391,6 +1865,12 @@
             "state" : "translated",
             "value" : "实时活动和菜单栏图标均已隐藏。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態與選單列圖示皆已隱藏。"
+          }
         }
       }
     },
@@ -1407,6 +1887,12 @@
             "state" : "translated",
             "value" : "实时活动已隐藏，应用将改用菜单栏图标提示。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態已隱藏，改為顯示選單列圖示。"
+          }
         }
       }
     },
@@ -1422,6 +1908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "实时活动保持隐藏，所有应用统一显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態維持隱藏，並為所有 App 顯示選單列圖示。"
           }
         }
       }
@@ -1440,6 +1932,12 @@
             "state" : "translated",
             "value" : "实时活动"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態"
+          }
         }
       }
     },
@@ -1455,6 +1953,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "实时活动设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態設定"
           }
         }
       }
@@ -1478,6 +1982,12 @@
             "state" : "translated",
             "value" : "暂不支持 macOS %lld.%lld"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前尚未支援 macOS %lld.%lld"
+          }
         }
       },
       "comment" : "The two numbers are a macOS version, such as 27.3."
@@ -1495,6 +2005,12 @@
             "state" : "translated",
             "value" : "只有在“应用程序”文件夹中运行时，macOS 才允许 Disbar 保留权限并开机自启。Disbar 将自动移动并重新打开。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有從「應用程式」資料夾執行 Disbar，macOS 才能保留其權限及「登入時開啟」設定。Disbar 將自行移動並重新開啟。"
+          }
         }
       }
     },
@@ -1511,6 +2027,12 @@
             "state" : "translated",
             "value" : "每当有应用使用“系统与App保护覆盖”权限时，macOS 都会显示实时活动和菜单栏图标。Disbar 可以帮你把它们藏起来。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "當 App 使用「覆蓋系統與 App 防護」時，macOS 會顯示即時動態和選單列圖示。Disbar 會將它們隱藏，避免干擾。"
+          }
         }
       }
     },
@@ -1526,6 +2048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS 将为所有应用显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 會為每個 App 顯示即時動態。"
           }
         }
       }
@@ -1544,6 +2072,12 @@
             "state" : "translated",
             "value" : "菜单栏图标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列圖示"
+          }
         }
       }
     },
@@ -1559,6 +2093,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "菜单栏设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列設定"
           }
         }
       }
@@ -1576,6 +2116,12 @@
             "state" : "translated",
             "value" : "将 Disbar 移至“应用程序”文件夹？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要將 Disbar 移至「應用程式」資料夾嗎？"
+          }
         }
       }
     },
@@ -1591,6 +2137,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移至应用程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移至「應用程式」"
           }
         }
       }
@@ -1609,6 +2161,12 @@
             "state" : "translated",
             "value" : "不显示"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無"
+          }
         }
       }
     },
@@ -1624,6 +2182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前 macOS 版本不支持此功能。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 macOS 版本不支援。"
           }
         }
       }
@@ -1641,6 +2205,12 @@
             "state" : "translated",
             "value" : "应用使用保护覆盖时不显示任何提示。推荐选项。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 使用「覆蓋系統與 App 防護」時，不會顯示任何項目。建議選擇此設定。"
+          }
         }
       }
     },
@@ -1657,6 +2227,12 @@
             "state" : "translated",
             "value" : "不会关闭任何系统安全机制；关闭 Disbar 后一切恢复原状。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不會停用任何系統防護。關閉 Disbar 後，所有項目都會恢復原狀。"
+          }
         }
       }
     },
@@ -1672,6 +2248,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当应用接管控制时，可选择完全不显示、仅显示菜单栏图标，或保留实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 取得控制權時，可選擇不顯示任何項目、顯示選單列圖示，或顯示即時動態。"
           }
         }
       }
@@ -1690,6 +2272,12 @@
             "state" : "translated",
             "value" : "未开启"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
         }
       }
     },
@@ -1705,6 +2293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭时，Disbar 尚未记录的新应用将显示实时活动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉：Disbar 尚未偵測過的 App 會顯示即時動態。"
           }
         }
       }
@@ -1722,6 +2316,12 @@
             "state" : "translated",
             "value" : "关闭时，Disbar 尚未记录的新应用将显示菜单栏图标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉：Disbar 尚未偵測過的 App 會顯示選單列圖示。"
+          }
         }
       }
     },
@@ -1737,6 +2337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅对未受信任的应用显示提示，且重启后依然保持你的设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有未受信任的 App 會顯示指示器。重新啟動後仍會保留設定。"
           }
         }
       }
@@ -1754,6 +2360,12 @@
             "state" : "translated",
             "value" : "登录时打开"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入時開啟"
+          }
         }
       }
     },
@@ -1769,6 +2381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“登录时打开”需要批准"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「登入時開啟」需要核准"
           }
         }
       }
@@ -1786,6 +2404,12 @@
             "state" : "translated",
             "value" : "打开完全磁盘访问权限设置…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「完全取用磁碟」設定⋯"
+          }
         }
       }
     },
@@ -1801,6 +2425,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开登录项…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「登入項目」⋯"
           }
         }
       }
@@ -1818,6 +2448,12 @@
             "state" : "translated",
             "value" : "打开设置…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟系統設定⋯"
+          }
         }
       }
     },
@@ -1833,6 +2469,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "权限设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "權限⋯"
           }
         }
       }
@@ -1851,6 +2493,12 @@
             "state" : "translated",
             "value" : "请在“访达”中将 Disbar 拖入“应用程序”文件夹，然后从那里打开。\n\n%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 Finder 中將 Disbar 拖入「應用程式」資料夾，再從該處開啟。\n\n%@"
+          }
         }
       }
     },
@@ -1868,6 +2516,12 @@
             "state" : "translated",
             "value" : "系统与App保护覆盖"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆蓋系統與 App 防護"
+          }
         }
       }
     },
@@ -1883,6 +2537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保护覆盖指示器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「覆蓋系統與 App 防護」指示器"
           }
         }
       }
@@ -1901,6 +2561,12 @@
             "state" : "translated",
             "value" : "保护覆盖菜单栏图标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「覆蓋系統與 App 防護」選單列圖示"
+          }
         }
       }
     },
@@ -1916,6 +2582,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束"
           }
         }
       }
@@ -1933,6 +2605,12 @@
             "state" : "translated",
             "value" : "推荐开启。让 Disbar 能够确认菜单栏图标已彻底消失。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議啟用。讓 Disbar 確認選單列圖示已隱藏。"
+          }
         }
       }
     },
@@ -1948,6 +2626,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发行说明"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本資訊"
           }
         }
       }
@@ -1966,6 +2650,12 @@
             "state" : "translated",
             "value" : "移除应用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除 App"
+          }
         }
       }
     },
@@ -1981,6 +2671,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "从列表中移除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從清單移除"
           }
         }
       }
@@ -1998,6 +2694,12 @@
             "state" : "translated",
             "value" : "反馈问题…"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回報問題⋯"
+          }
         }
       }
     },
@@ -2013,6 +2715,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选中“com.apple.universalaccess.plist”，然后点击“允许”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取「com.apple.universalaccess.plist」，再點選「允許」。"
           }
         }
       }
@@ -2030,6 +2738,12 @@
             "state" : "translated",
             "value" : "设置文件访问权限"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定檔案存取權限"
+          }
         }
       }
     },
@@ -2046,6 +2760,12 @@
             "state" : "translated",
             "value" : "设置已还原，但无法将 Disbar 移至废纸篓"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定已還原，但無法將 Disbar 移至垃圾桶"
+          }
         }
       }
     },
@@ -2061,6 +2781,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设置…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定⋯"
           }
         }
       }
@@ -2079,6 +2805,12 @@
             "state" : "translated",
             "value" : "显示对象"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顯示對象"
+          }
         }
       }
     },
@@ -2092,6 +2824,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 步，共 3 步"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "第 %lld 步，共 3 步"
@@ -2113,6 +2851,12 @@
             "state" : "translated",
             "value" : "系统与App保护覆盖"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆蓋系統與 App 防護"
+          }
         }
       }
     },
@@ -2128,6 +2872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法隐藏实时活动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法隱藏即時動態"
           }
         }
       }
@@ -2145,6 +2895,12 @@
             "state" : "translated",
             "value" : "无法隐藏菜单栏图标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法隱藏選單列圖示"
+          }
         }
       }
     },
@@ -2160,6 +2916,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "菜单栏图标仍在显示。Disbar 暂时未能移除它，将每隔几分钟自动重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選單列圖示仍然顯示。Disbar 暫時無法移除圖示，會每隔幾分鐘重試。"
           }
         }
       }
@@ -2177,6 +2939,12 @@
             "state" : "translated",
             "value" : "隐藏实时活动后，macOS 会在菜单栏中显示该图标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱藏即時動態後，macOS 會改為顯示選單列圖示。"
+          }
         }
       }
     },
@@ -2192,6 +2960,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自动信任新应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動信任新 App"
           }
         }
       }
@@ -2209,6 +2983,12 @@
             "state" : "translated",
             "value" : "信任常用应用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信任常用的 App"
+          }
         }
       }
     },
@@ -2224,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信任的应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App"
           }
         }
       }
@@ -2241,6 +3027,12 @@
             "state" : "translated",
             "value" : "受信任的应用保持静默，其他应用显示实时活动。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器；其他 App 會顯示即時動態。"
+          }
         }
       }
     },
@@ -2256,6 +3048,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "受信任的应用保持静默，其他应用显示菜单栏图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "受信任的 App 不會顯示指示器；其他 App 會顯示選單列圖示。"
           }
         }
       }
@@ -2273,6 +3071,12 @@
             "state" : "translated",
             "value" : "下方列出的受信任应用不会显示该指示器。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下方列出的受信任 App 不會顯示指示器。"
+          }
         }
       }
     },
@@ -2288,6 +3092,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重試"
           }
         }
       }
@@ -2305,6 +3115,12 @@
             "state" : "translated",
             "value" : "开启开关即表示信任该应用。受信任的应用永远不会显示指示器。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟開關即可將該 App 設為受信任。受信任的 App 不會顯示指示器。"
+          }
         }
       }
     },
@@ -2320,6 +3136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "卸载"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解除安裝"
           }
         }
       }
@@ -2337,6 +3159,12 @@
             "state" : "translated",
             "value" : "卸载 Disbar？"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要解除安裝 Disbar 嗎？"
+          }
         }
       }
     },
@@ -2352,6 +3180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "卸载 Disbar…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解除安裝 Disbar⋯"
           }
         }
       }
@@ -2370,6 +3204,12 @@
             "state" : "translated",
             "value" : "未知的菜单可见性配置值。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的選單列顯示狀態值。"
+          }
         }
       }
     },
@@ -2385,6 +3225,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未受信任的应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未受信任的 App"
           }
         }
       }
@@ -2402,6 +3248,12 @@
             "state" : "translated",
             "value" : "保护覆盖生效中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」"
+          }
         }
       }
     },
@@ -2417,6 +3269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保护覆盖生效中 · 实时活动显示中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」· 顯示即時動態"
           }
         }
       }
@@ -2434,6 +3292,12 @@
             "state" : "translated",
             "value" : "保护覆盖生效中 · 菜单栏图标显示中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前正在使用「覆蓋系統與 App 防護」· 顯示選單列圖示"
+          }
         }
       }
     },
@@ -2449,6 +3313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在等待授权…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在等待存取權限⋯"
           }
         }
       }
@@ -2466,6 +3336,12 @@
             "state" : "translated",
             "value" : "欢迎使用 Disbar"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎使用 Disbar"
+          }
         }
       }
     },
@@ -2481,6 +3357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你可以随时在 Disbar 窗口中更改此设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "之後可隨時在 Disbar 視窗中變更。"
           }
         }
       }
