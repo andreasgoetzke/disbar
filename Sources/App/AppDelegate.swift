@@ -11,13 +11,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let backgroundFlag = CommandLine.arguments.contains("--background")
         let loginItem = LoginItemManager.wasLaunchedAtLogin
         let background = backgroundFlag || loginItem
-        if background && Self.hasEarlierInstance {
-            // Exit before registering observers or touching the running instance's settings.
-            exit(0)
-        }
         let forceReapply = CommandLine.arguments.contains("--reapply")
 
         if AppMover.moveToApplicationsIfNeeded() { return }
+        if !claimInstance() && background { exit(0) }
         installTerminationSignalHandler()
         LoginItemManager.migrateLegacyLaunchAgent()
         _ = UpdaterManager.shared
@@ -35,17 +32,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if !background { window.open() }
     }
 
-    // Concurrent background launches must agree on which process stays alive.
-    private static var hasEarlierInstance: Bool {
-        let current = NSRunningApplication.current
-        guard let id = current.bundleIdentifier else { return false }
-        return NSRunningApplication.runningApplications(withBundleIdentifier: id).contains { app in
-            guard !app.isTerminated, app.processIdentifier != current.processIdentifier else { return false }
-            if let start = app.launchDate, let ours = current.launchDate, start != ours {
-                return start < ours
-            }
-            return app.processIdentifier < current.processIdentifier
-        }
+    // All launches take the same per-user lock so simultaneous background starts
+    // cannot both begin work. Leave foreground opens to AppKit and AppMover.
+    private func claimInstance() -> Bool {
+        guard let id = Bundle.main.bundleIdentifier else { return true }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(id).lock")
+        let flags = O_CREAT | O_RDWR | O_EXLOCK | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW
+        let descriptor = open(url.path, flags, S_IRUSR | S_IWUSR)
+        // Keep the descriptor open until process exit. Child processes must not inherit it.
+        if descriptor >= 0 { return true }
+        let error = errno
+        if error == EWOULDBLOCK { return false }
+        log.error("Could not lock the app instance (errno \(error))")
+        return true
     }
 
     private var terminationSource: DispatchSourceSignal?
