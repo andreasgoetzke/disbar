@@ -125,7 +125,7 @@ brew uninstall --cask disbar
 
 ## 開啟 Disbar 時不顯示視窗
 
-**「登入時開啟」** 已會在背景啟動 Disbar。若使用其他方式啟動 Disbar，例如指令碼或其他啟動工具，請加上 `--background` 參數：
+**「登入時開啟」** 已會在背景啟動 Disbar。若使用其他方式啟動 Disbar，例如指令碼或其他啟動工具，請每次都使用以下指令：
 
 ```bash
 open -gn -a Disbar --args --background
