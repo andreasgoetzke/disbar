@@ -13,14 +13,18 @@ final class LiveActivityLogWatcher {
     private let readQueue = DispatchQueue(label: "com.stuible.Disbar.LogReader", qos: .userInteractive)
     /// Called on the log thread each time the stream attaches.
     private let onReady: @Sendable () -> Void
+    /// Called when the stream attaches again after it stopped. What was logged in between is lost.
+    private let onReattached: @MainActor () -> Void
     private let onConnection: @MainActor (pid_t) -> Void
     private let onEvent: @MainActor (LogEvent) -> Void
     private var shouldRun = false
 
     init(interceptor: IconInterceptor, onReady: @escaping @Sendable () -> Void = {},
+         onReattached: @escaping @MainActor () -> Void = {},
          onConnection: @escaping @MainActor (pid_t) -> Void, onEvent: @escaping @MainActor (LogEvent) -> Void) {
         self.interceptor = interceptor
         self.onReady = onReady
+        self.onReattached = onReattached
         self.onConnection = onConnection
         self.onEvent = onEvent
     }
@@ -78,6 +82,7 @@ final class LiveActivityLogWatcher {
         let signals = signals
         let interceptor = interceptor
         let onReady = onReady
+        let onReattached = onReattached
         let onConnection = onConnection
         let onEvent = onEvent
         // One buffer per process. The handler runs serially; the lock just makes that checkable.
@@ -105,6 +110,7 @@ final class LiveActivityLogWatcher {
                 if line.hasPrefix("Filtering the log data") {
                     signals.markStreamReady()
                     onReady()
+                    if signals.hasStopped { Task { @MainActor in onReattached() } }
                     continue
                 }
                 // Straight from this thread: main may be busy for longer than the icon takes to draw.

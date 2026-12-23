@@ -125,14 +125,27 @@ extension ControlCenterMenuBarHider {
 /// The log is read off the main thread, where a closure isolated to the main actor crashes.
 @MainActor func testLogReader() async {
     let attached = OSAllocatedUnfairLock(initialState: false)
+    var reattached = 0
     let watcher = LiveActivityLogWatcher(interceptor: IconInterceptor { _ in true },
-                                         onReady: { attached.withLock { $0 = true } }, onConnection: { _ in }) { _ in }
+                                         onReady: { attached.withLock { $0 = true } },
+                                         onReattached: { reattached += 1 }, onConnection: { _ in }) { _ in }
     watcher.start()
     for _ in 0..<200 where !attached.withLock({ $0 }) { try? await Task.sleep(for: .milliseconds(100)) }
     precondition(attached.withLock { $0 }, "the log stream never attached")
+    try? await Task.sleep(for: .milliseconds(300))
+    precondition(reattached == 0, "attaching for the first time misses nothing")
+    print("PASS: the log stream attaches and is read off the main thread")
+
+    // The stream dies. Once it's back, Disbar hears that it may have missed something.
+    let kill = Process()
+    kill.executableURL = URL(fileURLWithPath: "/usr/bin/pkill")
+    kill.arguments = ["-P", "\(getpid())", "-x", "log"]
+    try! kill.run()
+    for _ in 0..<200 where reattached == 0 { try? await Task.sleep(for: .milliseconds(100)) }
+    precondition(reattached == 1 && watcher.signals.isStreamReady, "the log stream never came back")
     watcher.stop()
     try? await Task.sleep(for: .milliseconds(300))
-    print("PASS: the log stream attaches and is read off the main thread")
+    print("PASS: a log stream that died comes back and says so")
 }
 
 /// Hiding a new icon as it registers (#39).
@@ -497,6 +510,21 @@ func testHiddenClients() {
     precondition(M.updatedHiddenClients(saved, ids: ["user.set"], hidden: true) == saved)
     precondition(M.updatedHiddenClients(saved, ids: ["missing"], hidden: false) == saved)
     print("PASS: hidden list updates keep order and unrelated opt-outs, without duplicates")
+
+    // The app was used 40 seconds ago.
+    let now = Date()
+    func inUse(hidden: Bool = true, uptime: TimeInterval, now: Date) -> Bool {
+        let client = DetectedClient(id: "com.x", displayName: "X", isLiveActivityHidden: hidden,
+                                    lastUsed: Date(timeInterval: -40, since: now))
+        return M.hasRecentlyUsedHiddenClient(in: [client], now: now, uptime: uptime)
+    }
+    precondition(inUse(uptime: 3600, now: now) && inUse(uptime: 50, now: now))
+    precondition(!inUse(uptime: 30, now: now), "that was before the Mac restarted")
+    precondition(!inUse(hidden: false, uptime: 3600, now: now))
+    let never = DetectedClient(id: "com.y", displayName: "Y", isLiveActivityHidden: true)
+    let old = DetectedClient(id: "com.z", displayName: "Z", isLiveActivityHidden: true, lastUsed: now.addingTimeInterval(-91))
+    precondition(!M.hasRecentlyUsedHiddenClient(in: [never, old], now: now, uptime: 3600))
+    print("PASS: an app that used Protection Override before a restart isn't using it now")
 }
 
 #if DISBAR_TEST

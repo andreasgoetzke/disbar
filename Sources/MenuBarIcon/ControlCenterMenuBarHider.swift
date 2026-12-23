@@ -181,6 +181,10 @@ final class ControlCenterMenuBarHider {
         if hidesIcon { interceptor.start() }
         logWatcher = LiveActivityLogWatcher(interceptor: interceptor, onReady: { [weak self] in
             self?.interceptFirstIcon()
+        }, onReattached: { [weak self] in
+            // An icon can have appeared unnoticed. AXVisualSupportAgent then made it visible in its own
+            // settings, so this check finds that and removes the icon, and otherwise doesn't touch it.
+            self?.ensureHidden()
         }, onConnection: { [weak self] pid in
             self?.handleAgentConnection(pid)
         }) { [weak self] event in

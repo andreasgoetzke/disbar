@@ -109,6 +109,9 @@ final class WakeSignals: Sendable {
         streamReady.withLock { $0 = false }
     }
 
+    /// True if the stream has stopped at least once, so some lines may have been missed.
+    var hasStopped: Bool { lastStreamStop.withLock { $0 > .distantPast } }
+
     /// True if the stream is attached and hasn't stopped since `date`, not even to restart, so nothing
     /// logged since then was missed.
     func stayedAttached(since date: Date) -> Bool {
