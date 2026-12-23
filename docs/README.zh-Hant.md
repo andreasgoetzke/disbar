@@ -10,9 +10,9 @@ Disbar 可控制 macOS 27.3 以上版本中，App 使用「覆蓋系統與 App �
 
 ## 功能
 
-- **「覆蓋系統與 App 防護」指示器：** 可設為「無」、「選單列圖示」或「即時動態」。
+- **「覆蓋系統與 App 防護」指示器：** 可設為「無」、「選單列圖示」或「即時動態」（在支援的 MacBook Pro 上會顯示於動態島）。
 - **顯示對象：** 可選擇套用於所有 App，或只套用於未受信任的 App。
-- **受信任的 App：** 將常用 App 設為信任，避免顯示指示器。
+- **受信任的 App：** 將常用 App 設為信任，避免顯示指示器，新出現的 App 仍會引起你的注意。
 - **自動信任新 App：** 決定 Disbar 尚未偵測過的 App 是否自動列為信任。
 - **持續隱藏：** 重新開機、喚醒或解鎖後，若 macOS 再次顯示替代選單列圖示，Disbar 通常會在你看到之前就將它移除。未授予「覆蓋系統與 App 防護」權限時也能運作（[#25](https://github.com/stuible/disbar/issues/25)）。
 
@@ -29,8 +29,8 @@ Disbar 可控制 macOS 27.3 以上版本中，App 使用「覆蓋系統與 App �
 1. 從[最新版 Releases](https://github.com/stuible/disbar/releases/latest)下載 Disbar DMG。
 2. 開啟 DMG，將 **Disbar** 拖曳到 **「應用程式」** 資料夾。
 3. 從「應用程式」開啟 Disbar，依序完成設定：
-   - **允許存取：** 對每個設定項目按 **「允許⋯」**，在 macOS 檔案選擇視窗中選取指定檔案或資料夾。若系統詢問是否允許存取其他 App 的資料，請按 **「允許」**。
-   - **覆蓋系統與 App 防護（建議）：** 按 **「開啟系統設定⋯」**，在系統設定中使用 **「＋」** 加入 Disbar，並完成授權。此步驟讓 Disbar 能直接檢查選單列圖示是否隱藏。
+   - **允許存取：** 對每個設定項目按 **「允許⋯」**，再於開啟的視窗中按 **「允許」**。Disbar 會自動選取正確的檔案或資料夾。若系統詢問是否允許存取其他 App 的資料，請按 **「允許」**。
+   - **覆蓋系統與 App 防護（建議）：** 按 **「開啟系統設定⋯」**，在系統設定中使用 **「＋」** 加入 Disbar，逐一點選各項目旁的 **「好」**，再點選 **「允許覆蓋系統與 App 防護」**。此步驟讓 Disbar 能直接檢查選單列圖示是否隱藏，並在圖示再次出現時立即移除。
    - **選擇顯示方式：** 在「覆蓋系統與 App 防護」指示器中選擇 **「無」**、**「選單列圖示」** 或 **「即時動態」**；再於「顯示對象」選擇 **「所有 App」** 或 **「未受信任的 App」**。
 
 ## 使用方式
@@ -45,18 +45,43 @@ Disbar 可控制 macOS 27.3 以上版本中，App 使用「覆蓋系統與 App �
 | 受信任的 App | 列出使用過覆蓋系統與 App 防護的 App；受信任的 App 不會顯示指示器。 |
 | 自動信任新 App | 決定 Disbar 尚未偵測過的 App 是否自動列為信任。 |
 
-在「受信任的 App」清單中開啟某個 App 的信任開關，即可將它設為受信任。若選擇「未受信任的 App」，Disbar 只會對未列為信任的 App 顯示所選指示器。
+在「受信任的 App」清單中開啟某個 App 的信任開關，即可將它設為受信任。若選擇「未受信任的 App」，Disbar 只會對未列為信任的 App 顯示所選指示器。清單會將最近使用過「覆蓋系統與 App 防護」的 App 排在最前面。選擇「即時動態」時，可用 **＋** 加入 App，或用 **−** 將 App 從清單移除。
+
+## 為什麼需要 Disbar？
+
+在 macOS 27.3 以上版本中，獲得「覆蓋系統與 App 防護」權限（舊版 macOS 稱為「輔助使用」）的 App 會觸發持續顯示的即時動態，在支援的 MacBook Pro 上則會顯示於動態島。有些人覺得這個介面元素不美觀，甚至令人反感。即使在「系統設定」中關閉個別 App 的即時動態，macOS 仍會改為顯示由 `AXVisualSupportAgent` 擁有的常駐選單列圖示，而且無法透過一般的 macOS 設定隱藏。
+
+> [!NOTE]
+> Apple，拜託把這個 App「[Sherlock](https://en.wikipedia.org/wiki/Sherlock_(software)#Sherlocked_as_a_term)」掉吧！（也就是由系統直接內建這項功能。）
 
 ## 安全性與運作原理
+
+Disbar 會替你變更兩項 macOS 設定：一項隱藏即時動態，另一項從選單列移除替代圖示。Disbar 會在背景執行，若 macOS 重新開啟指示器，例如重新開機後或其他 App 開始使用「覆蓋系統與 App 防護」時，便會再次變更設定。
 
 Disbar 只修改 macOS 用來控制即時動態及替代選單列圖示的設定，不修改系統檔案、不要求關閉系統完整性保護（SIP），也不會安裝 Disbar 以外的常駐程式。它會先保存原始設定，解除安裝時可還原。
 
 - 控制中心選單列設定：`~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences`
 - 即時動態設定：`~/Library/Preferences/com.apple.universalaccess.plist`
 
-專注模式、時鐘、通知中心及其他 App 的即時動態不在修改範圍內。部分底層行為依賴 macOS 未公開 API 與偏好設定鍵，未來系統更新可能影響相容性。
+專注模式、時鐘、通知中心及其他 App 的即時動態不在修改範圍內。部分底層行為依賴 macOS 未公開 API 與偏好設定鍵，未來系統更新可能影響相容性。「系統設定」仍會顯示哪些 App 擁有「覆蓋系統與 App 防護」權限，你可以隨時查看。
+
+<details>
+<summary><strong>技術細節</strong></summary>
+
+- **隱藏即時動態：** 對 macOS 列為使用「覆蓋系統與 App 防護」的 App，呼叫 `/usr/lib/libAccessibility.dylib` 中的 `_AXAPIUsageSetLiveActivityHiddenForClient`，範圍可為所有 App 或只限受信任的 App。若選擇對「所有 App」顯示「即時動態」，Disbar 只會還原自己所做的變更。只要有任何項目處於隱藏狀態，Disbar 就會監看 macOS 的「覆蓋系統與 App 防護」使用清單、新的 event tap，以及公開的統一日誌（`MenuBarAgent` 的即時動態事件），在一兩秒內偵測到新的 App，並每 15 秒檢查一次作為備援。
+- **只為未受信任的 App 顯示選單列圖示：** 所有 App 的即時動態都維持隱藏，只有在「受信任的 App」清單以外的 App 正在使用「覆蓋系統與 App 防護」時，Disbar 才會再次顯示選單列圖示。
+- **隱藏替代選單列圖示：** 使用 `CFPreferences`，在使用者層級與此 Mac 專屬的偏好設定中關閉 `AXVisualSupportAgent` 的狀態項目。在控制中心的 `trackedApplications` 清單中，Disbar 只變更現有項目的 `isAllowed`，並保留其他設定。`MenuBarAgent` 在喚醒、解鎖及登入後建立新圖示時會忽略該設定，只會回應圖示建立之後由「允許」變為「不允許」的變更，並將其視為使用者移除了圖示，因此不需要按住 ⌘ 拖移。所以在沒有圖示時，Disbar 會讓該項目維持「允許」；一旦統一日誌顯示 `MenuBarAgent` 正在建立圖示，便立即改為「不允許」，通常在圖示繪製之前就已完成。若圖示已經顯示，Disbar 會先短暫設為「允許」，再改回「不允許」。結束 Disbar 後，該項目會維持「不允許」。獲得「覆蓋系統與 App 防護」權限時，Disbar 會直接檢查選單列（輔助使用 API）。未獲得權限時，Disbar 會監看統一日誌中 `MenuBarAgent` 的狀態項目 scene 事件，並將變更後圖示的 scene 取消註冊視為已移除的確認。這是很有力的線索，但並非直接查看螢幕，因此視窗會顯示「無法確認」。
+- **只存取兩個設定檔案：** 兩者都受 macOS 保護。在 Disbar 的檔案選擇視窗中逐一選取後，Disbar 只能存取該檔案或資料夾；控制中心的資料夾還需要 macOS 的「其他 App 的資料」權限。macOS 會記住這兩項授權，Disbar 也會為每一項保留 security-scoped bookmark。`AXVisualSupportAgent` 的此 Mac 專屬偏好設定不需要任何權限。
+- **其他功能照常運作：** 專注模式、其他 App 的即時動態，以及「時鐘」與通知中心都能正常運作。
+- **SIP 維持啟用：** Disbar 不會修改系統檔案，也不需要停用系統完整性保護。
+
+</details>
 
 ## 疑難排解
+
+**先查看狀態訊息**
+
+- Disbar 視窗頂端會顯示 Disbar 已確認的狀態，或需要處理的問題，並提供一個按鈕協助你解決。
 
 **權限遺失或遭撤銷**
 
@@ -88,11 +113,11 @@ Disbar 只修改 macOS 用來控制即時動態及替代選單列圖示的設定
 ## 使用 Homebrew 安裝
 
 ```bash
-brew trust stuible/tap
+brew trust stuible/tap   # 較新版的 Homebrew 會要求先信任第三方 tap，只需執行一次
 brew install --cask stuible/tap/disbar
 ```
 
-Disbar 內建自動更新。解除安裝：
+接著從「應用程式」開啟 Disbar，並依照上方步驟完成設定。Disbar 內建自動更新，因此不需要執行 `brew upgrade`。解除安裝：
 
 ```bash
 brew uninstall --cask disbar
@@ -125,7 +150,7 @@ chmod +x build.sh
 ./build.sh
 ```
 
-首次執行 `build.sh` 會下載 Sparkle 至 `Vendor/`。建置完成後，可先從建置目錄測試：
+首次執行 `build.sh` 會下載 [Sparkle](https://sparkle-project.org)（用於自動更新）至 `Vendor/`。`build.sh` 也會將 macOS 27 的 Icon Composer 圖示（`Assets/AppIcon.icon`）與翻譯（`Localization/Localizable.xcstrings`）編譯至 App 中。建置完成後，可先從建置目錄測試：
 
 ```bash
 open build/Disbar.app
@@ -134,6 +159,7 @@ open build/Disbar.app
 若要安裝至「應用程式」，請先確認測試正常，再複製 App：
 
 ```bash
+rm -rf /Applications/Disbar.app
 ditto build/Disbar.app /Applications/Disbar.app
 open /Applications/Disbar.app
 ```
@@ -144,9 +170,26 @@ open /Applications/Disbar.app
 SIGN_IDENTITY="Your Cert" ./build.sh
 ```
 
+macOS 會將 Disbar 的檔案存取權限與「覆蓋系統與 App 防護」權限綁定至其簽署身分與 bundle ID。若要從頭測試設定流程，又不影響已安裝版本的權限，請將建置完成的 App 複製到包含 `/build/` 的路徑（從其他位置開啟時，Disbar 會提議將自己移至「應用程式」），改用不同的 `CFBundleIdentifier`，再重新進行 Ad-hoc 簽章。Ad-hoc 版本隱藏及顯示選單列圖示的速度，會比 `/Applications` 中正式簽署的版本慢，因此請使用正式簽署的版本測試速度。
+
+### 手動公證發行版本
+
+若已有 `Developer ID Application` 憑證，並已設定 `notarytool` 鑰匙圈描述檔：
+
+```bash
+./build.sh
+ditto -c -k --sequesterRsrc --keepParent build/Disbar.app /tmp/Disbar-notary.zip
+xcrun notarytool submit /tmp/Disbar-notary.zip --keychain-profile "YOUR_PROFILE" --wait
+xcrun stapler staple build/Disbar.app
+spctl --assess --type execute --verbose=4 build/Disbar.app
+```
+
 ## 致謝
 
-感謝 r/MacOSBeta 社群、u/JBMLHHT、[@itspdfu](https://x.com/itspdfu)、[NoLive](https://github.com/syscl/NoLive)、[@Ein-Tim](https://github.com/Ein-Tim)、[@adinklotz](https://github.com/adinklotz)、[Dimble](https://github.com/fif7y/dimble) 及 [Sparkle](https://sparkle-project.org)。
+- **隱藏選單列圖示：** `NSStatusItem VisibleCC Item-0` 設定由 [u/JBMLHHT](https://www.reddit.com/user/JBMLHHT/) 在[這則 r/MacOSBeta 討論串](https://www.reddit.com/r/MacOSBeta/comments/1yalagn/)中發現，更新後的指令[由 @itspdfu 分享](https://x.com/itspdfu/status/2127992406125498643)。控制中心的 `trackedApplications` 允許清單指令碼來自 [r/MacOSBeta](https://www.reddit.com/r/MacOSBeta/) 的 macOS 27.3 RC 討論串。
+- **不需要「完全取用磁碟」的存取方式：** [@syscl](https://github.com/syscl) 的 [NoLive（`syscl/NoLive`）](https://github.com/syscl/NoLive)證明了逐一授權檔案可行。[@Ein-Tim](https://github.com/Ein-Tim) 向我們介紹了這個專案，[@adinklotz](https://github.com/adinklotz) 則在 [#11](https://github.com/stuible/disbar/issues/11) 中建議縮小權限範圍。
+- **偵測新的即時動態：** 使用統一日誌的做法受到 [Dimble（`fif7y/dimble`）](https://github.com/fif7y/dimble)啟發。
+- **自動更新：** [Sparkle](https://sparkle-project.org)。
 
 ## 授權
 
