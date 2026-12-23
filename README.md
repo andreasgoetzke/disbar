@@ -169,4 +169,4 @@ spctl --assess --type execute --verbose=4 build/Disbar.app
 
 ## License
 
-MIT
+[MIT](LICENSE)
