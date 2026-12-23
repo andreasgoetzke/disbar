@@ -1,3 +1,5 @@
+<p align="right"><a href="README.zh-TW.md">繁體中文</a></p>
+
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
 </h1>
