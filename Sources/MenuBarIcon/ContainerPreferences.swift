@@ -6,7 +6,7 @@ import Foundation
 nonisolated struct ContainerPreferences {
     private typealias CopyValues = @convention(c) (CFArray?, CFString, CFString, CFString, CFString) -> Unmanaged<CFDictionary>?
     private typealias SetValue = @convention(c) (CFString, CFPropertyList, CFString, CFString, CFString, CFString) -> Void
-    private typealias Synchronize = @convention(c) (CFString, CFString, CFString, CFString) -> Bool
+    private typealias Synchronize = @convention(c) (CFString, CFString, CFString, CFString) -> DarwinBoolean
 
     private let container: CFString
     private let domain: CFString
@@ -16,7 +16,14 @@ nonisolated struct ContainerPreferences {
     private let setValue: SetValue
     private let synchronize: Synchronize
 
+    #if DISBAR_TEST
+    @TaskLocal static var fixtureHome: String?
+    #endif
+
     init?(domainPath: String, home: String = NSHomeDirectory(), account: String = NSUserName()) {
+        #if DISBAR_TEST
+        let home = Self.fixtureHome ?? home
+        #endif
         let name = "group.com.apple.controlcenter"
         let folder = home + "/Library/Group Containers/" + name
         guard home != "/Users/\(account)",
@@ -33,7 +40,7 @@ nonisolated struct ContainerPreferences {
     }
 
     func values() -> NSDictionary? {
-        guard synchronize(domain, user, host, container) else { return nil }
+        guard synchronize(domain, user, host, container).boolValue else { return nil }
         return copyValues(nil, domain, user, host, container)?.takeRetainedValue() as NSDictionary?
     }
 
