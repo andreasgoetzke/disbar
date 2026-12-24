@@ -328,6 +328,7 @@ func testInterceptor() {
         ControlCenterMenuBarHider.testFallbackPacing()
         testHiddenClients()
         #if DISBAR_TEST
+        try testRenamedHome()
         await testEarlyClientDetection()
         await ControlCenterMenuBarHider.testRestore()
         ControlCenterMenuBarHider.testInterruptedFlips()
@@ -541,6 +542,26 @@ func testHiddenClients() {
 }
 
 #if DISBAR_TEST
+func testRenamedHome() throws {
+    let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: home) }
+    let name = "group.com.apple.controlcenter"
+    let suffix = "/Library/Group Containers/\(name)/Library/Preferences/\(name)"
+    precondition(ContainerPreferences(domainPath: "/Users/test" + suffix, home: "/Users/test", account: "test") == nil)
+    let path = home.path + suffix
+    let file = URL(fileURLWithPath: path + ".plist")
+    try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+    let original = Data([1, 2])
+    let updated = Data([3, 4])
+    try (["trackedApplications": original, "other": "keep"] as NSDictionary).write(to: file)
+    let preferences = ContainerPreferences(domainPath: path, home: home.path, account: "test")!
+    precondition(preferences.values()?["trackedApplications"] as? Data == original)
+    precondition(preferences.write(updated, key: "trackedApplications"))
+    let saved = try NSDictionary(contentsOf: file, error: ())
+    precondition(saved["trackedApplications"] as? Data == updated && saved["other"] as? String == "keep")
+    print("PASS: a nonstandard home reads and persists the allowlist in the correct container")
+}
+
 extension ControlCenterMenuBarHider {
     static func testRestore() async {
         let target = "org.disbar.fixture.\(getpid())"

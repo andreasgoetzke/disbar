@@ -94,6 +94,12 @@ nonisolated enum ControlCenterAllowlist {
 
     /// The allowlist as it's stored, or nil if there isn't one yet.
     private static func readTrackedData(domainPath: String) throws -> Data? {
+        if let preferences = ContainerPreferences(domainPath: domainPath) {
+            guard let values = preferences.values(), values.count > 0 else { throw MenuReadError.unavailable }
+            guard let raw = values["trackedApplications"] else { return nil }
+            guard let data = raw as? Data else { throw MenuReadError.malformed }
+            return data
+        }
         let domain = domainPath as CFString
         guard CFPreferencesSynchronize(domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost) else {
             throw MenuReadError.unavailable
@@ -157,7 +163,10 @@ nonisolated enum ControlCenterAllowlist {
     }
 
     private static func write(_ list: Data, domainPath: String) -> Bool {
-        writePreference(list, key: "trackedApplications", domain: domainPath, host: kCFPreferencesAnyHost)
+        if let preferences = ContainerPreferences(domainPath: domainPath) {
+            return preferences.write(list, key: "trackedApplications")
+        }
+        return writePreference(list, key: "trackedApplications", domain: domainPath, host: kCFPreferencesAnyHost)
     }
 
     private static func updateTrackedEntry(_ entries: [Any], domain: String, target: String, allowed: Bool) -> Bool {
