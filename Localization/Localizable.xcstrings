@@ -1287,7 +1287,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disbar 無法確認選單列圖像是否已隱藏。"
+            "value" : "Disbar 無法確認選單列圖示是否已隱藏。"
           }
         }
       }

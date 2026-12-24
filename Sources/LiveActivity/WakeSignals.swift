@@ -53,6 +53,14 @@ final class WakeSignals: Sendable {
         }
     }
 
+    /// The replacement can be observed before (or without) its connection log.
+    /// A snapshot from the new process may already have arrived.
+    func discardSnapshot(from oldPID: pid_t) {
+        lastSnapshotRegistration.withLock {
+            if $0.pid == oldPID { $0 = (.distantPast, 0) }
+        }
+    }
+
     /// True if the line says MenuBarAgent created the icon's item. That's when it reads whether the icon
     /// is allowed, and from then on it obeys a change.
     @discardableResult

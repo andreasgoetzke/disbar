@@ -484,6 +484,7 @@ final class ControlCenterMenuBarHider {
             && canRestart
         // While the icon is (or was just) showing, look on every check, even during a long wait,
         // so a hide is noticed and the episode closes even if Disbar isn't attempting anything.
+        let visibilitySignals = self.visibilitySignals
         let watchIcon = !forceRestart && trusted && Self.episodeActive
         // Without Protection Override a confirmed removal (see `removeIconViaLogFallback`) starts the
         // hidden clock. If no new icon interrupts it, the episode ends after `confirmHiddenAfter`.
@@ -496,7 +497,7 @@ final class ControlCenterMenuBarHider {
             var confirmedHidden = false
             if trusted {
                 if mayEscalate || watchIcon {
-                    switch Self.iconState() {
+                    switch Self.iconState(signals: visibilitySignals) {
                     case .visible:
                         Self.noteIconVisible(inLaunchWindow: inLaunchWindow)
                         escalate = mayEscalate
@@ -708,6 +709,7 @@ final class ControlCenterMenuBarHider {
             self.restartPending = false
             guard self.currentSession == startedSession, self.isRunning || manual else { return }
             let trusted = AXIsProcessTrusted()
+            if replaced { self.visibilitySignals?.discardSnapshot(from: oldPID) }
             if manual {
                 if !trusted { self.blindFlipPending = .agentRestart }
                 self.removeIconIfVisible(manual: true)
@@ -906,7 +908,7 @@ final class ControlCenterMenuBarHider {
                 while Date() < verifyDeadline {
                     guard self?.currentSession == startedSession else { break }
                     Thread.sleep(forTimeInterval: 0.3)
-                    lastState = Self.iconState()
+                    lastState = Self.iconState(signals: visibilitySignals)
                     if case .hidden = lastState { removed = true; break }
                 }
             }
