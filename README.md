@@ -51,7 +51,7 @@ Disbar only changes two of macOS's own settings files: Control Center's menu bar
 
 - **Check the status line** at the top of Disbar's window. It says what Disbar has confirmed, or what needs attention. If there's something you can do from there, a button appears under the message.
 - **Access missing or revoked:** choose **Disbar › Permissions…** to reopen the access step and click **Allow…** again.
-- **Icon came back after a reboot, or the status says "can't confirm":** allow System & App Protection Override so Disbar can see the menu bar and confirm the icon is gone. Without it, Disbar removes the icon after login, wake and MenuBarAgent restarts using macOS's log, but can't check the screen.
+- **Icon came back after a reboot, or the status says "can't confirm":** check whether System & App Protection Override is allowed for Disbar. Even with access, macOS sometimes can’t report whether the icon is visible. Disbar shows a question mark and retries hiding the icon if the log indicates it recently appeared. Without Protection Override, Disbar removes the icon after login, wake and MenuBarAgent restarts using macOS's log, but can't check the screen.
 
 ### Uninstalling
 
