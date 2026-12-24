@@ -32,6 +32,19 @@ final class WakeSignals: Sendable {
         lastSnapshotRegistration.withLock { $0 } > lastUnregister.withLock { $0 }
     }
 
+    /// Only use an outstanding snapshot from this stream. A reconnect could have missed its removal.
+    var hasOutstandingSnapshot: Bool {
+        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        return snapshot > lastUnregister.withLock { $0 } && stayedAttached(since: snapshot)
+    }
+
+    /// An old snapshot may inform the status, but must never trigger a new write.
+    func hasRecentSnapshot(after attempt: Date, now: Date = Date()) -> Bool {
+        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        return snapshot > attempt && snapshot > lastUnregister.withLock { $0 }
+            && (0...30).contains(now.timeIntervalSince(snapshot)) && stayedAttached(since: snapshot)
+    }
+
     /// True if the line says MenuBarAgent created the icon's item. That's when it reads whether the icon
     /// is allowed, and from then on it obeys a change.
     @discardableResult

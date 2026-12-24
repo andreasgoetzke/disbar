@@ -1270,6 +1270,28 @@
       "shouldTranslate" : false,
       "comment" : "The app's name."
     },
+    "Disbar can’t confirm whether the menu bar icon is hidden." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar не может подтвердить, скрыт ли значок в строке меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar 无法确认菜单栏图标是否已隐藏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disbar 無法確認選單列圖像是否已隱藏。"
+          }
+        }
+      }
+    },
     "Disbar can't hide the menu bar icon here. An update is on the way." : {
       "localizations" : {
         "ru" : {

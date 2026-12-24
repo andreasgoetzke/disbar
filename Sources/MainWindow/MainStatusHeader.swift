@@ -59,6 +59,10 @@ struct MainStatusHeader: View {
                                 symbol: nil, color: .secondary, inProgress: true)
         }
         switch model.iconCheck {
+        case .unverified:
+            return StatusHeader(title: "Disbar enabled",
+                                message: "Disbar can’t confirm whether the menu bar icon is hidden.",
+                                symbol: "questionmark.circle", color: .secondary)
         case .hiding:
             return StatusHeader(title: "Disbar enabled",
                                 message: model.protectionOverrideAllowed
