@@ -24,7 +24,7 @@
 ## Features
 
 - **Choose what macOS shows** when an app uses Protection Override: nothing, a small menu bar icon, or the Live Activity (the Dynamic Island pill on supported MacBook Pros).
-- **Trusted Apps:** show that indicator only for apps you haven't trusted, so the apps you rely on stay quiet and anything new still stands out.
+- **Trusted Apps:** show that indicator only for apps you haven't trusted, so the apps you rely on stay quiet. New apps can be trusted automatically too.
 - **Keeps it that way:** catches the fallback menu bar icon when macOS brings it back after a restart, wake or unlock, usually before you see it. Works without Protection Override too ([#25](https://github.com/stuible/disbar/issues/25)).
 
 ## Download & Install
@@ -32,10 +32,10 @@
 **[Download the latest release (`Disbar.dmg`)](https://github.com/stuible/disbar/releases/latest)** (macOS 27.3+, Apple Silicon).
 
 1. **Install:** open the DMG and drag **Disbar** to **Applications**.
-2. **Open Disbar** and follow the three setup steps:
-   - **Allow access:** click **Allow…** next to each settings file, then **Allow** in the window that opens. If macOS asks about data from other apps, click **Allow**. No Full Disk Access needed.
+2. **Open Disbar** and click **Continue** on the welcome screen.
+3. **Allow access:** click **Allow…** next to each settings file, then **Allow** in the window that opens. If macOS asks about data from other apps, click **Allow**. No Full Disk Access needed.
    - **System & App Protection Override (recommended):** lets Disbar confirm the menu bar icon is gone and remove it again right away if it returns. Without it, Disbar still hides the icon using macOS's log, but can't confirm it on screen. Click **Open Settings…**, add Disbar with **+**, click **OK** next to each item, then **Allow System & App Protection Override**.
-   - **Choose what you see:** **None**, **Menu Bar Icon** or **Live Activity**, and whether to show it for **All Apps** or only **Untrusted Apps**.
+4. Click **Continue** and **choose what you see:** **None**, **Menu Bar Icon** or **Live Activity**. If you choose the icon or the Live Activity, use **Show it for** to pick **All Apps** or only **Untrusted Apps**. Then click **Done**.
 
 Disbar only changes two of macOS's own settings files: Control Center's menu bar list (`~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences`) and the list of apps with a hidden Live Activity (`~/Library/Preferences/com.apple.universalaccess.plist`). Nothing leaves your Mac.
 
@@ -49,7 +49,7 @@ Disbar only changes two of macOS's own settings files: Control Center's menu bar
 
 ### Troubleshooting
 
-- **Check the status line** at the top of Disbar's window. It says what Disbar has confirmed, or what needs attention, with one button to fix it.
+- **Check the status line** at the top of Disbar's window. It says what Disbar has confirmed, or what needs attention. If there's something you can do from there, a button appears under the message.
 - **Access missing or revoked:** choose **Disbar › Permissions…** to reopen the access step and click **Allow…** again.
 - **Icon came back after a reboot, or the status says "can't confirm":** allow System & App Protection Override so Disbar can see the menu bar and confirm the icon is gone. Without it, Disbar removes the icon after login, wake and MenuBarAgent restarts using macOS's log, but can't check the screen.
 
