@@ -1,8 +1,8 @@
 import Foundation
 import os
 
-// Log delivery is advisory. Require an AX hit on the target before any write, or, without
-// Protection Override, treat what the log says as a hint and never as proof of what's on screen.
+// Log delivery is advisory. If Accessibility is inconclusive, a fresh snapshot can
+// trigger a recovery attempt, but it cannot confirm what is on screen.
 final class WakeSignals: Sendable {
     private let registration = OSAllocatedUnfairLock(initialState: Date.distantPast)
     private let lastSnapshotRegistration = OSAllocatedUnfairLock(initialState: Date.distantPast)
@@ -30,6 +30,19 @@ final class WakeSignals: Sendable {
     /// an icon it draws, and none for one that was disallowed in time.
     var isIconDrawn: Bool {
         lastSnapshotRegistration.withLock { $0 } > lastUnregister.withLock { $0 }
+    }
+
+    /// Only use an outstanding snapshot from this stream. A reconnect could have missed its removal.
+    var hasOutstandingSnapshot: Bool {
+        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        return snapshot > lastUnregister.withLock { $0 } && stayedAttached(since: snapshot)
+    }
+
+    /// An old snapshot may inform the status, but must never trigger a new write.
+    func hasRecentSnapshot(after attempt: Date, now: Date = Date()) -> Bool {
+        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        return snapshot > attempt && snapshot > lastUnregister.withLock { $0 }
+            && (0...30).contains(now.timeIntervalSince(snapshot)) && stayedAttached(since: snapshot)
     }
 
     /// True if the line says MenuBarAgent created the icon's item. That's when it reads whether the icon

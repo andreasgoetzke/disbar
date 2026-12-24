@@ -91,6 +91,9 @@ final class ControlCenterMenuBarHider {
     /// When the log last reported the icon as a reason to flip.
     private var lastLogSignal: Date = .distantPast
     private var lastBlindFlipFinished: Date = .distantPast
+    // A missed quick flip skips pacing but still creates snapshots of its own.
+    private var lastAXFlipFinished: Date = .distantPast
+    private var snapshotCutoff: Date { max(lastAXFlipFinished, lastBlindFlipFinished) }
     /// When Disbar last changed the preferences on disk, which can itself make MenuBarAgent drop the icon.
     private var lastPrefApply: Date = .distantPast
     private var lastConnectedAgent: pid_t?
@@ -368,10 +371,12 @@ final class ControlCenterMenuBarHider {
             && !isApplying && !isFlipping && !restartPending
     }
 
-    /// Live check (needs Protection Override/Accessibility): is the Protection Override icon on screen right now?
-    nonisolated static func isIconVisibleNow() -> Bool? {
+    /// Keep the log evidence from the same session as the accessibility check.
+    var visibilitySignals: WakeSignals? { logWatcher?.signals }
+
+    nonisolated static func isIconVisibleNow(signals: WakeSignals?) -> Bool? {
         guard AXIsProcessTrusted() else { return nil }
-        return iconState().visible
+        return iconState(signals: signals).visible
     }
 
     private func handleLogEvent(_ event: LogEvent) {
@@ -758,7 +763,7 @@ final class ControlCenterMenuBarHider {
         }
     }
 
-    /// Flip the live allowlist only after repeated AX hits on the target icon.
+    /// Check the icon directly when possible. If AX is inconclusive, require a fresh snapshot for recovery.
     private func removeIconIfVisible(manual: Bool) {
         guard isRunning || manual, hidesIcon else {
             // A trigger from while the icon was meant to show is stale once it should hide again.
@@ -793,12 +798,14 @@ final class ControlCenterMenuBarHider {
         let firstLoginFlip = !manual && inLaunchWindow && lastFlipAttempt == .distantPast
         // Shorten the first flip only. Failed attempts retain normal pacing.
         let logSignals = !manual && consecutiveFlipFailures == 0 && !quickFlipMissed ? logWatcher?.signals : nil
+        let visibilitySignals = self.visibilitySignals
         let normalSettle = inLaunchWindow ? loginSettleDelay : iconSettleDelay
         let startedSession = currentSession
 
         workQueue.async { [weak self, expectation, interceptor] in
             // A fresh registration plus an AX hit is enough for an expected icon. Otherwise require
             // 3 stable samples, and continuously on screen for `settle` seconds (automatic attempts only).
+            var checked = false
             var lastState = IconState.unavailable
             var stable: CGRect?
             var prev: CGRect?
@@ -820,7 +827,8 @@ final class ControlCenterMenuBarHider {
                     Thread.sleep(forTimeInterval: 0.1)
                     continue
                 }
-                lastState = Self.iconState()
+                checked = true
+                lastState = Self.iconState(signals: visibilitySignals)
                 if case .unavailable = lastState { Self.interruptAbsence() }
                 if case .visible(let f) = lastState {
                     if !manual, interceptor.isArmed {
@@ -905,6 +913,7 @@ final class ControlCenterMenuBarHider {
 
             // A removal starts the hidden clock; it only counts once the icon stays away.
             if removed { confirmedHidden = Self.noteIconAbsent() }
+            let inconclusive = checked && lastState.visible == nil
             let observedVisibility = lastState.visible
             let sawHidden = confirmedHidden
             // A busy MenuBarAgent can read both writes of a quick flip at once and miss the change. Follow
@@ -915,6 +924,17 @@ final class ControlCenterMenuBarHider {
                 guard let self else { return }
                 self.isFlipping = false
                 guard self.currentSession == startedSession else { return }
+                if attempted { self.lastAXFlipFinished = Date() }
+                // An AX error alone does not mean an icon exists. Only recover on fresh
+                // evidence and never feed our own allow/disallow notifications back into a flip.
+                if !attempted, inconclusive, self.isRunning, self.hidesIcon,
+                   !self.restartPending, !self.interceptor.isArmed,
+                   visibilitySignals?.hasRecentSnapshot(after: self.snapshotCutoff) == true {
+                    Self.log.notice("Icon check inconclusive with recent snapshot; verifying removal through MenuBarAgent")
+                    self.blindFlipPending = .logSignal
+                    self.removeIconViaLogFallback(manual: false, requiresSnapshot: true)
+                    return
+                }
                 if sawHidden {
                     self.resetEpisodePacing()
                 } else if attempted && !manual && !missedQuickFlip {
@@ -1121,7 +1141,7 @@ final class ControlCenterMenuBarHider {
 
     /// The same live allowed -> disallowed flip as with Protection Override, but confirmed by
     /// MenuBarAgent's own log (it unregisters the icon's scenes) instead of by looking at the menu bar.
-    private func removeIconViaLogFallback(manual: Bool) {
+    private func removeIconViaLogFallback(manual: Bool, requiresSnapshot: Bool = false) {
         if !manual, interceptor.isArmed {
             // No icon, or it's about to be caught. A flip would only count as a failure, or show it.
             let trigger = blindFlipPending
@@ -1172,6 +1192,7 @@ final class ControlCenterMenuBarHider {
         let signals = logWatcher?.signals
         let settle = trigger.settle(manual: manual)
         let startedSession = currentSession
+        let previousAttempt = snapshotCutoff
         let mayGuess = !hasGuessedAtLogin && isAtLogin()
 
         Task { @MainActor [weak self, hasActiveClient] in
@@ -1203,6 +1224,8 @@ final class ControlCenterMenuBarHider {
                 var disallowedAt = Date.distantPast
 
                 if cancelled() {
+                    outcome = .cancelled
+                } else if requiresSnapshot && signals?.hasRecentSnapshot(after: previousAttempt) != true {
                     outcome = .cancelled
                 } else if evidence == .none {
                     // Nothing is using a hidden Live Activity, so there's no icon to remove.
@@ -1319,7 +1342,7 @@ final class ControlCenterMenuBarHider {
         budget.withLock { $0.hiddenSince = nil }
     }
 
-    private nonisolated static func iconState() -> IconState {
+    private nonisolated static func iconState(signals: WakeSignals? = nil) -> IconState {
         guard let app = NSRunningApplication.runningApplications(
             withBundleIdentifier: "com.apple.accessibility.AXVisualSupportAgent"
         ).first else {
@@ -1332,6 +1355,8 @@ final class ControlCenterMenuBarHider {
 
         var extrasRef: CFTypeRef?
         let extrasStatus = AXUIElementCopyAttributeValue(appEl, "AXExtrasMenuBar" as CFString, &extrasRef)
+        // No extras is normal when the item is absent, unless the log still shows it.
+        if extrasStatus == .noValue, let signals, !signals.hasOutstandingSnapshot { return .hidden }
         guard extrasStatus == .success,
               let extrasRef,
               CFGetTypeID(extrasRef) == AXUIElementGetTypeID() else {
@@ -1377,7 +1402,7 @@ final class ControlCenterMenuBarHider {
                 uncertain = true
             }
         }
-        return uncertain ? .unavailable : .hidden
+        return uncertain || signals?.hasOutstandingSnapshot == true ? .unavailable : .hidden
     }
 
     private nonisolated static func axElementFrame(_ element: AXUIElement) -> CGRect? {
@@ -1392,8 +1417,8 @@ final class ControlCenterMenuBarHider {
         }
         var pos = CGPoint.zero
         var size = CGSize.zero
-        AXValueGetValue(posRef as! AXValue, .cgPoint, &pos)
-        AXValueGetValue(sizeRef as! AXValue, .cgSize, &size)
+        guard AXValueGetValue(posRef as! AXValue, .cgPoint, &pos),
+              AXValueGetValue(sizeRef as! AXValue, .cgSize, &size) else { return nil }
         return CGRect(origin: pos, size: size)
     }
 

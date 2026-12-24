@@ -34,6 +34,7 @@ final class AppModel {
     /// Whether the menu bar matches the setting: the icon should be hidden but is on screen.
     enum IconCheck: Equatable {
         case matches
+        case unverified
         /// Disbar is still removing it.
         case hiding
         /// Disbar ran out of automatic attempts for now.
@@ -467,10 +468,15 @@ final class AppModel {
             animate(\.iconCheck, to: hider.hasGivenUpOnIcon ? .failed : (hider.isFallbackHiding ? .hiding : .matches))
             return
         }
+        let signals = ControlCenterMenuBarHider.shared.visibilitySignals
         let visible = await Task.detached(priority: .utility) {
-            ControlCenterMenuBarHider.isIconVisibleNow()
+            ControlCenterMenuBarHider.isIconVisibleNow(signals: signals)
         }.value
         // The setting may have changed while checking.
+        if visible == nil, manager.effectiveHidesIcon {
+            animate(\.iconCheck, to: .unverified)
+            return
+        }
         guard visible == true, manager.effectiveHidesIcon else {
             animate(\.iconCheck, to: .matches)
             return
