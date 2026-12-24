@@ -328,7 +328,7 @@ func testInterceptor() {
         ControlCenterMenuBarHider.testFallbackPacing()
         testHiddenClients()
         #if DISBAR_TEST
-        try testRenamedHome()
+        try await testRenamedHome()
         await testEarlyClientDetection()
         await ControlCenterMenuBarHider.testRestore()
         ControlCenterMenuBarHider.testInterruptedFlips()
@@ -542,7 +542,7 @@ func testHiddenClients() {
 }
 
 #if DISBAR_TEST
-func testRenamedHome() throws {
+func testRenamedHome() async throws {
     let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: home) }
     let name = "group.com.apple.controlcenter"
@@ -557,7 +557,13 @@ func testRenamedHome() throws {
     let preferences = ContainerPreferences(domainPath: path, home: home.path, account: "test")!
     precondition(preferences.values()?["trackedApplications"] as? Data == original)
     precondition(preferences.write(updated, key: "trackedApplications"))
-    let saved = try NSDictionary(contentsOf: file, error: ())
+    // cfprefsd can acknowledge the change before it reaches disk.
+    var saved = try NSDictionary(contentsOf: file, error: ())
+    for _ in 0..<60 {
+        if saved["trackedApplications"] as? Data == updated { break }
+        try await Task.sleep(for: .milliseconds(50))
+        saved = try NSDictionary(contentsOf: file, error: ())
+    }
     precondition(saved["trackedApplications"] as? Data == updated && saved["other"] as? String == "keep")
     print("PASS: a nonstandard home reads and persists the allowlist in the correct container")
 }
