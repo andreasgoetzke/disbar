@@ -1,4 +1,4 @@
-<p align="right">English · <a href="docs/README.zh-Hant.md">繁體中文</a></p>
+<p align="right">English · <a href="docs/README.zh-Hans.md">简体中文</a> · <a href="docs/README.zh-Hant.md">繁體中文</a> · <a href="docs/README.ru.md">Русский</a></p>
 
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
@@ -45,7 +45,7 @@ Disbar only changes two of macOS's own settings files: Control Center's menu bar
   - **None:** nothing. Disbar hides both the Live Activity and the menu bar icon that macOS shows in its place.
   - **Menu Bar Icon:** Live Activities stay hidden, and only the small menu bar icon appears.
   - **Live Activity:** the Live Activity, as macOS shows it.
-- **Show it for:** **All Apps**, or **Untrusted Apps** only. With **Untrusted Apps**, the **Trusted Apps** list shows every app that uses Protection Override, most recently used first. Turn an app on to trust it, and trusted apps never show an indicator. **Trust new apps automatically** decides whether apps Disbar hasn't seen yet are trusted too. With **Live Activity**, **+** adds an app and **−** removes one from the list.
+- **Show it for:** **All Apps**, or **Untrusted Apps** only. With **Untrusted Apps**, the **Trusted Apps** list shows every app that uses Protection Override, most recently used first. Turn an app on to trust it, and trusted apps never show an indicator. **Trust new apps automatically** decides whether apps Disbar hasn't seen yet are trusted too. **+** adds an app and trusts it. With **Live Activity**, **−** removes one from the list.
 
 ### Troubleshooting
 
