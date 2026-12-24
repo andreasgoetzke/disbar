@@ -1,15 +1,29 @@
 import AppKit
+import os
 
 /// Disbar's life outside its window: launching (invisibly at login), reopening and quitting.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let log = Logger(subsystem: "com.stuible.Disbar", category: "launch")
     let window = WindowModel()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let isBackgroundLaunch = CommandLine.arguments.contains("--background") || LoginItemManager.wasLaunchedAtLogin
+        let backgroundFlag = CommandLine.arguments.contains("--background")
+        let loginItem = LoginItemManager.wasLaunchedAtLogin
+        let background = backgroundFlag || loginItem
         let forceReapply = CommandLine.arguments.contains("--reapply")
 
         if AppMover.moveToApplicationsIfNeeded() { return }
+        if !claimInstance() {
+            if background { exit(0) }
+            // AppMover can open its replacement before the previous copy exits.
+            // Keep the window responsive while waiting for the lock to transfer.
+            Task {
+                while !claimInstance() {
+                    try await Task.sleep(for: .seconds(1))
+                }
+            }
+        }
         installTerminationSignalHandler()
         LoginItemManager.migrateLegacyLaunchAgent()
         _ = UpdaterManager.shared
@@ -23,7 +37,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MainActor.assumeIsolated { AccessRelauncher.disarm() }
         }
 
-        if !isBackgroundLaunch { window.open() }
+        log.notice("Launch: login item=\(loginItem), --background=\(backgroundFlag)")
+        if !background { window.open() }
+    }
+
+    // Serialize background starts. The running-app list alone can miss a
+    // simultaneous launch that hasn't finished registering with macOS yet.
+    private func claimInstance() -> Bool {
+        guard let id = Bundle.main.bundleIdentifier else { return true }
+        let url = URL.applicationSupportDirectory.appendingPathComponent("\(id).lock")
+        let flags = O_CREAT | O_RDWR | O_EXLOCK | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW
+        let descriptor = open(url.path, flags, S_IRUSR | S_IWUSR)
+        // Keep the descriptor open until process exit. Child processes must not inherit it.
+        if descriptor >= 0 { return true }
+        let error = errno
+        if error == EWOULDBLOCK { return false }
+        log.error("Could not lock the app instance (errno \(error))")
+        return true
     }
 
     private var terminationSource: DispatchSourceSignal?
@@ -42,6 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        log.notice("Reopen requested: visible windows=\(flag)")
         window.open()
         return false
     }
