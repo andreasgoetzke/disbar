@@ -763,7 +763,7 @@ final class ControlCenterMenuBarHider {
         }
     }
 
-    /// Flip the live allowlist only after repeated AX hits on the target icon.
+    /// Check the icon directly when possible. If AX is inconclusive, require a fresh snapshot for recovery.
     private func removeIconIfVisible(manual: Bool) {
         guard isRunning || manual, hidesIcon else {
             // A trigger from while the icon was meant to show is stale once it should hide again.
