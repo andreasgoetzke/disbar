@@ -1,10 +1,25 @@
-# Disbar（繁體中文）
+<p align="right"><a href="../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · 繁體中文 · <a href="README.ru.md">Русский</a></p>
 
-[English](../README.md) · [简体中文](README.zh-Hans.md) · **繁體中文** · [Русский](README.ru.md)
+<h1 align="center">
+  <img src="../Assets/readme-header.svg" alt="Disbar" width="188" height="64">
+</h1>
 
-Disbar 可控制 macOS 27.3 以上版本中，App 使用「覆蓋系統與 App 防護」（System & App Protection Override）時顯示的即時動態及替代選單列圖示。
+<p align="center">
+  Disbar 可控制 macOS 27.3 以上版本中，App 使用<strong>「覆蓋系統與 App 防護」</strong>（System &amp; App Protection Override）時顯示的即時動態及替代選單列圖示。
+</p>
 
-[下載最新版](https://github.com/stuible/disbar/releases/latest) · Apple Silicon · macOS 27.3+
+<p align="center">
+  <strong><a href="https://github.com/stuible/disbar/releases/latest">下載最新版</a></strong>
+  &nbsp;·&nbsp; <a href="#使用-homebrew-安裝">使用 Homebrew 安裝</a>
+  &nbsp;·&nbsp; Apple Silicon · macOS 27.3+
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../Assets/screenshots/main-dark.zh-Hant.png">
+    <img src="../Assets/screenshots/main-light.zh-Hant.png" alt="Disbar 視窗：Disbar 已啟用，「覆蓋系統與 App 防護」指示器設為「無」，即時動態與選單列圖示皆已隱藏。" width="500">
+  </picture>
+</p>
 
 繁體中文翻譯由 [and14122001](https://github.com/and14122001) 貢獻。
 

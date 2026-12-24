@@ -16,8 +16,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../Assets/screenshots/main-dark.png">
-    <img src="../Assets/screenshots/main-light.png" alt="Окно Disbar на английском языке: Disbar включён, для индикатора обхода защиты выбрано «Ничего», поэтому не видны ни Эфир активности, ни значок в строке меню." width="500">
+    <source media="(prefers-color-scheme: dark)" srcset="../Assets/screenshots/main-dark.ru.png">
+    <img src="../Assets/screenshots/main-light.ru.png" alt="Окно Disbar: Disbar включён, для индикатора обхода защиты выбрано «Ничего», поэтому не видны ни Эфир активности, ни значок в строке меню." width="500">
   </picture>
 </p>
 
