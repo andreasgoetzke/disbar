@@ -203,51 +203,49 @@ nonisolated enum ControlCenterAllowlist {
     private static let visibleBackup = "originalMenuVisibility"
     private static let trackedBackup = "originalTrackedEntry"
 
+    /// Pairs after the first, when the list has the icon more than once. Kept apart from `trackedBackup`,
+    /// which has the format older versions wrote and still read after a downgrade.
+    private static let duplicatesBackup = "originalDuplicateEntries"
+
     // Preserve the whole key/value pair, including fields unknown to Disbar.
     private static func saveTrackedEntry(_ entries: [Any], target: String) {
         let defaults = UserDefaults.standard
-        let matches = indices(in: entries, target: target)
-        // Older versions saved only the first pair (or [] if Disbar created it). Keep that
-        // original and capture additional occurrences before changing them for the first time.
-        let original = defaults.array(forKey: trackedBackup)
-        var saved = original ?? []
-        let extra = defaults.bool(forKey: insertedFirst) ? 1 : 0
-        let covered = original == nil ? 0 : max(1, saved.count / 2 + extra)
-        guard original == nil || matches.count > covered else { return }
-        for index in matches.dropFirst(covered) {
-            saved += [entries[index], entries[index + 1]]
-        }
-        if original?.isEmpty == true {
-            defaults.set(true, forKey: insertedFirst)
-        }
-        defaults.set(saved, forKey: trackedBackup)
+        let pairs = indices(in: entries, target: target).map { [entries[$0], entries[$0 + 1]] }
+        // Empty if Disbar is about to add the entry itself.
+        if defaults.object(forKey: trackedBackup) == nil { defaults.set(pairs.first ?? [], forKey: trackedBackup) }
+        // Save duplicates that appear later too, before changing them for the first time. Any already saved
+        // stay: 1.7.0 restores only the first pair, so the others still have Disbar's values.
+        let saved = defaults.array(forKey: duplicatesBackup) ?? []
+        let added = pairs.dropFirst(1 + saved.count / 2)
+        if !added.isEmpty { defaults.set(saved + added.joined(), forKey: duplicatesBackup) }
     }
-
-    private static let insertedFirst = "trackedEntryInsertedBeforeDuplicates"
 
     static func restore(domain: String, target: String, key: String) -> Bool {
         let defaults = UserDefaults.standard
-        if let saved = defaults.array(forKey: trackedBackup) {
+        if let first = defaults.array(forKey: trackedBackup) {
+            let duplicates = defaults.array(forKey: duplicatesBackup) ?? []
             guard var entries = try? readTrackedArray(domainPath: domain),
-                  saved.count.isMultiple(of: 2),
-                  indices(in: saved, target: target).count == saved.count / 2 else { return false }
-            var matches = indices(in: entries, target: target)
-            let removeFirst = saved.isEmpty || defaults.bool(forKey: insertedFirst)
-            let inserted = removeFirst && !matches.isEmpty ? matches.removeFirst() : nil
-            // Replace in place so interleaved apps and any later, untouched entries survive.
-            for offset in stride(from: 0, to: saved.count, by: 2) {
-                let pair = saved[offset...(offset + 1)]
-                if offset / 2 < matches.count {
-                    let index = matches[offset / 2]
-                    entries.replaceSubrange(index..<(index + 2), with: pair)
+                  first.isEmpty || first.count == 2, duplicates.count.isMultiple(of: 2) else { return false }
+            let matches = indices(in: entries, target: target)
+            // Replace in place, so other apps' entries stay where they are.
+            for offset in stride(from: 0, to: duplicates.count, by: 2) {
+                let pair = duplicates[offset...(offset + 1)]
+                let match = 1 + offset / 2
+                if match < matches.count {
+                    entries.replaceSubrange(matches[match]..<(matches[match] + 2), with: pair)
                 } else {
                     entries.append(contentsOf: pair)
                 }
             }
-            if let inserted { entries.removeSubrange(inserted..<(inserted + 2)) }
+            // Last, because removing an entry Disbar added moves the ones after it.
+            if let index = matches.first {
+                entries.replaceSubrange(index..<(index + 2), with: first)
+            } else {
+                entries.insert(contentsOf: first, at: 0)
+            }
             guard writeTrackedArray(entries, domain: domain) else { return false }
             defaults.removeObject(forKey: trackedBackup)
-            defaults.removeObject(forKey: insertedFirst)
+            defaults.removeObject(forKey: duplicatesBackup)
         }
         for scope in VisibilityScope.allCases {
             guard let original = defaults.string(forKey: scope.backup) else { continue }

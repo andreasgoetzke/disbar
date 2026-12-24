@@ -601,8 +601,18 @@ extension ControlCenterMenuBarHider {
         precondition(ControlCenterAllowlist.isAllowed(domainPath: domain, targetBundleID: target) == true)
         precondition(ControlCenterAllowlist.prepareDisallow(domainPath: domain, targetBundleID: target)!())
         checkList(bothHidden)
+        precondition(NSArray(array: defaults.array(forKey: "originalTrackedEntry")!).isEqual(to: hidden),
+                     "1.7.0 only reads a backup of one pair")
         precondition(ControlCenterAllowlist.restore(domain: domain, target: target, key: key))
         checkList(mixed)
+        // 1.7.0 restored the first pair after a downgrade, and left the duplicate hidden.
+        seed(mixed)
+        precondition(ControlCenterAllowlist.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: false))
+        defaults.removeObject(forKey: "originalTrackedEntry")
+        precondition(ControlCenterAllowlist.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: false))
+        precondition(ControlCenterAllowlist.restore(domain: domain, target: target, key: key))
+        checkList(mixed)
+        precondition(defaults.object(forKey: "originalDuplicateEntries") == nil)
         // An older version either saved just the first pair or inserted it itself.
         for original in [pair, []] {
             seed(mixed)
