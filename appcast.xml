@@ -5,6 +5,43 @@
     <link>https://raw.githubusercontent.com/stuible/disbar/main/appcast.xml</link>
 <!-- ITEMS -->
     <item>
+      <title>Disbar 1.7.2</title>
+      <pubDate>Thu, 24 Dec 2026 21:57:31 +0000</pubDate>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.3</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<style>
+:root { color-scheme: light dark; }
+body { font: 13px -apple-system, system-ui, sans-serif; margin: 12px 14px; line-height: 1.45; }
+h2, h3 { font-size: 14px; margin: 0 0 8px; }
+ul { padding-left: 18px; margin: 0 0 10px; }
+li { margin-bottom: 6px; }
+p { margin: 0 0 10px; }
+code { font: 12px ui-monospace, Menlo, monospace; }
+a { color: -apple-system-control-accent; }
+</style>
+<h3>Menu bar icon after wake</h3>
+<p>With <strong>None</strong> selected, the Protection Override icon could stay on screen after wake even while Disbar showed a green checkmark. If macOS can’t tell Disbar whether the icon is visible, Disbar now retries when the system log shows recent evidence that the icon appeared. The window shows a question mark when Disbar can’t confirm the icon is hidden. When the menu bar restarts and reconnects, Disbar discards evidence from the previous process. <a href="https://github.com/stuible/disbar/issues/39">#39</a></p>
+<p>We reproduced the stuck icon and incorrect checkmark on macOS 27.3.1 by simulating a failed visibility check. The icon disappeared with the change, and the person who reported the persistent icon confirmed the test build worked on their Mac.</p>
+<h3>Home folders with a different name</h3>
+<p>If your home folder name differs from your account name, choosing <strong>None</strong> could show “Could not read Control Center preferences” even with access granted. Disbar now locates the Control Center settings folder even when the two names differ. You can leave your home folder and permissions as they are.</p>
+<p>We reproduced the error in a test account on macOS 27.3.1 and verified that Disbar could read, change and restore the settings. We’re still waiting for confirmation on the original Mac. If you’ve seen this error, please tell us how 1.7.2 works for you in <a href="https://github.com/stuible/disbar/issues/45">#45</a>.</p>
+<h3>Guides in four languages</h3>
+<ul>
+<li>The README is now available in <a href="https://github.com/stuible/disbar/blob/main/docs/README.ru.md">Russian</a> and <a href="https://github.com/stuible/disbar/blob/main/docs/README.zh-Hans.md">Simplified Chinese</a>, alongside <a href="https://github.com/stuible/disbar/blob/main/README.md">English</a> and <a href="https://github.com/stuible/disbar/blob/main/docs/README.zh-Hant.md">Traditional Chinese</a>. Each guide has language links and Light and Dark screenshots in its own language.</li>
+<li>The setup instructions follow the screens in Disbar. Troubleshooting now explains what the question mark means even when access is allowed. We clarified when <strong>Show it for</strong> appears, how automatic trust works, when you can use <strong>+</strong> and <strong>−</strong> in Trusted Apps, and when a button appears below the status message.</li>
+</ul>
+<h3>Thank you</h3>
+<ul>
+<li><a href="https://github.com/hexeric">@hexeric</a> reported the icon returning after wake. <a href="https://github.com/garrettchiz">@garrettchiz</a> shared logs and screenshots, tried multiple builds and confirmed the stuck icon was gone. <a href="https://github.com/stuible/disbar/issues/39">#39</a></li>
+<li><a href="https://github.com/clive2pl">@clive2pl</a> checked permissions, shared logs and confirmed the difference between the account and home folder names that helped us reproduce <a href="https://github.com/stuible/disbar/issues/45">#45</a>.</li>
+<li><a href="https://github.com/isaymon">@isaymon</a> reviewed the Russian guide and spotted gaps in the setup and Trusted Apps instructions. <a href="https://github.com/Quentin668">@Quentin668</a> reviewed the Simplified Chinese guide and clarified how to open Notification Center. <a href="https://github.com/stuible/disbar/pull/48">#48</a></li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/stuible/disbar/releases/download/v1.7.2/Disbar-1.7.2.zip" sparkle:edSignature="LA00tbPmozQMGfgD6UzxuinuyCw8m1ZsI+LeO1amMEZdhrTQdEKyPr/ga0f8y9n8Yu6SsHrPTRIq/qAgh1TWBw==" length="5150245" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Disbar 1.7.1</title>
       <pubDate>Thu, 24 Dec 2026 01:43:18 +0000</pubDate>
       <sparkle:version>14</sparkle:version>
