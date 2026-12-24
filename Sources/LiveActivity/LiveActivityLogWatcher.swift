@@ -33,8 +33,12 @@ final class LiveActivityLogWatcher {
     // from the compact log prefix to match the replacement MenuBarAgent.
     nonisolated static func connectedAgent(in line: String) -> pid_t? {
         guard line.contains("SceneWorkspace clientDidConnectWith:"),
-              line.contains(#""com.apple.accessibility.AXVisualSupportAgent""#),
-              let prefix = line.range(of: " MenuBarAgent["),
+              line.contains(#""com.apple.accessibility.AXVisualSupportAgent""#) else { return nil }
+        return agentPID(in: line)
+    }
+
+    nonisolated static func agentPID(in line: String) -> pid_t? {
+        guard let prefix = line.range(of: " MenuBarAgent["),
               let end = line[prefix.upperBound...].firstIndex(of: ":"),
               let pid = pid_t(line[prefix.upperBound..<end]), pid > 0 else { return nil }
         return pid
@@ -116,6 +120,7 @@ final class LiveActivityLogWatcher {
                 // Straight from this thread: main may be busy for longer than the icon takes to draw.
                 if signals.observe(line) { interceptor.iconCreated() }
                 if let pid = Self.connectedAgent(in: line) {
+                    signals.agentConnected(pid)
                     Task { @MainActor in onConnection(pid) }
                 } else if let event = Self.classify(line: line) {
                     // In the order they were logged. Main can get to one after a later one.

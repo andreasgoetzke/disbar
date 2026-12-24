@@ -5,7 +5,7 @@ import os
 // trigger a recovery attempt, but it cannot confirm what is on screen.
 final class WakeSignals: Sendable {
     private let registration = OSAllocatedUnfairLock(initialState: Date.distantPast)
-    private let lastSnapshotRegistration = OSAllocatedUnfairLock(initialState: Date.distantPast)
+    private let lastSnapshotRegistration = OSAllocatedUnfairLock(initialState: (date: Date.distantPast, pid: pid_t(0)))
     private let lastUnregister = OSAllocatedUnfairLock(initialState: Date.distantPast)
     private let pending = OSAllocatedUnfairLock<DispatchSemaphore?>(initialState: nil)
     private let unregisterWaiter = OSAllocatedUnfairLock<DispatchSemaphore?>(initialState: nil)
@@ -29,20 +29,28 @@ final class WakeSignals: Sendable {
     /// Whether MenuBarAgent has drawn the icon and not dropped it since. It registers snapshot scenes for
     /// an icon it draws, and none for one that was disallowed in time.
     var isIconDrawn: Bool {
-        lastSnapshotRegistration.withLock { $0 } > lastUnregister.withLock { $0 }
+        lastSnapshotRegistration.withLock { $0.date } > lastUnregister.withLock { $0 }
     }
 
     /// Only use an outstanding snapshot from this stream. A reconnect could have missed its removal.
     var hasOutstandingSnapshot: Bool {
-        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        let snapshot = lastSnapshotRegistration.withLock { $0.date }
         return snapshot > lastUnregister.withLock { $0 } && stayedAttached(since: snapshot)
     }
 
     /// An old snapshot may inform the status, but must never trigger a new write.
     func hasRecentSnapshot(after attempt: Date, now: Date = Date()) -> Bool {
-        let snapshot = lastSnapshotRegistration.withLock { $0 }
+        let snapshot = lastSnapshotRegistration.withLock { $0.date }
         return snapshot > attempt && snapshot > lastUnregister.withLock { $0 }
             && (0...30).contains(now.timeIntervalSince(snapshot)) && stayedAttached(since: snapshot)
+    }
+
+    /// A departing MenuBarAgent may never unregister its scenes. Handle this on
+    /// the log thread so a delayed main-actor callback cannot clear a new snapshot.
+    func agentConnected(_ pid: pid_t) {
+        lastSnapshotRegistration.withLock {
+            if $0.pid != pid { $0 = (.distantPast, pid) }
+        }
     }
 
     /// True if the line says MenuBarAgent created the icon's item. That's when it reads whether the icon
@@ -61,7 +69,10 @@ final class WakeSignals: Sendable {
                 icon.scene = scene
                 icon.isExpected = true
             }
-            if line.contains("Snapshot-") { lastSnapshotRegistration.withLock { $0 = now } }
+            if line.contains("Snapshot-") {
+                let pid = LiveActivityLogWatcher.agentPID(in: line) ?? 0
+                lastSnapshotRegistration.withLock { $0 = (now, pid) }
+            }
         } else if agent, line.contains("Unregistering scene:") {
             lastUnregister.withLock { $0 = Date() }
             unregisterWaiter.withLock { waiter in
@@ -94,7 +105,7 @@ final class WakeSignals: Sendable {
 
     /// A Snapshot scene of the fallback icon registered, as happens when it is allowed again.
     func snapshotRegistered(since date: Date) -> Bool {
-        lastSnapshotRegistration.withLock { $0 >= date }
+        lastSnapshotRegistration.withLock { $0.date >= date }
     }
 
     func unregistered(since date: Date) -> Bool {
