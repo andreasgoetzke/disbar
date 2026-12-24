@@ -91,6 +91,9 @@ final class ControlCenterMenuBarHider {
     /// When the log last reported the icon as a reason to flip.
     private var lastLogSignal: Date = .distantPast
     private var lastBlindFlipFinished: Date = .distantPast
+    // A missed quick flip skips pacing but still creates snapshots of its own.
+    private var lastAXFlipFinished: Date = .distantPast
+    private var snapshotCutoff: Date { max(lastAXFlipFinished, lastBlindFlipFinished) }
     /// When Disbar last changed the preferences on disk, which can itself make MenuBarAgent drop the icon.
     private var lastPrefApply: Date = .distantPast
     private var lastConnectedAgent: pid_t?
@@ -921,11 +924,12 @@ final class ControlCenterMenuBarHider {
                 guard let self else { return }
                 self.isFlipping = false
                 guard self.currentSession == startedSession else { return }
+                if attempted { self.lastAXFlipFinished = Date() }
                 // An AX error alone does not mean an icon exists. Only recover on fresh
                 // evidence and never feed our own allow/disallow notifications back into a flip.
                 if !attempted, inconclusive, self.isRunning, self.hidesIcon,
                    !self.restartPending, !self.interceptor.isArmed,
-                   visibilitySignals?.hasRecentSnapshot(after: max(self.lastFlipAttempt, self.lastBlindFlipFinished)) == true {
+                   visibilitySignals?.hasRecentSnapshot(after: self.snapshotCutoff) == true {
                     Self.log.notice("Icon check inconclusive with recent snapshot; verifying removal through MenuBarAgent")
                     self.blindFlipPending = .logSignal
                     self.removeIconViaLogFallback(manual: false, requiresSnapshot: true)
@@ -1188,7 +1192,7 @@ final class ControlCenterMenuBarHider {
         let signals = logWatcher?.signals
         let settle = trigger.settle(manual: manual)
         let startedSession = currentSession
-        let previousAttempt = max(lastFlipAttempt, lastBlindFlipFinished)
+        let previousAttempt = snapshotCutoff
         let mayGuess = !hasGuessedAtLogin && isAtLogin()
 
         Task { @MainActor [weak self, hasActiveClient] in
@@ -1338,25 +1342,10 @@ final class ControlCenterMenuBarHider {
         budget.withLock { $0.hiddenSince = nil }
     }
 
-    private nonisolated static let lastDiagnostic = OSAllocatedUnfairLock(initialState: ("", Date.distantPast))
-
     private nonisolated static func iconState(signals: WakeSignals? = nil) -> IconState {
-        func report(_ stage: String, _ error: AXError = .success, _ frame: CGRect? = nil, _ pid: pid_t = 0) {
-            guard signals != nil else { return }
-            let now = Date()
-            let drawn = signals?.hasRecentSnapshot(after: .distantPast) == true
-            let detail = "AX icon: \(stage), error=\(error.rawValue), frame=\(frame?.debugDescription ?? "none"), pid=\(pid), snapshot=\(drawn)"
-            let shouldLog = lastDiagnostic.withLock { last in
-                guard last.0 != detail || now.timeIntervalSince(last.1) >= 30 else { return false }
-                last = (detail, now)
-                return true
-            }
-            if shouldLog { log.notice("\(detail, privacy: .public)") }
-        }
         guard let app = NSRunningApplication.runningApplications(
             withBundleIdentifier: "com.apple.accessibility.AXVisualSupportAgent"
         ).first else {
-            report("agent missing")
             return .unavailable
         }
 
@@ -1366,15 +1355,11 @@ final class ControlCenterMenuBarHider {
 
         var extrasRef: CFTypeRef?
         let extrasStatus = AXUIElementCopyAttributeValue(appEl, "AXExtrasMenuBar" as CFString, &extrasRef)
-        // AX returns noValue for a normally absent item. A recent snapshot contradicts that answer.
-        if extrasStatus == .noValue, let signals, !signals.hasOutstandingSnapshot {
-            report("no extras", extrasStatus, nil, axPID)
-            return .hidden
-        }
+        // No extras is normal when the item is absent, unless the log still shows it.
+        if extrasStatus == .noValue, let signals, !signals.hasOutstandingSnapshot { return .hidden }
         guard extrasStatus == .success,
               let extrasRef,
               CFGetTypeID(extrasRef) == AXUIElementGetTypeID() else {
-            report("extras", extrasStatus, nil, axPID)
             return .unavailable
         }
         let extrasEl = extrasRef as! AXUIElement
@@ -1383,19 +1368,15 @@ final class ControlCenterMenuBarHider {
         let childrenStatus = AXUIElementCopyAttributeValue(extrasEl, kAXChildrenAttribute as CFString, &childrenRef)
         guard childrenStatus == .success,
               let children = childrenRef as? [AXUIElement] else {
-            report("children", childrenStatus, nil, axPID)
             return .unavailable
         }
 
         let systemWide = AXUIElementCreateSystemWide()
         AXUIElementSetMessagingTimeout(systemWide, 0.2)
 
-        if children.isEmpty { report("empty children", childrenStatus, nil, axPID) }
         var uncertain = false
         for child in children {
-            let (frame, error) = axElementFrame(child)
-            guard let rect = frame, rect.width > 4, rect.height > 4 else {
-                report("frame", error, frame, axPID)
+            guard let rect = axElementFrame(child), rect.width > 4, rect.height > 4 else {
                 uncertain = true
                 continue
             }
@@ -1410,43 +1391,35 @@ final class ControlCenterMenuBarHider {
             )
             if err == .success, let hitEl {
                 var hitPID: pid_t = 0
-                let pidStatus = AXUIElementGetPid(hitEl, &hitPID)
-                guard pidStatus == .success, hitPID > 0 else {
-                    report("hit PID", pidStatus, rect)
+                guard AXUIElementGetPid(hitEl, &hitPID) == .success, hitPID > 0 else {
                     uncertain = true
                     continue
                 }
-                report(hitPID == axPID ? "visible" : "different owner", err, rect, hitPID)
                 if hitPID == axPID {
                     return .visible(rect)
                 }
             } else {
-                report("hit test", err, rect)
                 uncertain = true
             }
         }
-        // A hit on another process can be a covered icon or a stale frame. Don't
-        // report success while the current stream still has a snapshot for it.
         return uncertain || signals?.hasOutstandingSnapshot == true ? .unavailable : .hidden
     }
 
-    private nonisolated static func axElementFrame(_ element: AXUIElement) -> (CGRect?, AXError) {
+    private nonisolated static func axElementFrame(_ element: AXUIElement) -> CGRect? {
         var posRef: CFTypeRef?
         var sizeRef: CFTypeRef?
-        let position = AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &posRef)
-        guard position == .success else { return (nil, position) }
-        let dimensions = AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &sizeRef)
-        guard dimensions == .success else { return (nil, dimensions) }
-        guard let posRef, let sizeRef,
+        guard AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &posRef) == .success,
+              AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &sizeRef) == .success,
+              let posRef, let sizeRef,
               CFGetTypeID(posRef) == AXValueGetTypeID(),
               CFGetTypeID(sizeRef) == AXValueGetTypeID() else {
-            return (nil, .failure)
+            return nil
         }
         var pos = CGPoint.zero
         var size = CGSize.zero
         guard AXValueGetValue(posRef as! AXValue, .cgPoint, &pos),
-              AXValueGetValue(sizeRef as! AXValue, .cgSize, &size) else { return (nil, .failure) }
-        return (CGRect(origin: pos, size: size), .success)
+              AXValueGetValue(sizeRef as! AXValue, .cgSize, &size) else { return nil }
+        return CGRect(origin: pos, size: size)
     }
 
     // MARK: - Observers

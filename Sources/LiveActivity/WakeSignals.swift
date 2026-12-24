@@ -1,8 +1,8 @@
 import Foundation
 import os
 
-// Log delivery is advisory. Require an AX hit on the target before any write, or, without
-// Protection Override, treat what the log says as a hint and never as proof of what's on screen.
+// Log delivery is advisory. If Accessibility is inconclusive, a fresh snapshot can
+// trigger a recovery attempt, but it cannot confirm what is on screen.
 final class WakeSignals: Sendable {
     private let registration = OSAllocatedUnfairLock(initialState: Date.distantPast)
     private let lastSnapshotRegistration = OSAllocatedUnfairLock(initialState: Date.distantPast)
