@@ -1,4 +1,4 @@
-<p align="right">English · <a href="docs/README.zh-Hans.md">简体中文</a> · <a href="docs/README.zh-Hant.md">繁體中文</a> · <a href="docs/README.ru.md">Русский</a></p>
+<p align="right">EN · <a href="docs/README.zh-Hans.md" title="简体中文">简体</a> · <a href="docs/README.zh-Hant.md" title="繁體中文">繁體</a> · <a href="docs/README.ru.md" title="Русский">РУС</a></p>
 
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
