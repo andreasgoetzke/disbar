@@ -58,8 +58,7 @@ nonisolated enum ControlCenterAllowlist {
         }
 
         if leavesAllowed() { return didChange ? .applied : .alreadyApplied }
-        if let index = entryIndex(entries, target: targetBundleID),
-           let value = entries[index + 1] as? [String: Any], value["isAllowed"] as? Bool == false {
+        if permission(in: entries, target: targetBundleID) == false {
             return didChange ? .applied : .alreadyApplied
         }
         log.notice("Disallowing the menu bar icon: its entry was missing or allowed")
@@ -117,15 +116,23 @@ nonisolated enum ControlCenterAllowlist {
         return entries
     }
 
-    private static func entryIndex(_ entries: [Any], target: String) -> Int? {
-        stride(from: 0, to: entries.count, by: 2).first { bundleID(fromKey: entries[$0]) == target }
+    private static func indices(in entries: [Any], target: String) -> [Int] {
+        stride(from: 0, to: entries.count, by: 2).filter { bundleID(fromKey: entries[$0]) == target }
     }
 
-    /// Whether the entry is allowed now, or nil if there's no entry or it can't be read.
+    // A mixed list needs a write in either direction, even when the first entry already agrees.
+    private static func permission(in entries: [Any], target: String) -> Bool? {
+        let matches = indices(in: entries, target: target)
+        guard let first = matches.first,
+              let allowed = (entries[first + 1] as? [String: Any])?["isAllowed"] as? Bool,
+              matches.dropFirst().allSatisfy({ (entries[$0 + 1] as? [String: Any])?["isAllowed"] as? Bool == allowed })
+        else { return nil }
+        return allowed
+    }
+
     static func isAllowed(domainPath: String, targetBundleID: String) -> Bool? {
-        guard let entries = try? readTrackedArray(domainPath: domainPath),
-              let index = entryIndex(entries, target: targetBundleID) else { return nil }
-        return (entries[index + 1] as? [String: Any])?["isAllowed"] as? Bool
+        guard let entries = try? readTrackedArray(domainPath: domainPath) else { return nil }
+        return permission(in: entries, target: targetBundleID)
     }
 
     static func writeTrackedEntry(domainPath: String, targetBundleID: String, allowed: Bool) -> Bool {
@@ -161,11 +168,17 @@ nonisolated enum ControlCenterAllowlist {
 
     private static func setAllowed(_ allowed: Bool, in entries: [Any], target: String) -> [Any]? {
         var updated = entries
-        if let index = entryIndex(entries, target: target) {
+        let matches = indices(in: entries, target: target)
+        if matches.count > 1 {
+            let enabled = matches.filter { (entries[$0 + 1] as? [String: Any])?["isAllowed"] as? Bool == true }.count
+            log.notice("Menu bar icon has \(matches.count) entries, \(enabled) allowed before setting all to \(allowed)")
+        }
+        for index in matches {
             guard var value = entries[index + 1] as? [String: Any] else { return nil }
             value["isAllowed"] = allowed
             updated[index + 1] = value
-        } else {
+        }
+        if matches.isEmpty {
             let key = ["bundle": ["_0": target]]
             let value: [String: Any] = ["isAllowed": allowed, "location": key, "menuItemLocations": [key]]
             updated.insert(contentsOf: [key, value], at: 0)
@@ -190,28 +203,49 @@ nonisolated enum ControlCenterAllowlist {
     private static let visibleBackup = "originalMenuVisibility"
     private static let trackedBackup = "originalTrackedEntry"
 
+    /// Pairs after the first, when the list has the icon more than once. Kept apart from `trackedBackup`,
+    /// which has the format older versions wrote and still read after a downgrade.
+    private static let duplicatesBackup = "originalDuplicateEntries"
+
     // Preserve the whole key/value pair, including fields unknown to Disbar.
     private static func saveTrackedEntry(_ entries: [Any], target: String) {
         let defaults = UserDefaults.standard
-        guard defaults.object(forKey: trackedBackup) == nil else { return }
-        let index = entryIndex(entries, target: target)
-        let pair: [Any] = index.map { [entries[$0], entries[$0 + 1]] } ?? []
-        defaults.set(pair, forKey: trackedBackup)
+        let pairs = indices(in: entries, target: target).map { [entries[$0], entries[$0 + 1]] }
+        // Empty if Disbar is about to add the entry itself.
+        if defaults.object(forKey: trackedBackup) == nil { defaults.set(pairs.first ?? [], forKey: trackedBackup) }
+        // Save duplicates that appear later too, before changing them for the first time. Any already saved
+        // stay: 1.7.0 restores only the first pair, so the others still have Disbar's values.
+        let saved = defaults.array(forKey: duplicatesBackup) ?? []
+        let added = pairs.dropFirst(1 + saved.count / 2)
+        if !added.isEmpty { defaults.set(saved + added.joined(), forKey: duplicatesBackup) }
     }
 
     static func restore(domain: String, target: String, key: String) -> Bool {
         let defaults = UserDefaults.standard
-        let pair = defaults.array(forKey: trackedBackup)
-        if let pair {
+        if let first = defaults.array(forKey: trackedBackup) {
+            let duplicates = defaults.array(forKey: duplicatesBackup) ?? []
             guard var entries = try? readTrackedArray(domainPath: domain),
-                  pair.isEmpty || pair.count == 2 else { return false }
-            if let index = entryIndex(entries, target: target) {
-                entries.replaceSubrange(index..<(index + 2), with: pair)
+                  first.isEmpty || first.count == 2, duplicates.count.isMultiple(of: 2) else { return false }
+            let matches = indices(in: entries, target: target)
+            // Replace in place, so other apps' entries stay where they are.
+            for offset in stride(from: 0, to: duplicates.count, by: 2) {
+                let pair = duplicates[offset...(offset + 1)]
+                let match = 1 + offset / 2
+                if match < matches.count {
+                    entries.replaceSubrange(matches[match]..<(matches[match] + 2), with: pair)
+                } else {
+                    entries.append(contentsOf: pair)
+                }
+            }
+            // Last, because removing an entry Disbar added moves the ones after it.
+            if let index = matches.first {
+                entries.replaceSubrange(index..<(index + 2), with: first)
             } else {
-                entries.insert(contentsOf: pair, at: 0)
+                entries.insert(contentsOf: first, at: 0)
             }
             guard writeTrackedArray(entries, domain: domain) else { return false }
             defaults.removeObject(forKey: trackedBackup)
+            defaults.removeObject(forKey: duplicatesBackup)
         }
         for scope in VisibilityScope.allCases {
             guard let original = defaults.string(forKey: scope.backup) else { continue }

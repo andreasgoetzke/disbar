@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Keep the window responsive while waiting for the lock to transfer.
             Task {
                 while !claimInstance() {
-                    try await Task.sleep(for: .seconds(1))
+                    try? await Task.sleep(for: .seconds(1))
                 }
             }
         }
