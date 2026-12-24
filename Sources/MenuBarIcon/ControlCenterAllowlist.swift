@@ -58,8 +58,7 @@ nonisolated enum ControlCenterAllowlist {
         }
 
         if leavesAllowed() { return didChange ? .applied : .alreadyApplied }
-        if let index = entryIndex(entries, target: targetBundleID),
-           let value = entries[index + 1] as? [String: Any], value["isAllowed"] as? Bool == false {
+        if permission(in: entries, target: targetBundleID) == false {
             return didChange ? .applied : .alreadyApplied
         }
         log.notice("Disallowing the menu bar icon: its entry was missing or allowed")
@@ -117,15 +116,23 @@ nonisolated enum ControlCenterAllowlist {
         return entries
     }
 
-    private static func entryIndex(_ entries: [Any], target: String) -> Int? {
-        stride(from: 0, to: entries.count, by: 2).first { bundleID(fromKey: entries[$0]) == target }
+    private static func indices(in entries: [Any], target: String) -> [Int] {
+        stride(from: 0, to: entries.count, by: 2).filter { bundleID(fromKey: entries[$0]) == target }
     }
 
-    /// Whether the entry is allowed now, or nil if there's no entry or it can't be read.
+    // A mixed list needs a write in either direction, even when the first entry already agrees.
+    private static func permission(in entries: [Any], target: String) -> Bool? {
+        let matches = indices(in: entries, target: target)
+        guard let first = matches.first,
+              let allowed = (entries[first + 1] as? [String: Any])?["isAllowed"] as? Bool,
+              matches.dropFirst().allSatisfy({ (entries[$0 + 1] as? [String: Any])?["isAllowed"] as? Bool == allowed })
+        else { return nil }
+        return allowed
+    }
+
     static func isAllowed(domainPath: String, targetBundleID: String) -> Bool? {
-        guard let entries = try? readTrackedArray(domainPath: domainPath),
-              let index = entryIndex(entries, target: targetBundleID) else { return nil }
-        return (entries[index + 1] as? [String: Any])?["isAllowed"] as? Bool
+        guard let entries = try? readTrackedArray(domainPath: domainPath) else { return nil }
+        return permission(in: entries, target: targetBundleID)
     }
 
     static func writeTrackedEntry(domainPath: String, targetBundleID: String, allowed: Bool) -> Bool {
@@ -161,11 +168,17 @@ nonisolated enum ControlCenterAllowlist {
 
     private static func setAllowed(_ allowed: Bool, in entries: [Any], target: String) -> [Any]? {
         var updated = entries
-        if let index = entryIndex(entries, target: target) {
+        let matches = indices(in: entries, target: target)
+        if matches.count > 1 {
+            let enabled = matches.filter { (entries[$0 + 1] as? [String: Any])?["isAllowed"] as? Bool == true }.count
+            log.notice("Menu bar icon has \(matches.count) entries, \(enabled) allowed before setting all to \(allowed)")
+        }
+        for index in matches {
             guard var value = entries[index + 1] as? [String: Any] else { return nil }
             value["isAllowed"] = allowed
             updated[index + 1] = value
-        } else {
+        }
+        if matches.isEmpty {
             let key = ["bundle": ["_0": target]]
             let value: [String: Any] = ["isAllowed": allowed, "location": key, "menuItemLocations": [key]]
             updated.insert(contentsOf: [key, value], at: 0)
@@ -193,25 +206,48 @@ nonisolated enum ControlCenterAllowlist {
     // Preserve the whole key/value pair, including fields unknown to Disbar.
     private static func saveTrackedEntry(_ entries: [Any], target: String) {
         let defaults = UserDefaults.standard
-        guard defaults.object(forKey: trackedBackup) == nil else { return }
-        let index = entryIndex(entries, target: target)
-        let pair: [Any] = index.map { [entries[$0], entries[$0 + 1]] } ?? []
-        defaults.set(pair, forKey: trackedBackup)
+        let matches = indices(in: entries, target: target)
+        // Older versions saved only the first pair (or [] if Disbar created it). Keep that
+        // original and capture additional occurrences before changing them for the first time.
+        let original = defaults.array(forKey: trackedBackup)
+        var saved = original ?? []
+        let extra = defaults.bool(forKey: insertedFirst) ? 1 : 0
+        let covered = original == nil ? 0 : max(1, saved.count / 2 + extra)
+        guard original == nil || matches.count > covered else { return }
+        for index in matches.dropFirst(covered) {
+            saved += [entries[index], entries[index + 1]]
+        }
+        if original?.isEmpty == true {
+            defaults.set(true, forKey: insertedFirst)
+        }
+        defaults.set(saved, forKey: trackedBackup)
     }
+
+    private static let insertedFirst = "trackedEntryInsertedBeforeDuplicates"
 
     static func restore(domain: String, target: String, key: String) -> Bool {
         let defaults = UserDefaults.standard
-        let pair = defaults.array(forKey: trackedBackup)
-        if let pair {
+        if let saved = defaults.array(forKey: trackedBackup) {
             guard var entries = try? readTrackedArray(domainPath: domain),
-                  pair.isEmpty || pair.count == 2 else { return false }
-            if let index = entryIndex(entries, target: target) {
-                entries.replaceSubrange(index..<(index + 2), with: pair)
-            } else {
-                entries.insert(contentsOf: pair, at: 0)
+                  saved.count.isMultiple(of: 2),
+                  indices(in: saved, target: target).count == saved.count / 2 else { return false }
+            var matches = indices(in: entries, target: target)
+            let removeFirst = saved.isEmpty || defaults.bool(forKey: insertedFirst)
+            let inserted = removeFirst && !matches.isEmpty ? matches.removeFirst() : nil
+            // Replace in place so interleaved apps and any later, untouched entries survive.
+            for offset in stride(from: 0, to: saved.count, by: 2) {
+                let pair = saved[offset...(offset + 1)]
+                if offset / 2 < matches.count {
+                    let index = matches[offset / 2]
+                    entries.replaceSubrange(index..<(index + 2), with: pair)
+                } else {
+                    entries.append(contentsOf: pair)
+                }
             }
+            if let inserted { entries.removeSubrange(inserted..<(inserted + 2)) }
             guard writeTrackedArray(entries, domain: domain) else { return false }
             defaults.removeObject(forKey: trackedBackup)
+            defaults.removeObject(forKey: insertedFirst)
         }
         for scope in VisibilityScope.allCases {
             guard let original = defaults.string(forKey: scope.backup) else { continue }
