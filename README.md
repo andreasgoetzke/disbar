@@ -1,4 +1,4 @@
-<p align="right"><a href="docs/README.zh-Hant.md">繁體中文</a></p>
+<p align="right">English · <a href="docs/README.zh-Hant.md">繁體中文</a></p>
 
 <h1 align="center">
   <img src="Assets/readme-header.svg" alt="Disbar" width="188" height="64">
