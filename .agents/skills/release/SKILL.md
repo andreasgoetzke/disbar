@@ -41,17 +41,17 @@ Report each check with its actual output. The signing, notary and Sparkle creden
 
 ## Phase 3: Follow up (without asking)
 
-Write in the voice from **GitHub replies** in `AGENTS.md`, and link the release.
+Write in the voice from **GitHub replies** in `AGENTS.md`, and link the release. The release notes thank everyone who helped, every time. In these comments, thank someone only if they haven't been thanked in that thread yet, so read each thread first.
 
 - **Issues the release fixes:**
-  - thank the reporter by handle, and anyone who helped;
+  - address the reporter by handle, and thank them and anyone else who helped if they haven't been thanked in the thread yet;
   - explain the fix in a sentence or two;
   - say how it was tested;
   - link the release and invite them to say if it's still happening;
   - close the issue.
 - **Experimental fixes:** say what was tested and what wasn't, ask the reporter to try it and confirm, label the issue `awaiting confirmation`, and leave it open.
 - **PRs labelled `adopted` that shipped:**
-  - thank the author;
+  - address the author by handle, and thank them if they haven't been thanked in the thread yet;
   - say what was used and how it changed;
   - mention the co-author credit and how it was tested;
   - link the release and close the PR.

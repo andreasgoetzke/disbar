@@ -79,7 +79,7 @@ When the reporter answers a `needs info` question, set the status that fits the 
 Follow **GitHub replies** in `AGENTS.md`.
 
 - **Post without asking:**
-  - Thank-you acknowledgements.
+  - Thank-you acknowledgements, if we haven't already thanked them for it.
   - Requests for missing details. Ask only what you still need, and be specific: macOS build (`sw_vers`), Disbar version, whether Protection Override is allowed, how it was installed (DMG or Homebrew), and logs from `/usr/bin/log show --last 15m --style compact --predicate 'subsystem == "com.stuible.Disbar"'` (keep the full path: plain `log` is a zsh built-in and fails with "too many arguments"). If you've already established part of the answer, say so in a sentence, so the reporter doesn't repeat themselves.
   - Asking a reporter to confirm a fix in a shipped release.
 - **Draft for approval:** anything that states a diagnosis, commits to a fix or plan, gives a workaround, declines a request, or marks an issue as a duplicate.
@@ -89,4 +89,4 @@ Follow **GitHub replies** in `AGENTS.md`.
   - a few readable paragraphs on what was asked and why it doesn't fit Disbar now;
   - a list of the issues that asked for it.
 
-  Commit it with the next change. Then the reply links to that file: thank them, say it's out of scope for now, and say whether it could become an option later.
+  Commit it with the next change. Then the reply links to that file: thank them if we haven't yet, say it's out of scope for now, and say whether it could become an option later.

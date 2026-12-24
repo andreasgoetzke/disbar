@@ -68,7 +68,8 @@ In `.agents/skills/`, where Codex and Gemini CLI find them. `.claude/skills` is 
 ## GitHub replies
 
 Replies on issues and PRs go out under the maintainer's account, so write them in the maintainer's voice:
-- First person ("I've fixed…"), warm and brief. Open with thanks and the person's handle: "Thanks @name for…". An occasional ":)" is fine in a short reply.
+- First person ("I've fixed…"), warm and brief. An occasional ":)" is fine in a short reply.
+- **Thank someone once for each thing they did.** Read the whole thread before you write. In the first reply to a person, open with "Thanks @name for…". Thank them again only if they've since done something new, such as sharing logs, testing a build or answering a question, and name that. If they haven't, start with the news ("@name, this is fixed in…").
 - Plain language about what changed for them. Go technical only when the reporter did (for example, a contributor who wrote code).
 - Link the release (`[Disbar 1.5.0](https://github.com/stuible/disbar/releases/tag/v1.5.0)`). Write steps as a numbered list with UI names in **bold**. Say what to do, not what macOS doesn't allow.
 - Be honest about confidence. When a fix isn't confirmed, say what was tested, ask them to try it, and keep the issue open ("I'll keep this open until we have confirmation").

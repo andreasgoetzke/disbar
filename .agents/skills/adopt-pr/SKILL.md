@@ -50,7 +50,7 @@ Credit matters a great deal here: the user once rewrote history after a release 
   - the related issues;
   - the test results.
 
-  **Don't use closing keywords** (`Fixes #`, `Closes #`). The original PR and its issues close when the release ships, with a thank-you.
+  **Don't use closing keywords** (`Fixes #`, `Closes #`). The original PR and its issues close when the release ships, with a closing comment.
 - **Add the `adopted` label to the original PR** (create it if needed) and leave the PR open. The `release` skill uses the label to find PRs to close.
 
 ## 5. Test handoff
