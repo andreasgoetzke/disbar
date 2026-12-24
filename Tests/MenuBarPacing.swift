@@ -328,6 +328,7 @@ func testInterceptor() {
         ControlCenterMenuBarHider.testFallbackPacing()
         testHiddenClients()
         #if DISBAR_TEST
+        try await ControlCenterMenuBarHider.testRenamedHome()
         await testEarlyClientDetection()
         await ControlCenterMenuBarHider.testRestore()
         ControlCenterMenuBarHider.testInterruptedFlips()
@@ -542,6 +543,60 @@ func testHiddenClients() {
 
 #if DISBAR_TEST
 extension ControlCenterMenuBarHider {
+    static func testRenamedHome() async throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: home) }
+        let name = "group.com.apple.controlcenter"
+        let suffix = "/Library/Group Containers/\(name)/Library/Preferences/\(name)"
+        precondition(ContainerPreferences(domainPath: "/Users/test" + suffix, home: "/Users/test", account: "test") == nil)
+        let path = home.path + suffix
+        let file = URL(fileURLWithPath: path + ".plist")
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        typealias List = ControlCenterAllowlist
+        let target = "org.disbar.fixture.\(getpid()).renamed"
+        let key = "example"
+        defer {
+            runProcess("/usr/bin/defaults", arguments: ["-currentHost", "delete", target])
+            UserDefaults.standard.removePersistentDomain(forName: target)
+        }
+        try (["other": "keep"] as NSDictionary).write(to: file)
+        let updated = try ContainerPreferences.$fixtureHome.withValue(home.path) {
+            let initial = try List.readTrackedArray(domainPath: path)
+            precondition(initial.isEmpty)
+            precondition(List.applyIfNeeded(domainPath: path, targetBundleID: target, statusItemKey: key).changed)
+            precondition(List.writeTrackedEntry(domainPath: path, targetBundleID: target, allowed: true))
+            let disallow = List.prepareDisallow(domainPath: path, targetBundleID: target)
+            precondition(disallow?() == true && List.isAllowed(domainPath: path, targetBundleID: target) == false)
+            precondition(List.restore(domain: path, target: target, key: key))
+            let restored = try List.readTrackedArray(domainPath: path)
+            precondition(restored.isEmpty)
+            return ContainerPreferences(domainPath: path)!.values()!["trackedApplications"] as! Data
+        }
+        // cfprefsd can acknowledge the change before it reaches disk.
+        var saved = try NSDictionary(contentsOf: file, error: ())
+        for _ in 0..<60 {
+            if saved["trackedApplications"] as? Data == updated { break }
+            try await Task.sleep(for: .milliseconds(50))
+            saved = try NSDictionary(contentsOf: file, error: ())
+        }
+        precondition(saved["trackedApplications"] as? Data == updated && saved["other"] as? String == "keep")
+        for invalid in [[:], ["trackedApplications": "invalid"]] {
+            let badHome = home.appendingPathComponent(UUID().uuidString).path
+            let badPath = badHome + suffix
+            let badFile = URL(fileURLWithPath: badPath + ".plist")
+            try FileManager.default.createDirectory(at: badFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try (invalid as NSDictionary).write(to: badFile)
+            ContainerPreferences.$fixtureHome.withValue(badHome) {
+                let result = List.applyIfNeeded(domainPath: badPath, targetBundleID: target, statusItemKey: key)
+                switch (invalid.isEmpty, result) {
+                case (true, .failed), (false, .unsupported): break
+                default: preconditionFailure("Unexpected handling of an empty or malformed domain")
+                }
+            }
+        }
+        print("PASS: a nonstandard home reads and persists the allowlist in the correct container")
+    }
+
     static func testRestore() async {
         let target = "org.disbar.fixture.\(getpid())"
         let group = target + ".group"
