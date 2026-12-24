@@ -5,6 +5,53 @@
     <link>https://raw.githubusercontent.com/stuible/disbar/main/appcast.xml</link>
 <!-- ITEMS -->
     <item>
+      <title>Disbar 1.7.1</title>
+      <pubDate>Thu, 24 Dec 2026 01:43:18 +0000</pubDate>
+      <sparkle:version>14</sparkle:version>
+      <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>27.3</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+<style>
+:root { color-scheme: light dark; }
+body { font: 13px -apple-system, system-ui, sans-serif; margin: 12px 14px; line-height: 1.45; }
+h2, h3 { font-size: 14px; margin: 0 0 8px; }
+ul { padding-left: 18px; margin: 0 0 10px; }
+li { margin-bottom: 6px; }
+p { margin: 0 0 10px; }
+code { font: 12px ui-monospace, Menlo, monospace; }
+a { color: -apple-system-control-accent; }
+</style>
+<h3>Disbar speaks more languages</h3>
+<p>Disbar is now available in <strong>Russian</strong>, <strong>Simplified Chinese</strong> and <strong>Traditional Chinese</strong>, including setup, menus, alerts and error messages. It uses the same language as your Mac. To choose a different one just for Disbar:</p>
+<p>1. Open <strong>System Settings › General › Language &amp; Region</strong>.</p>
+<p>2. Under <strong>Applications</strong>, click <strong>+</strong>.</p>
+<p>3. Choose <strong>Disbar</strong> and a language, then reopen Disbar.</p>
+<p>There's also a <a href="https://github.com/stuible/disbar/blob/main/docs/README.zh-Hant.md">README in Traditional Chinese</a>.</p>
+<p>Something reads oddly, or your language is missing? The <a href="https://github.com/stuible/disbar/blob/main/Localization/README.md">translation guide</a> explains how to help. You don't need Xcode.</p>
+<h3>Starting Disbar from a script</h3>
+<p>If you use a script or launcher, add <code>-gn</code> to your command so repeated launches leave the window alone: <code>open -gn -a Disbar --args --background</code>. If you only use <strong>Open at login</strong>, no change is needed.</p>
+<p>We tested repeated and simultaneous launches. If the window still appears after a restart, please share your setup in <a href="https://github.com/stuible/disbar/issues/46">#46</a>.</p>
+<h3>Menu bar icon</h3>
+<p><strong>Fixed: the icon could stay visible when macOS had conflicting entries for it.</strong> Control Center's list can contain the icon more than once, and Disbar only changed the first entry. It now changes all of them, and puts each one back when you uninstall Disbar.</p>
+<p>This came out of looking into a report in <a href="https://github.com/stuible/disbar/issues/39">#39</a> of an icon that stays after waking the Mac. That Mac has only one entry, so this doesn't fix it. We're still working on that one.</p>
+<h3>Also in this release</h3>
+<p>Both of these are for Macs where Disbar doesn't have System &amp; App Protection Override (<a href="https://github.com/stuible/disbar/pull/42">#42</a>):</p>
+<ul>
+<li><strong>The menu bar icon goes away sooner</strong> if it appears while Disbar is briefly cut off from macOS's log.</li>
+<li><strong>One less needless menu bar restart at login.</strong> After a quick restart, Disbar could restart the menu bar to remove an icon that wasn't there.</li>
+</ul>
+<h3>Thank you</h3>
+<ul>
+<li><a href="https://github.com/Zevgor">@Zevgor</a> for reporting the window opening at startup and <a href="https://github.com/omnipotence0101">@omnipotence0101</a> for suggesting we check for a second launch (<a href="https://github.com/stuible/disbar/issues/46">#46</a>).</li>
+<li><a href="https://github.com/garrettchiz">@garrettchiz</a> for sharing the logs that led us to the conflicting entries, and for trying a test build (<a href="https://github.com/stuible/disbar/issues/39">#39</a>).</li>
+<li><a href="https://github.com/isaymon">@isaymon</a> for the Russian translation, and a patch that made the menu bar errors translatable (<a href="https://github.com/stuible/disbar/issues/38">#38</a>).</li>
+<li><a href="https://github.com/Quentin668">@Quentin668</a> for the Simplified Chinese translation, and for making the menu bar errors and VoiceOver labels translatable too (<a href="https://github.com/stuible/disbar/pull/34">#34</a>).</li>
+<li><a href="https://github.com/and14122001">@and14122001</a> for the Traditional Chinese translation (<a href="https://github.com/stuible/disbar/pull/27">#27</a>) and README (<a href="https://github.com/stuible/disbar/pull/28">#28</a>), and for the work that Disbar's translation setup is based on.</li>
+</ul>
+      ]]></description>
+      <enclosure url="https://github.com/stuible/disbar/releases/download/v1.7.1/Disbar-1.7.1.zip" sparkle:edSignature="uZiCYvtyF0AJg8JeG9KVp9yy5HQLZHQl/SfspFaTJ1oQC1xGYiy10YMBofGTMo0y6kKwNkz+1QVuvu/UayZqDA==" length="5145953" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Disbar 1.7.0</title>
       <pubDate>Wed, 23 Dec 2026 05:47:04 +0000</pubDate>
       <sparkle:version>13</sparkle:version>
