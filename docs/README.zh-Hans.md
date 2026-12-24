@@ -16,8 +16,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../Assets/screenshots/main-dark.png">
-    <img src="../Assets/screenshots/main-light.png" alt="Disbar 窗口（英文界面）：Disbar 已启用，保护覆盖指示器设为“不显示”，因此实时活动和菜单栏图标都不会出现。" width="500">
+    <source media="(prefers-color-scheme: dark)" srcset="../Assets/screenshots/main-dark.zh-Hans.png">
+    <img src="../Assets/screenshots/main-light.zh-Hans.png" alt="Disbar 窗口：Disbar 已启用，保护覆盖指示器设为“不显示”，因此实时活动和菜单栏图标都不会出现。" width="500">
   </picture>
 </p>
 

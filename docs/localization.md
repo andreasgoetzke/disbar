@@ -46,4 +46,5 @@ Both end with a report for each language: how many strings are confirmed, to rev
    ```bash
    open "$PWD/build/Disbar.app" --args -AppleLanguages "(fr)"
    ```
-5. If you commit the translation yourself, credit the contributor with `scripts/coauthor.sh`.
+5. If the language has a README, run `./scripts/screenshots.sh <language>` to update its screenshots. A new README shows `main-light.<language>.png` and `main-dark.<language>.png` from `Assets/screenshots/`, laid out like the others.
+6. If you commit the translation yourself, credit the contributor with `scripts/coauthor.sh`.
