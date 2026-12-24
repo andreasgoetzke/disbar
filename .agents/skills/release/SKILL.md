@@ -25,7 +25,7 @@ The skill runs in three phases and **stops after phase 1**. The user tests the b
    - a **Thank you** section built from the issue and PR discussions and the `Co-authored-by` trailers on this release's commits, saying exactly how each person helped.
 
    Then run `scripts/check-notes.sh <version>` and fix everything it reports. Preview the result with `python3 scripts/notes_to_html.py scripts/notes/<version>.md`.
-5. **README.** Check it still describes the app accurately: compatibility, setup, permissions and behavior. Update it if not.
+5. **README and screenshots.** Check it still describes the app accurately: compatibility, setup, permissions and behavior. Update it if not. If the UI changed since the last release, including its text or translations, run `./scripts/screenshots.sh` to retake the screenshots for every language's README, and look at each one (see `docs/releasing.md`). It brings windows to the front for a few seconds per language, so tell the user before you run it.
 6. **Build to test.**
    - Run `scripts/test-pacing.sh` and `./build.sh`, and quote the results.
    - Hand over the build with `scripts/install-test-build.sh`, with a manual checklist for this release's changes.

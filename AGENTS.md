@@ -19,6 +19,7 @@ This file and `CLAUDE.md` (a symlink to it) are tracked. If `AGENTS.local.md` ex
 | `Localization/Localizable.xcstrings`, `scripts/sync-strings.sh` | All user-facing text and its translations (a String Catalog), and the script that syncs it with the code and reports on each language (`strings_report.py`, tested by `Tests/strings_report_test.py`). Read `docs/localization.md` before adding or changing text. |
 | `Localization/README.md` | The guide for people adding or fixing a translation. Follow it when you're asked to translate Disbar. |
 | `docs/README.<language>.md` | The README in other languages, named with the catalog's language codes and linked from the top of `README.md`. |
+| `scripts/screenshots.sh` (+ `screenshots.swift`) | Takes the READMEs' Light and Dark screenshots of the main window in every language, into `Assets/screenshots/`. Run it when the UI changes. It uses a throwaway build with a fixed state, so the installed Disbar isn't touched. If it says a source file has changed, update the edits it makes to that file. |
 | `scripts/release.sh` | Notarize, DMG and zip, GitHub release, `appcast.xml`, Homebrew cask. Notes go in `scripts/notes/<version>.md`. |
 | `scripts/install-test-build.sh`, `coauthor.sh`, `check-notes.sh` | Hand a build over for testing; print a contributor's `Co-authored-by` trailer; check release notes (and a PR body, with `--pr`) before publishing. |
 
