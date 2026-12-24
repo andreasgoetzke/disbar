@@ -860,6 +860,11 @@ final class ControlCenterMenuBarHider {
             }
 
             var confirmedHidden = false
+            if signals != nil || stable != nil {
+                let state = lastState.visible.map { $0 ? "visible" : "hidden" } ?? "unavailable"
+                let hasFrame = stable != nil
+                Self.log.notice("Menu bar icon check: \(state, privacy: .public), stable frame: \(hasFrame)")
+            }
             if stable != nil {
                 Self.noteIconVisible(inLaunchWindow: inLaunchWindow)
             } else if case .hidden = lastState {

@@ -579,6 +579,42 @@ extension ControlCenterMenuBarHider {
         precondition(runProcessOutput("/usr/bin/defaults", arguments: ["read", target, key]) == nil)
         print("PASS: restore original menu visibility and complete tracked entry after repeated writes")
 
+        let other: [Any] = [["bundle": ["_0": "org.disbar.other"]], ["isAllowed": true]]
+        let hidden: [Any] = [pair[0], ["isAllowed": false, "extra": "first"] as [String: Any]]
+        let mixed = hidden + other + pair
+        func seed(_ entries: [Any]) {
+            let data = try! PropertyListSerialization.data(fromPropertyList: entries, format: .binary, options: 0)
+            CFPreferencesSetValue("trackedApplications" as CFString, data as CFData, domain as CFString,
+                                  kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
+            precondition(CFPreferencesSynchronize(domain as CFString, kCFPreferencesCurrentUser, kCFPreferencesAnyHost))
+        }
+        func checkList(_ expected: [Any]) {
+            let entries = try! ControlCenterAllowlist.readTrackedArray(domainPath: domain)
+            precondition(NSArray(array: entries).isEqual(to: expected))
+        }
+        seed(mixed)
+        precondition(ControlCenterAllowlist.isAllowed(domainPath: domain, targetBundleID: target) == nil)
+        precondition(ControlCenterAllowlist.applyIfNeeded(domainPath: domain, targetBundleID: target, statusItemKey: key).changed)
+        let bothHidden = hidden + other + [pair[0], ["isAllowed": false, "extra": "keep"] as [String: Any]]
+        checkList(bothHidden)
+        precondition(ControlCenterAllowlist.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: true))
+        precondition(ControlCenterAllowlist.isAllowed(domainPath: domain, targetBundleID: target) == true)
+        precondition(ControlCenterAllowlist.prepareDisallow(domainPath: domain, targetBundleID: target)!())
+        checkList(bothHidden)
+        precondition(ControlCenterAllowlist.restore(domain: domain, target: target, key: key))
+        checkList(mixed)
+        // An older version either saved just the first pair or inserted it itself.
+        for original in [pair, []] {
+            seed(mixed)
+            defaults.set(original, forKey: "originalTrackedEntry")
+            for allowed in [false, true, false] {
+                precondition(ControlCenterAllowlist.writeTrackedEntry(domainPath: domain, targetBundleID: target, allowed: allowed))
+            }
+            precondition(ControlCenterAllowlist.restore(domain: domain, target: target, key: key))
+            checkList(original + other + pair)
+        }
+        print("PASS: duplicate permissions, prepared writes and restoration across upgrades")
+
         precondition(runProcess("/usr/bin/defaults", arguments: ["write", domain, "trackedApplications", "-data", "ff"]) == 0)
         guard case .unsupported = ControlCenterAllowlist.applyIfNeeded(domainPath: domain, targetBundleID: target, statusItemKey: key) else {
             preconditionFailure("Malformed allowlist should prevent all writes")
